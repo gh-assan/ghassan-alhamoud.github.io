@@ -49,16 +49,18 @@ test('buffer cover decides whether a stoppage starves the next stage', () => {
 });
 
 for (const n of [1, 2]) {
-  test(`chapter ${n}: figures are numbered contiguously and the page is lean`, () => {
+  test(`chapter ${n}: figures are numbered contiguously, sections match the handbook template`, () => {
     const html = page(n);
     const figures = [...html.matchAll(new RegExp(`<figcaption><b>Figure ${n}\\.(\\d+)\\b`, 'g'))].map(m => Number(m[1]));
     assert.ok(figures.length > 20, `chapter ${n} has ${figures.length} figures`);
     assert.deepEqual(figures, Array.from({ length: figures.length }, (_, i) => i + 1));
     assert.match(html, /type="module" src="\/assets\/js\/iiot-handbook.mjs"/);
-    assert.doesNotMatch(source(n), /```python|data-answer=|data-iiot-lab=|^## .*(Questions|Glossary|Revision History|Frequently Asked)/m);
-    for (const h of ['If You Only Read One Section', 'Summary', 'What Comes Next', 'References and Further Reading']) {
+    assert.doesNotMatch(source(n), /```python|data-answer=|data-iiot-lab=|^## .*(Questions and Worked Answers|Experiments|Acceptance Criteria)/m);
+    for (const h of ['If You Only Read One Section', 'Summary', 'What Comes Next', 'Frequently Asked Questions', 'Glossary Terms Introduced', 'References and Further Reading', 'Revision History']) {
       assert.ok(html.includes(`>${h}</h2>`), h);
     }
+    const faq = source(n).split('## Frequently Asked Questions')[1].split('\n## ')[0];
+    assert.ok((faq.match(/^\*\*Q:/gm) || []).length <= 6, 'FAQ stays short');
     for (const svg of html.match(/<svg class="ix-svg[\s\S]*?<\/svg>/g) || []) {
       assert.match(svg, /role="img"/);
       assert.match(svg, /<title id=/);

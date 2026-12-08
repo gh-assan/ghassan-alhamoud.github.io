@@ -76,6 +76,54 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "If automation already works, why add anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because operating a machine and understanding an operation are different capabilities. Automation keeps the conveyor running; it was not designed to explain why one drive is diverging or what an interruption would do to the rest of the plant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does every machine need predictive maintenance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The right strategy depends on the failure mechanism and its consequences. Cheap, non-critical components can run to failure; critical assets with detectable degradation may justify continuous monitoring."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a 52.7% downtime reduction a realistic target for an IIoT project?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. That figure is a survey association between maintenance strategies, not a promised return. Benefits must be established against your own baseline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do so many pilots fail to scale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pilots are configured and reviewed by hand. At scale the organization needs repeatable onboarding, data validation, configuration management, ownership and support."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should come first: the platform or the problem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The problem. Understand the operation, its losses and existing capabilities before choosing sensors, platforms, protocols or AI models."
+      }
+    }
+  ]
+}
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="Ghassan Alhamoud — AI Architecture &amp; Automation" href="/rss.xml" />
@@ -129,7 +177,7 @@
 
         <div class="prerequisites-box"><h3 class="prerequisites-box__title">Prerequisites</h3><ul><li><a href="/iiot-handbook/chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html">From Industrial Automation to Intelligent Industrial Systems</a></li></ul></div>
 
-        <details class="on-this-page"><summary>On this page</summary><ul class="on-this-page__list"><li><a class="on-this-page__link" href="#if-you-only-read-one-section">If You Only Read One Section</a></li><li><a class="on-this-page__link" href="#the-opening-problem-a-factory-that-cannot-explain-its-own-behavior">The Opening Problem: A Factory That Cannot Explain Its Own Behavior</a></li><li><a class="on-this-page__link" href="#what-industrial-operations-are-trying-to-achieve">What Industrial Operations Are Trying to Achieve</a></li><li><a class="on-this-page__link" href="#the-limits-of-conventional-systems">The Limits of Conventional Systems</a></li><li><a class="on-this-page__link" href="#reliability-and-maintenance">Reliability and Maintenance</a></li><li><a class="on-this-page__link" href="#production-quality-and-resources">Production, Quality and Resources</a></li><li><a class="on-this-page__link" href="#flexibility-products-and-resilience">Flexibility, Products and Resilience</a></li><li><a class="on-this-page__link" href="#boundaries-and-assumptions">Boundaries and Assumptions</a></li><li><a class="on-this-page__link" href="#from-industrial-problems-to-operational-value">From Industrial Problems to Operational Value</a></li><li><a class="on-this-page__link" href="#worked-example-from-a-developing-conveyor-problem-to-a-better-operation">Worked Example: From a Developing Conveyor Problem to a Better Operation</a></li><li><a class="on-this-page__link" href="#alternatives-and-trade-offs">Alternatives and Trade-offs</a></li><li><a class="on-this-page__link" href="#when-intelligence-itself-fails">When Intelligence Itself Fails</a></li><li><a class="on-this-page__link" href="#safety-security-and-accountability">Safety, Security and Accountability</a></li><li><a class="on-this-page__link" href="#design-guidance">Design Guidance</a></li><li><a class="on-this-page__link" href="#summary">Summary</a></li><li><a class="on-this-page__link" href="#what-comes-next">What Comes Next</a></li><li><a class="on-this-page__link" href="#references-and-further-reading">References and Further Reading</a></li></ul></details>
+        <details class="on-this-page"><summary>On this page</summary><ul class="on-this-page__list"><li><a class="on-this-page__link" href="#if-you-only-read-one-section">If You Only Read One Section</a></li><li><a class="on-this-page__link" href="#the-opening-problem-a-factory-that-cannot-explain-its-own-behavior">The Opening Problem: A Factory That Cannot Explain Its Own Behavior</a></li><li><a class="on-this-page__link" href="#what-industrial-operations-are-trying-to-achieve">What Industrial Operations Are Trying to Achieve</a></li><li><a class="on-this-page__link" href="#the-limits-of-conventional-systems">The Limits of Conventional Systems</a></li><li><a class="on-this-page__link" href="#reliability-and-maintenance">Reliability and Maintenance</a></li><li><a class="on-this-page__link" href="#production-quality-and-resources">Production, Quality and Resources</a></li><li><a class="on-this-page__link" href="#flexibility-products-and-resilience">Flexibility, Products and Resilience</a></li><li><a class="on-this-page__link" href="#boundaries-and-assumptions">Boundaries and Assumptions</a></li><li><a class="on-this-page__link" href="#from-industrial-problems-to-operational-value">From Industrial Problems to Operational Value</a></li><li><a class="on-this-page__link" href="#worked-example-from-a-developing-conveyor-problem-to-a-better-operation">Worked Example: From a Developing Conveyor Problem to a Better Operation</a></li><li><a class="on-this-page__link" href="#alternatives-and-trade-offs">Alternatives and Trade-offs</a></li><li><a class="on-this-page__link" href="#when-intelligence-itself-fails">When Intelligence Itself Fails</a></li><li><a class="on-this-page__link" href="#safety-security-and-accountability">Safety, Security and Accountability</a></li><li><a class="on-this-page__link" href="#design-guidance">Design Guidance</a></li><li><a class="on-this-page__link" href="#summary">Summary</a></li><li><a class="on-this-page__link" href="#what-comes-next">What Comes Next</a></li><li><a class="on-this-page__link" href="#frequently-asked-questions">Frequently Asked Questions</a></li><li><a class="on-this-page__link" href="#glossary-terms-introduced">Glossary Terms Introduced</a></li><li><a class="on-this-page__link" href="#references-and-further-reading">References and Further Reading</a></li><li><a class="on-this-page__link" href="#revision-history">Revision History</a></li></ul></details>
 
         <div class="article-single__body handbook-body">
 
@@ -1739,6 +1787,28 @@
 <p><a href="chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html">Chapter 1</a> established <strong>what</strong> intelligent industrial systems are. This chapter established <strong>why</strong> organizations need them. One question remains.</p>
 <p>When a system receives a temperature, what physical process produced it? When motor current changes, what does that say about mechanical work? When a vibration pattern shifts, which mechanisms could explain it? When it evaluates an operation, how does it know what the machinery can physically do?</p>
 <p>Software engineering alone cannot answer these. <strong>Chapter 3 — How Does the Physical World They Interact With Actually Work?</strong> returns to machinery, energy, material movement, motors, gearboxes, bearings, conveyors, pumps, thermal behavior and degradation. The goal is not to turn software engineers into mechanical engineers, but to give them enough physical understanding to build software that reasons meaningfully about the real world.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>Q: If automation already works, why add anything?</strong>
+Because operating a machine and understanding an operation are different capabilities. Automation keeps the conveyor running; it was not designed to explain why one drive is diverging or what an interruption would do to the rest of the plant.</p>
+<p><strong>Q: Does every machine need predictive maintenance?</strong>
+No. The right strategy depends on the failure mechanism and its consequences. Cheap, non-critical components can run to failure; critical assets with detectable degradation may justify continuous monitoring.</p>
+<p><strong>Q: Is a 52.7% downtime reduction a realistic target for an IIoT project?</strong>
+No. That figure is a survey association between maintenance strategies, not a promised return. Benefits must be established against your own baseline.</p>
+<p><strong>Q: Why do so many pilots fail to scale?</strong>
+Pilots are configured and reviewed by hand. At scale the organization needs repeatable onboarding, data validation, configuration management, ownership and support.</p>
+<p><strong>Q: What should come first: the platform or the problem?</strong>
+The problem. Understand the operation, its losses and existing capabilities before choosing sensors, platforms, protocols or AI models.</p>
+<h2 id="glossary-terms-introduced">Glossary Terms Introduced</h2>
+<ul>
+<li><strong>Operational understanding gap</strong>: The difference between what an operation does and what the organization understands about it.</li>
+<li><strong>Unplanned downtime</strong>: Unavailability the organization has not prepared for.</li>
+<li><strong>P–F interval</strong>: The time between a failure becoming detectable (P) and functional failure (F).</li>
+<li><strong>Bottleneck</strong>: The stage that limits the throughput of the whole process.</li>
+<li><strong>Buffer</strong>: Stored material that lets a downstream stage continue while upstream is interrupted.</li>
+<li><strong>OEE (Overall Equipment Effectiveness)</strong>: An indicator combining availability, performance and quality losses.</li>
+<li><strong>Asset criticality</strong>: How important an asset is, judged by the consequences of its failure.</li>
+<li><strong>Value-realization chain</strong>: The sequence from observation to verified operational outcome through which a technical capability creates value.</li>
+</ul>
 <h2 id="references-and-further-reading">References and Further Reading</h2>
 <ol class="ix-refs">
 <li>[1] Thomas, D. and Weiss, B. (2020). <a href="https://doi.org/10.6028/NIST.AMS.100-34">Economics of Manufacturing Machinery Maintenance</a>. NIST AMS 100-34.<span>US machinery maintenance costs, losses and benefits.</span></li>
@@ -1767,6 +1837,23 @@
 </ol>
 
 <p>The conveyor, its buffer and its timings are synthetic teaching examples. Case-study figures are as reported by their sources and illustrate possible outcomes, not expected returns.</p>
+<h2 id="revision-history">Revision History</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>2026-12-08</td>
+<td>Initial website edition, condensed from the revised manuscript (evidence date 2026-12-06).</td>
+</tr>
+</tbody>
+</table>
         </div>
 
         <nav class="chapter-nav" aria-label="Chapter navigation">
@@ -1869,7 +1956,10 @@
 <li><a class="handbook-toc__link" href="#design-guidance">Design Guidance</a></li>
 <li><a class="handbook-toc__link" href="#summary">Summary</a></li>
 <li><a class="handbook-toc__link" href="#what-comes-next">What Comes Next</a></li>
+<li><a class="handbook-toc__link" href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+<li><a class="handbook-toc__link" href="#glossary-terms-introduced">Glossary Terms Introduced</a></li>
 <li><a class="handbook-toc__link" href="#references-and-further-reading">References and Further Reading</a></li>
+<li><a class="handbook-toc__link" href="#revision-history">Revision History</a></li>
 </ul>
 
 </div>

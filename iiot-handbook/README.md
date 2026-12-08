@@ -7,7 +7,7 @@ This collection lives at `/iiot-handbook/` and shares the engineering handbook r
 | 1 | What are intelligent industrial systems? | Revised ChatGPT manuscript (2026-12-02), condensed for the website on 2026-12-08 |
 | 2 | Why do we need them? | Revised ChatGPT manuscript (evidence date 2026-12-06), condensed for the website on 2026-12-08 |
 
-The website editions keep the explanations, worked conveyor case and references, and drop the exercises, quizzes, FAQ, glossary, acceptance-criteria tables and revision history of the source manuscripts. Worked examples, thresholds and timings are synthetic and intended for teaching. Case-study figures are as reported by their sources.
+The website editions keep the explanations, worked conveyor case and references, and drop the exercises, quizzes and acceptance-criteria tables of the source manuscripts. Like the agent handbook, each chapter ends with a short FAQ, the glossary terms it introduces and a revision history. Worked examples, thresholds and timings are synthetic and intended for teaching. Case-study figures are as reported by their sources.
 
 ## Figures
 

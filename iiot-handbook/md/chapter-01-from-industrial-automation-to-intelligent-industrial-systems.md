@@ -1079,6 +1079,33 @@ The conveyor shows the core idea. Its controller worked, its total output never 
 
 This chapter established **what** intelligent industrial systems are. [Chapter 2](chapter-02-why-do-we-need-intelligent-industrial-systems.html) asks **why** industrial organizations need them: what conventional automation leaves unanswered, how equipment problems become operational problems, and how technical capability turns into operational value. Chapter 3 will then turn to the physical world these systems observe: machines, energy, motion, heat and degradation.
 
+## Frequently Asked Questions
+
+**Q: Does IIoT require the cloud or the public internet?**
+No. Many IIoT systems run entirely on-site, with edge and on-premises computing. Cloud services are useful for fleet analytics and model training, but they are a placement choice, not a requirement.
+
+**Q: Is IIoT the same as Industry 4.0?**
+No. Industry 4.0 is the broader transformation of operations, engineering and value chains. IIoT is one of its key enablers: making industrial information available and useful across systems.
+
+**Q: Will IIoT replace PLCs and SCADA?**
+No. Controllers, drives and protection functions keep their responsibilities. A well-designed IIoT system reuses what exists and adds observation, context and interpretation around it.
+
+**Q: Do I need AI to build an intelligent industrial system?**
+Not necessarily. Thresholds, stateful rules, statistics and physics-based models solve many problems. Use machine learning or agents only where simpler mechanisms are not sufficient.
+
+**Q: Why start with a read-only system?**
+It lets you evaluate acquisition, context and diagnostic value without granting software any new authority over equipment. Write access is a separate, explicit design decision.
+
+## Glossary Terms Introduced
+- **IIoT**: Connecting industrial equipment and systems so that industrial information becomes available and useful across system boundaries.
+- **Cyber-physical system (CPS)**: Computation coupled with a physical process, each continuously influencing the other.
+- **OT (operational technology)**: Systems that observe, manage or interact with physical operations.
+- **Interoperability**: Systems agreeing on meaning and behavior, not just exchanging messages.
+- **Observed state**: The measurements, events and reported states available about equipment, as distinct from its physical and inferred state.
+- **Brownfield**: Adding capabilities to an industrial environment that already runs.
+- **Operational authority**: The explicit permission to recommend, request or execute operations on physical equipment.
+- **Stale data**: A last known value whose age exceeds what a decision can tolerate.
+
 ## References and Further Reading
 
 <ol class="ix-refs">
@@ -1100,3 +1127,9 @@ This chapter established **what** intelligent industrial systems are. [Chapter 2
 </ol>
 
 The conveyor, its measurements and its thresholds are synthetic teaching examples. They show how observations, physical relationships, context and responsibilities combine into engineering reasoning, not that a particular diagnostic method works on real conveyors.
+
+## Revision History
+| Version | Date | Changes |
+|---------|------|---------|
+| v1.1 | 2026-12-08 | Website edition: condensed, figures rebuilt, interactive figures added, exercises and quizzes removed. |
+| v1.0 | 2026-12-02 | Initial revised manuscript. |

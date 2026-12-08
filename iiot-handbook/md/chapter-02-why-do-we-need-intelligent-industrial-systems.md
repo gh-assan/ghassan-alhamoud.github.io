@@ -1155,6 +1155,33 @@ When a system receives a temperature, what physical process produced it? When mo
 
 Software engineering alone cannot answer these. **Chapter 3 — How Does the Physical World They Interact With Actually Work?** returns to machinery, energy, material movement, motors, gearboxes, bearings, conveyors, pumps, thermal behavior and degradation. The goal is not to turn software engineers into mechanical engineers, but to give them enough physical understanding to build software that reasons meaningfully about the real world.
 
+## Frequently Asked Questions
+
+**Q: If automation already works, why add anything?**
+Because operating a machine and understanding an operation are different capabilities. Automation keeps the conveyor running; it was not designed to explain why one drive is diverging or what an interruption would do to the rest of the plant.
+
+**Q: Does every machine need predictive maintenance?**
+No. The right strategy depends on the failure mechanism and its consequences. Cheap, non-critical components can run to failure; critical assets with detectable degradation may justify continuous monitoring.
+
+**Q: Is a 52.7% downtime reduction a realistic target for an IIoT project?**
+No. That figure is a survey association between maintenance strategies, not a promised return. Benefits must be established against your own baseline.
+
+**Q: Why do so many pilots fail to scale?**
+Pilots are configured and reviewed by hand. At scale the organization needs repeatable onboarding, data validation, configuration management, ownership and support.
+
+**Q: What should come first: the platform or the problem?**
+The problem. Understand the operation, its losses and existing capabilities before choosing sensors, platforms, protocols or AI models.
+
+## Glossary Terms Introduced
+- **Operational understanding gap**: The difference between what an operation does and what the organization understands about it.
+- **Unplanned downtime**: Unavailability the organization has not prepared for.
+- **P–F interval**: The time between a failure becoming detectable (P) and functional failure (F).
+- **Bottleneck**: The stage that limits the throughput of the whole process.
+- **Buffer**: Stored material that lets a downstream stage continue while upstream is interrupted.
+- **OEE (Overall Equipment Effectiveness)**: An indicator combining availability, performance and quality losses.
+- **Asset criticality**: How important an asset is, judged by the consequences of its failure.
+- **Value-realization chain**: The sequence from observation to verified operational outcome through which a technical capability creates value.
+
 ## References and Further Reading
 
 <ol class="ix-refs">
@@ -1184,3 +1211,8 @@ Software engineering alone cannot answer these. **Chapter 3 — How Does the Phy
 </ol>
 
 The conveyor, its buffer and its timings are synthetic teaching examples. Case-study figures are as reported by their sources and illustrate possible outcomes, not expected returns.
+
+## Revision History
+| Version | Date | Changes |
+|---------|------|---------|
+| v1.0 | 2026-12-08 | Initial website edition, condensed from the revised manuscript (evidence date 2026-12-06). |

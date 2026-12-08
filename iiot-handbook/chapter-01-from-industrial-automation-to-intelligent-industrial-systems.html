@@ -76,6 +76,54 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does IIoT require the cloud or the public internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Many IIoT systems run entirely on-site, with edge and on-premises computing. Cloud services are useful for fleet analytics and model training, but they are a placement choice, not a requirement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is IIoT the same as Industry 4.0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Industry 4.0 is the broader transformation of operations, engineering and value chains. IIoT is one of its key enablers: making industrial information available and useful across systems."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will IIoT replace PLCs and SCADA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Controllers, drives and protection functions keep their responsibilities. A well-designed IIoT system reuses what exists and adds observation, context and interpretation around it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need AI to build an intelligent industrial system?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Thresholds, stateful rules, statistics and physics-based models solve many problems. Use machine learning or agents only where simpler mechanisms are not sufficient."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why start with a read-only system?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It lets you evaluate acquisition, context and diagnostic value without granting software any new authority over equipment. Write access is a separate, explicit design decision."
+      }
+    }
+  ]
+}
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="Ghassan Alhamoud — AI Architecture &amp; Automation" href="/rss.xml" />
@@ -129,7 +177,7 @@
 
         <div class="prerequisites-box"><h3 class="prerequisites-box__title">Prerequisites</h3><p class="prerequisites-box__text">No industrial automation experience required. Familiarity with software engineering and networking is helpful.</p></div>
 
-        <details class="on-this-page"><summary>On this page</summary><ul class="on-this-page__list"><li><a class="on-this-page__link" href="#if-you-only-read-one-section">If You Only Read One Section</a></li><li><a class="on-this-page__link" href="#the-opening-problem-a-conveyor-that-cannot-explain-itself">The Opening Problem: A Conveyor That Cannot Explain Itself</a></li><li><a class="on-this-page__link" href="#from-automation-to-industry-40">From Automation to Industry 4.0</a></li><li><a class="on-this-page__link" href="#smart-factories-connected-products-and-industry-50">Smart Factories, Connected Products and Industry 5.0</a></li><li><a class="on-this-page__link" href="#it-ot-and-the-building-blocks-of-industrial-systems">IT, OT and the Building Blocks of Industrial Systems</a></li><li><a class="on-this-page__link" href="#how-an-intelligent-industrial-system-works">How an Intelligent Industrial System Works</a></li><li><a class="on-this-page__link" href="#reference-architectures-and-maturity">Reference Architectures and Maturity</a></li><li><a class="on-this-page__link" href="#worked-example-from-a-connected-conveyor-to-an-intelligent-conveyor">Worked Example: From a Connected Conveyor to an Intelligent Conveyor</a></li><li><a class="on-this-page__link" href="#choosing-an-architecture">Choosing an Architecture</a></li><li><a class="on-this-page__link" href="#when-things-go-wrong">When Things Go Wrong</a></li><li><a class="on-this-page__link" href="#safety-security-and-authority">Safety, Security and Authority</a></li><li><a class="on-this-page__link" href="#design-principles">Design Principles</a></li><li><a class="on-this-page__link" href="#summary">Summary</a></li><li><a class="on-this-page__link" href="#what-comes-next">What Comes Next</a></li><li><a class="on-this-page__link" href="#references-and-further-reading">References and Further Reading</a></li></ul></details>
+        <details class="on-this-page"><summary>On this page</summary><ul class="on-this-page__list"><li><a class="on-this-page__link" href="#if-you-only-read-one-section">If You Only Read One Section</a></li><li><a class="on-this-page__link" href="#the-opening-problem-a-conveyor-that-cannot-explain-itself">The Opening Problem: A Conveyor That Cannot Explain Itself</a></li><li><a class="on-this-page__link" href="#from-automation-to-industry-40">From Automation to Industry 4.0</a></li><li><a class="on-this-page__link" href="#smart-factories-connected-products-and-industry-50">Smart Factories, Connected Products and Industry 5.0</a></li><li><a class="on-this-page__link" href="#it-ot-and-the-building-blocks-of-industrial-systems">IT, OT and the Building Blocks of Industrial Systems</a></li><li><a class="on-this-page__link" href="#how-an-intelligent-industrial-system-works">How an Intelligent Industrial System Works</a></li><li><a class="on-this-page__link" href="#reference-architectures-and-maturity">Reference Architectures and Maturity</a></li><li><a class="on-this-page__link" href="#worked-example-from-a-connected-conveyor-to-an-intelligent-conveyor">Worked Example: From a Connected Conveyor to an Intelligent Conveyor</a></li><li><a class="on-this-page__link" href="#choosing-an-architecture">Choosing an Architecture</a></li><li><a class="on-this-page__link" href="#when-things-go-wrong">When Things Go Wrong</a></li><li><a class="on-this-page__link" href="#safety-security-and-authority">Safety, Security and Authority</a></li><li><a class="on-this-page__link" href="#design-principles">Design Principles</a></li><li><a class="on-this-page__link" href="#summary">Summary</a></li><li><a class="on-this-page__link" href="#what-comes-next">What Comes Next</a></li><li><a class="on-this-page__link" href="#frequently-asked-questions">Frequently Asked Questions</a></li><li><a class="on-this-page__link" href="#glossary-terms-introduced">Glossary Terms Introduced</a></li><li><a class="on-this-page__link" href="#references-and-further-reading">References and Further Reading</a></li><li><a class="on-this-page__link" href="#revision-history">Revision History</a></li></ul></details>
 
         <div class="article-single__body handbook-body">
 
@@ -1543,6 +1591,28 @@
 </table>
 <h2 id="what-comes-next">What Comes Next</h2>
 <p>This chapter established <strong>what</strong> intelligent industrial systems are. <a href="chapter-02-why-do-we-need-intelligent-industrial-systems.html">Chapter 2</a> asks <strong>why</strong> industrial organizations need them: what conventional automation leaves unanswered, how equipment problems become operational problems, and how technical capability turns into operational value. Chapter 3 will then turn to the physical world these systems observe: machines, energy, motion, heat and degradation.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>Q: Does IIoT require the cloud or the public internet?</strong>
+No. Many IIoT systems run entirely on-site, with edge and on-premises computing. Cloud services are useful for fleet analytics and model training, but they are a placement choice, not a requirement.</p>
+<p><strong>Q: Is IIoT the same as Industry 4.0?</strong>
+No. Industry 4.0 is the broader transformation of operations, engineering and value chains. IIoT is one of its key enablers: making industrial information available and useful across systems.</p>
+<p><strong>Q: Will IIoT replace PLCs and SCADA?</strong>
+No. Controllers, drives and protection functions keep their responsibilities. A well-designed IIoT system reuses what exists and adds observation, context and interpretation around it.</p>
+<p><strong>Q: Do I need AI to build an intelligent industrial system?</strong>
+Not necessarily. Thresholds, stateful rules, statistics and physics-based models solve many problems. Use machine learning or agents only where simpler mechanisms are not sufficient.</p>
+<p><strong>Q: Why start with a read-only system?</strong>
+It lets you evaluate acquisition, context and diagnostic value without granting software any new authority over equipment. Write access is a separate, explicit design decision.</p>
+<h2 id="glossary-terms-introduced">Glossary Terms Introduced</h2>
+<ul>
+<li><strong>IIoT</strong>: Connecting industrial equipment and systems so that industrial information becomes available and useful across system boundaries.</li>
+<li><strong>Cyber-physical system (CPS)</strong>: Computation coupled with a physical process, each continuously influencing the other.</li>
+<li><strong>OT (operational technology)</strong>: Systems that observe, manage or interact with physical operations.</li>
+<li><strong>Interoperability</strong>: Systems agreeing on meaning and behavior, not just exchanging messages.</li>
+<li><strong>Observed state</strong>: The measurements, events and reported states available about equipment, as distinct from its physical and inferred state.</li>
+<li><strong>Brownfield</strong>: Adding capabilities to an industrial environment that already runs.</li>
+<li><strong>Operational authority</strong>: The explicit permission to recommend, request or execute operations on physical equipment.</li>
+<li><strong>Stale data</strong>: A last known value whose age exceeds what a decision can tolerate.</li>
+</ul>
 <h2 id="references-and-further-reading">References and Further Reading</h2>
 <ol class="ix-refs">
 <li>[1] Forschungsunion and acatech (2013). <a href="https://en.acatech.de/publication/recommendations-for-implementing-the-strategic-initiative-industrie-4-0-final-report-of-the-industrie-4-0-working-group/">Recommendations for Implementing the Strategic Initiative INDUSTRIE 4.0</a>.<span>The founding report of the German Industrie 4.0 initiative.</span></li>
@@ -1563,6 +1633,28 @@
 </ol>
 
 <p>The conveyor, its measurements and its thresholds are synthetic teaching examples. They show how observations, physical relationships, context and responsibilities combine into engineering reasoning, not that a particular diagnostic method works on real conveyors.</p>
+<h2 id="revision-history">Revision History</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.1</td>
+<td>2026-12-08</td>
+<td>Website edition: condensed, figures rebuilt, interactive figures added, exercises and quizzes removed.</td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>2026-12-02</td>
+<td>Initial revised manuscript.</td>
+</tr>
+</tbody>
+</table>
         </div>
 
         <nav class="chapter-nav" aria-label="Chapter navigation">
@@ -1662,7 +1754,10 @@
 <li><a class="handbook-toc__link" href="#design-principles">Design Principles</a></li>
 <li><a class="handbook-toc__link" href="#summary">Summary</a></li>
 <li><a class="handbook-toc__link" href="#what-comes-next">What Comes Next</a></li>
+<li><a class="handbook-toc__link" href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+<li><a class="handbook-toc__link" href="#glossary-terms-introduced">Glossary Terms Introduced</a></li>
 <li><a class="handbook-toc__link" href="#references-and-further-reading">References and Further Reading</a></li>
+<li><a class="handbook-toc__link" href="#revision-history">Revision History</a></li>
 </ul>
 
 </div>
