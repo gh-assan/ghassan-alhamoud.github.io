@@ -1,0 +1,492 @@
+/* IIoT handbook figures.
+   Diagrams are HTML/CSS (they reflow at any width) or inline SVG drawn with
+   the theme tokens below, so every figure follows the light and dark themes.
+   Animations explain one mechanism each, pause off-screen, offer a pause
+   control and stop entirely under prefers-reduced-motion. */
+
+.handbook-body {
+  --ix-teal: #45b8aa;
+  --ix-amber: #dda55a;
+  --ix-violet: #a19ee8;
+  --ix-red: #ff6b7d;
+  --ix-blue: #6aa8f0;
+  --ix-line: #7d8590;
+  --ix-ink: var(--text-primary);
+  --ix-sub: var(--text-secondary);
+  --ix-paper: var(--bg-primary);
+  --ix-tint: 12%;
+}
+
+[data-theme="nature"] .handbook-body {
+  --ix-teal: #1d8a7c;
+  --ix-amber: #b06a12;
+  --ix-violet: #5856b5;
+  --ix-red: #c22f3f;
+  --ix-blue: #2f6fc0;
+  --ix-line: #7b8794;
+  --ix-tint: 9%;
+}
+
+/* ----- Figure frame ----- */
+.handbook-body .ix-fig {
+  container-type: inline-size;
+  position: relative;
+  margin: 2rem 0;
+  padding: clamp(1rem, 3.5vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--bg-secondary);
+  min-width: 0;
+}
+.handbook-body .ix-fig > figcaption {
+  margin-top: 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ix-sub);
+}
+.handbook-body .ix-fig > figcaption b { color: var(--ix-ink); }
+.ix-title {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ix-sub);
+}
+.ix-note {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--ix-ink);
+}
+.ix-narrow { max-width: 34rem; margin-inline: auto; }
+
+/* ----- Nodes ----- */
+.ix-node {
+  --ix-c: var(--ix-line);
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid color-mix(in srgb, var(--ix-c) 75%, transparent);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--ix-c) var(--ix-tint), var(--ix-paper));
+  text-align: center;
+  line-height: 1.35;
+  list-style: none;
+}
+.ix-node > b { display: block; font-weight: 700; color: var(--ix-ink); }
+.ix-node > span { display: block; margin-top: 0.15rem; font-size: 0.85rem; color: var(--ix-sub); }
+.ix-node > small { display: block; margin-top: 0.2rem; font-size: 0.8rem; font-weight: 650; color: var(--ix-c); }
+.ix-left { text-align: left; }
+.ix-teal { --ix-c: var(--ix-teal); }
+.ix-amber { --ix-c: var(--ix-amber); }
+.ix-violet { --ix-c: var(--ix-violet); }
+.ix-red { --ix-c: var(--ix-red); }
+.ix-plain { background: var(--ix-paper); }
+.ix-dashed { border-style: dashed; }
+.ix-chip {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--ix-c, var(--ix-line)) 16%, var(--ix-paper));
+  font-size: 0.85rem;
+  color: var(--ix-ink);
+}
+
+/* ----- Vertical flow with arrows ----- */
+.handbook-body .ix-stack {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+.ix-stack > * { position: relative; }
+.ix-stack > * + *::before,
+.ix-stack > * + *::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+.ix-stack > * + *::before {
+  top: -1.4rem;
+  height: 1.05rem;
+  border-left: 2px solid var(--ix-line);
+}
+.ix-stack > * + *::after {
+  top: -0.55rem;
+  border: 0.32rem solid transparent;
+  border-top: 0.42rem solid var(--ix-line);
+  border-bottom: 0;
+}
+.ix-stack.ix-tight { gap: 1.1rem; }
+.ix-stack.ix-tight > * + *::before { top: -1.05rem; height: 0.7rem; }
+.ix-stack.ix-tight > * + *::after { top: -0.5rem; }
+.ix-stack.ix-plainlinks > * + *::after { display: none; }
+.ix-stack.ix-plainlinks > * + *::before { top: -1.5rem; height: 1.5rem; }
+.ix-stack > .ix-label { padding: 0; border: 0; background: none; text-align: center; font-size: 0.85rem; color: var(--ix-sub); }
+
+/* ----- Horizontal flow; becomes a vertical flow in narrow figures ----- */
+.handbook-body .ix-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+}
+.ix-row > * { position: relative; display: flex; flex-direction: column; justify-content: center; }
+.ix-row > * + *::before,
+.ix-row > * + *::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+.ix-row > * + *::before { left: -1.45rem; width: 1.1rem; border-top: 2px solid var(--ix-line); }
+.ix-row > * + *::after {
+  left: -0.6rem;
+  border: 0.32rem solid transparent;
+  border-left: 0.42rem solid var(--ix-line);
+  border-right: 0;
+}
+.ix-row.ix-both > * + *::before { left: -1.25rem; width: 0.9rem; }
+.ix-row.ix-both > * + *::after { display: none; }
+@container (max-width: 36rem) {
+  .handbook-body .ix-row { grid-auto-flow: row; gap: 1.5rem; }
+  .ix-row > * + *::before { top: -1.4rem; left: 50%; width: 0; height: 1.05rem; translate: -50% 0; border-top: 0; border-left: 2px solid var(--ix-line); }
+  .ix-row > * + *::after { top: -0.55rem; left: 50%; translate: -50% 0; border: 0.32rem solid transparent; border-top: 0.42rem solid var(--ix-line); border-bottom: 0; }
+}
+
+/* ----- Grids, columns and nested boundaries ----- */
+.handbook-body .ix-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--ix-cols, 2), minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+.ix-grid.ix-3 { --ix-cols: 3; }
+.ix-grid.ix-4 { --ix-cols: 4; }
+@container (max-width: 36rem) {
+  .ix-grid.ix-3, .ix-grid.ix-4 { --ix-cols: 2; }
+}
+@container (max-width: 22rem) {
+  .handbook-body .ix-grid { --ix-cols: 1; }
+}
+.ix-split { position: relative; column-gap: 2rem; }
+.ix-split::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem auto -0.25rem 50%;
+  border-left: 2px dashed var(--ix-amber);
+}
+@container (max-width: 22rem) { .ix-split::after { display: none; } }
+
+.ix-box {
+  --ix-c: var(--ix-line);
+  position: relative;
+  padding: 0.9rem;
+  border: 1.5px solid color-mix(in srgb, var(--ix-c) 80%, transparent);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--ix-c) 6%, var(--ix-paper));
+}
+.ix-box > .ix-head { margin: 0 0 0.75rem; font-weight: 700; color: var(--ix-ink); line-height: 1.3; }
+.ix-box > .ix-head > span { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ix-sub); }
+.ix-box > .ix-head.ix-caps { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ix-c); }
+.ix-box > :last-child { margin-bottom: 0; }
+.ix-box .ix-box { margin-top: 0.25rem; }
+.ix-box > * + * { margin-top: 0.75rem; }
+.ix-box > .ix-head + * { margin-top: 0; }
+
+.ix-cols { display: grid; grid-template-columns: repeat(var(--ix-cols, 3), minmax(0, 1fr)); gap: 0.9rem; }
+.ix-cols.ix-2 { --ix-cols: 2; }
+@container (max-width: 36rem) { .ix-cols { --ix-cols: 1; } }
+.ix-col > .ix-head { text-align: center; }
+.ix-list { display: grid; gap: 0.45rem; margin: 0; padding: 0; }
+.ix-list > li { list-style: none; margin: 0; padding: 0.45rem 0.6rem; border-radius: 0.4rem; background: color-mix(in srgb, var(--ix-c, var(--ix-line)) 14%, var(--ix-paper)); text-align: center; font-size: 0.9rem; color: var(--ix-ink); }
+
+/* Connector between two stacked parts ("joins"). */
+.ix-join {
+  display: block;
+  width: 2px;
+  height: 1.25rem;
+  margin: 0.35rem auto;
+  background: var(--ix-c, var(--ix-line));
+}
+.ix-join.ix-up { position: relative; }
+.ix-join.ix-up::before {
+  content: "";
+  position: absolute;
+  top: -0.3rem;
+  left: 50%;
+  translate: -50% 0;
+  border: 0.32rem solid transparent;
+  border-bottom: 0.42rem solid var(--ix-c, var(--ix-line));
+  border-top: 0;
+}
+.ix-join.ix-down::after {
+  content: "";
+  position: absolute;
+  margin: 1.2rem 0 0 -0.32rem;
+  border: 0.32rem solid transparent;
+  border-top: 0.42rem solid var(--ix-c, var(--ix-line));
+  border-bottom: 0;
+}
+
+/* ----- Loop: a flow with a dashed return path ----- */
+.ix-loop { display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem; align-items: stretch; }
+.ix-loop > .ix-return {
+  position: relative;
+  margin: 1.6rem 0 1.6rem 0.4rem;
+  border: 2px dashed var(--ix-line);
+  border-left: 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.ix-loop > .ix-return::before {
+  content: "";
+  position: absolute;
+  top: -0.42rem;
+  left: -0.25rem;
+  border: 0.32rem solid transparent;
+  border-right: 0.42rem solid var(--ix-line);
+  border-left: 0;
+}
+.ix-loop > .ix-return > span {
+  position: absolute;
+  inset: 0 -0.15rem 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  translate: 55% 0;
+  writing-mode: vertical-rl;
+  font-size: 0.8rem;
+  color: var(--ix-sub);
+  background: var(--bg-secondary);
+  padding-block: 0.5rem;
+  margin-block: auto;
+  height: max-content;
+}
+
+/* ----- Timeline (eras, stages) ----- */
+.handbook-body .ix-timeline { display: grid; grid-template-columns: repeat(var(--ix-cols, 4), minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; counter-reset: ix-step; }
+.ix-timeline > li { list-style: none; position: relative; margin: 0; padding: 2.1rem 0.75rem 0.85rem; border-top: 3px solid var(--ix-c, var(--ix-line)); background: color-mix(in srgb, var(--ix-c, var(--ix-line)) 7%, var(--ix-paper)); border-radius: 0 0 0.6rem 0.6rem; }
+.ix-timeline > li::before { counter-increment: ix-step; content: counter(ix-step, decimal-leading-zero); position: absolute; top: 0.55rem; left: 0.75rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ix-c, var(--ix-line)); }
+.ix-timeline > li > b { display: block; color: var(--ix-ink); line-height: 1.3; }
+.ix-timeline > li > em { display: block; margin: 0.2rem 0 0.4rem; font-style: normal; font-size: 0.8rem; color: var(--ix-c, var(--ix-sub)); font-weight: 650; }
+.ix-timeline > li > span { display: block; font-size: 0.85rem; color: var(--ix-sub); line-height: 1.45; }
+.ix-timeline.ix-3 { --ix-cols: 3; }
+.ix-timeline.ix-5 { --ix-cols: 5; }
+@container (max-width: 46rem) { .handbook-body .ix-timeline.ix-5 { --ix-cols: 3; } }
+@container (max-width: 34rem) { .handbook-body .ix-timeline { --ix-cols: 2; } .handbook-body .ix-timeline.ix-3 { --ix-cols: 1; } }
+@container (max-width: 24rem) { .handbook-body .ix-timeline { --ix-cols: 1; } }
+
+/* ----- Inline SVG figures ----- */
+.ix-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ix-svg text { fill: var(--ix-ink); font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 15px; }
+.ix-svg .t-b { font-weight: 700; }
+.ix-svg .t-s { fill: var(--ix-sub); font-size: 13px; }
+.ix-svg .t-xs { fill: var(--ix-sub); font-size: 12px; }
+.ix-svg .t-k { fill: var(--ix-sub); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; }
+.ix-svg .t-teal { fill: var(--ix-teal); }
+.ix-svg .t-amber { fill: var(--ix-amber); }
+.ix-svg .t-violet { fill: var(--ix-violet); }
+.ix-svg .t-red { fill: var(--ix-red); }
+.ix-svg .grid { stroke: var(--ix-line); stroke-opacity: 0.28; stroke-width: 1; }
+.ix-svg .axis { stroke: var(--ix-line); stroke-width: 1.25; fill: none; }
+.ix-svg .ln { fill: none; stroke: var(--ix-line); stroke-width: 1.75; }
+.ix-svg .ln-dash { stroke-dasharray: 6 5; }
+.ix-svg .s-teal { stroke: var(--ix-teal); }
+.ix-svg .s-amber { stroke: var(--ix-amber); }
+.ix-svg .s-violet { stroke: var(--ix-violet); }
+.ix-svg .s-red { stroke: var(--ix-red); }
+.ix-svg .s-blue { stroke: var(--ix-blue); }
+.ix-svg .series { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.ix-svg .f-teal { fill: var(--ix-teal); }
+.ix-svg .f-amber { fill: var(--ix-amber); }
+.ix-svg .f-violet { fill: var(--ix-violet); }
+.ix-svg .f-red { fill: var(--ix-red); }
+.ix-svg .f-blue { fill: var(--ix-blue); }
+.ix-svg .f-line { fill: var(--ix-line); }
+.ix-svg .f-paper { fill: var(--ix-paper); }
+.ix-svg .box { fill: color-mix(in srgb, var(--ix-line) var(--ix-tint), var(--ix-paper)); stroke: var(--ix-line); stroke-width: 1.5; }
+.ix-svg .box-teal { fill: color-mix(in srgb, var(--ix-teal) var(--ix-tint), var(--ix-paper)); stroke: var(--ix-teal); stroke-width: 1.5; }
+.ix-svg .box-amber { fill: color-mix(in srgb, var(--ix-amber) var(--ix-tint), var(--ix-paper)); stroke: var(--ix-amber); stroke-width: 1.5; }
+.ix-svg .box-violet { fill: color-mix(in srgb, var(--ix-violet) var(--ix-tint), var(--ix-paper)); stroke: var(--ix-violet); stroke-width: 1.5; }
+.ix-svg .area-teal { fill: var(--ix-teal); fill-opacity: 0.12; }
+.ix-svg .area-amber { fill: var(--ix-amber); fill-opacity: 0.14; }
+.ix-svg .metal { fill: color-mix(in srgb, var(--ix-line) 55%, var(--ix-paper)); stroke: color-mix(in srgb, var(--ix-line) 85%, var(--ix-ink)); stroke-width: 1.5; }
+.ix-svg .metal-dark { fill: color-mix(in srgb, var(--ix-line) 85%, var(--ix-ink)); }
+.ix-svg .material { fill: #a8865a; }
+[data-theme="nature"] .ix-svg .material { fill: #96764b; }
+
+.ix-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.2rem; margin: 0.75rem 0 0; padding: 0; font-size: 0.85rem; color: var(--ix-sub); }
+.ix-legend > li { list-style: none; margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; }
+.ix-legend > li::before { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--ix-c, var(--ix-line)); }
+.ix-legend > li.ix-dash::before { width: 1.1rem; height: 0; border-radius: 0; border-top: 2px dashed var(--ix-c); background: none; }
+
+.handbook-body .ix-fig details { margin-top: 0.75rem; font-size: 0.875rem; }
+.handbook-body .ix-fig details summary { cursor: pointer; color: var(--ix-sub); }
+.handbook-body .ix-fig details table { margin-top: 0.5rem; }
+
+/* ----- Readout cards ----- */
+.ix-readout { display: grid; gap: 0.25rem; padding: 0.9rem 1rem; border-radius: 0.6rem; border: 1.5px solid var(--ix-c, var(--border)); background: var(--ix-paper); }
+.ix-readout > .ix-k { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ix-sub); }
+.ix-readout > .ix-v { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ix-ink); line-height: 1.2; }
+.ix-readout > .ix-s { font-weight: 650; color: var(--ix-c, var(--ix-sub)); }
+.ix-readout > .ix-m { font-size: 0.85rem; color: var(--ix-sub); }
+.ix-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; background: color-mix(in srgb, var(--ix-c, var(--ix-line)) 18%, var(--ix-paper)); color: var(--ix-c, var(--ix-ink)); }
+
+/* Assessment card (operator-facing output) */
+.ix-assess { border: 1.5px solid var(--ix-amber); border-radius: 0.8rem; background: var(--ix-paper); overflow: hidden; }
+.ix-assess > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0.85rem 1rem; background: color-mix(in srgb, var(--ix-amber) 12%, var(--ix-paper)); }
+.ix-assess > header b { display: block; color: var(--ix-ink); }
+.ix-assess > header span { font-size: 0.85rem; color: var(--ix-sub); }
+.ix-assess dl { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 0.6rem 1rem; margin: 0; padding: 1rem; }
+.ix-assess dt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ix-sub); }
+.ix-assess dd { margin: 0; font-size: 0.92rem; color: var(--ix-ink); }
+.ix-assess > footer { padding: 0.65rem 1rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--ix-sub); }
+@container (max-width: 30rem) { .ix-assess dl { grid-template-columns: 1fr; gap: 0.2rem; } .ix-assess dd { margin-bottom: 0.5rem; } }
+
+/* ----- Interactive controls ----- */
+.ix-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1rem; }
+.ix-controls label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--ix-ink); }
+.ix-controls input[type="range"] { width: min(18rem, 100%); accent-color: var(--ix-teal); }
+.ix-controls output { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 3.5rem; }
+.ix-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--ix-paper);
+  color: var(--ix-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.ix-btn:hover { border-color: var(--ix-teal); }
+.ix-btn[aria-pressed="true"] { border-color: var(--ix-teal); background: color-mix(in srgb, var(--ix-teal) 14%, var(--ix-paper)); }
+.ix-fig :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ix-status { margin: 1rem 0 0; padding: 0.75rem 0.9rem; border-inline-start: 3px solid var(--ix-c, var(--ix-line)); background: var(--ix-paper); border-radius: 0 0.5rem 0.5rem 0; font-size: 0.92rem; color: var(--ix-ink); }
+.ix-status b { color: var(--ix-c, var(--ix-ink)); }
+.ix-live[hidden] { display: none; }
+.ix-pause {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--ix-paper);
+  color: var(--ix-sub);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* ----- Bars drawn in HTML (interactive figures) ----- */
+.ix-bars { display: grid; grid-template-columns: repeat(var(--ix-cols, 3), minmax(0, 1fr)); gap: 1rem; align-items: end; height: 13rem; padding: 0 0.25rem; border-bottom: 1.5px solid var(--ix-line); position: relative; }
+.ix-bars > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-height: 0; }
+.ix-bars .ix-bar { flex: none; }
+.ix-bars .ix-bar { width: min(4.5rem, 80%); height: var(--h, 0%); border-radius: 0.4rem 0.4rem 0 0; background: var(--ix-c, var(--ix-teal)); transition: height 0.45s cubic-bezier(0.33, 1, 0.68, 1), background-color 0.3s; }
+.ix-bars .ix-val { font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 0.3rem; color: var(--ix-ink); }
+.ix-bars-labels { display: grid; grid-template-columns: repeat(var(--ix-cols, 3), minmax(0, 1fr)); gap: 1rem; margin-top: 0.4rem; text-align: center; font-size: 0.85rem; color: var(--ix-sub); }
+.ix-limit { position: absolute; left: 0; right: 0; bottom: var(--at, 75%); border-top: 2px dashed var(--ix-amber); }
+.ix-limit > span { position: absolute; right: 0; bottom: 0.2rem; font-size: 0.75rem; color: var(--ix-amber); font-weight: 700; background: var(--bg-secondary); padding-inline: 0.25rem; }
+
+/* Gauge for observation age */
+.ix-gauge { position: relative; height: 0.9rem; border-radius: 999px; background: color-mix(in srgb, var(--ix-amber) 16%, var(--ix-paper)); overflow: hidden; }
+.ix-gauge > i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background: var(--ix-c, var(--ix-teal)); border-radius: inherit; transition: width 0.9s linear, background-color 0.3s; }
+.ix-gauge > b { position: absolute; top: 0; bottom: 0; left: var(--limit, 25%); width: 2px; background: var(--ix-ink); }
+
+/* Warning-window track (chapter 2) */
+.ix-track { display: grid; gap: 0.35rem; margin-top: 0.75rem; }
+.ix-track > p { margin: 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ix-sub); }
+.ix-lane { position: relative; display: flex; min-height: 2.6rem; border-radius: 0.5rem; background: color-mix(in srgb, var(--ix-line) 10%, var(--ix-paper)); overflow: hidden; }
+.ix-lane > .ix-seg { flex: 0 0 var(--w, 0%); display: grid; place-items: center; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 0.78rem; font-weight: 650; color: var(--ix-ink); background: color-mix(in srgb, var(--ix-c, var(--ix-teal)) 28%, var(--ix-paper)); border-right: 2px solid var(--ix-paper); transition: flex-basis 0.45s cubic-bezier(0.33, 1, 0.68, 1); }
+.ix-lane > .ix-seg.ix-gone { border-right-width: 0; }
+.ix-lane > .ix-mark { position: absolute; top: 0; bottom: 0; left: var(--at); border-left: 2.5px dashed var(--ix-red); }
+.ix-lane > .ix-mark > span { position: absolute; top: 0.15rem; left: 0.3rem; font-size: 0.75rem; font-weight: 700; color: var(--ix-red); white-space: nowrap; }
+.ix-scale { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ix-sub); font-variant-numeric: tabular-nums; }
+
+/* Buffer tank (chapter 2) */
+.ix-tankrow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+.ix-tankrow > .ix-arrow { color: var(--ix-line); font-size: 1.4rem; }
+.ix-tank { position: relative; justify-self: center; width: min(8rem, 100%); height: 9rem; border: 2px solid var(--ix-line); border-top: 0; border-radius: 0 0 0.7rem 0.7rem; background: var(--ix-paper); overflow: hidden; }
+.ix-tank > i { position: absolute; inset: auto 0 0 0; height: var(--h, 100%); background: color-mix(in srgb, var(--ix-amber) 55%, var(--ix-paper)); transition: height 0.6s cubic-bezier(0.33, 1, 0.68, 1); }
+.ix-tank > b { position: absolute; inset: 0; display: grid; place-items: center; font-variant-numeric: tabular-nums; color: var(--ix-ink); }
+@container (max-width: 36rem) { .ix-tankrow { grid-template-columns: 1fr; } .ix-tankrow > .ix-arrow { justify-self: center; rotate: 90deg; } }
+
+/* Big-number case figures */
+.ix-stat { display: grid; gap: 0.15rem; padding: 0.9rem 1rem; border-radius: 0.7rem; border: 1.5px solid color-mix(in srgb, var(--ix-c, var(--ix-teal)) 60%, transparent); background: color-mix(in srgb, var(--ix-c, var(--ix-teal)) 8%, var(--ix-paper)); }
+.ix-stat > b { font-size: clamp(1.25rem, 4cqi, 1.9rem); line-height: 1.1; color: var(--ix-c, var(--ix-teal)); font-variant-numeric: tabular-nums; }
+.ix-stat > span { font-size: 0.85rem; color: var(--ix-sub); }
+
+/* Chip rows and problem → capability pairs (chapter 2) */
+.ix-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; margin: 0.4rem 0; }
+.ix-chips > .ix-chip { min-width: 2.4rem; justify-content: center; font-weight: 700; }
+.ix-cols.ix-pairs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.4rem; row-gap: 0.5rem; }
+.ix-pairs > :nth-child(odd) { position: relative; }
+.ix-pairs > :nth-child(odd)::after { content: "→"; position: absolute; right: -1.75rem; top: 50%; translate: 0 -50%; color: var(--ix-line); font-weight: 700; }
+
+/* Chart data disclosure */
+.ix-data { margin-top: 0.75rem; font-size: 0.85rem; }
+.ix-data > summary { cursor: pointer; color: var(--ix-sub); min-height: 44px; display: flex; align-items: center; }
+.ix-data table { margin: 0.5rem 0 0; font-size: 0.85rem; }
+
+/* ----- Animations ----- */
+@keyframes ix-step-glow {
+  0%, 14% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ix-c) 45%, transparent); transform: scale(1.015); }
+  20%, 100% { box-shadow: 0 0 0 0 transparent; transform: none; }
+}
+.ix-anim .ix-seq > * { animation: ix-step-glow var(--ix-dur, 8.4s) ease-out infinite both; }
+.ix-anim .ix-seq > :nth-child(2) { animation-delay: calc(var(--ix-dur, 8.4s) / 7 * 1); }
+.ix-anim .ix-seq > :nth-child(3) { animation-delay: calc(var(--ix-dur, 8.4s) / 7 * 2); }
+.ix-anim .ix-seq > :nth-child(4) { animation-delay: calc(var(--ix-dur, 8.4s) / 7 * 3); }
+.ix-anim .ix-seq > :nth-child(5) { animation-delay: calc(var(--ix-dur, 8.4s) / 7 * 4); }
+.ix-anim .ix-seq > :nth-child(6) { animation-delay: calc(var(--ix-dur, 8.4s) / 7 * 5); }
+.ix-anim .ix-seq > :nth-child(7) { animation-delay: calc(var(--ix-dur, 8.4s) / 7 * 6); }
+
+@keyframes ix-belt { to { transform: translateX(-60px); } }
+@keyframes ix-spin { to { transform: rotate(360deg); } }
+@keyframes ix-throb { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes ix-travel { from { stroke-dashoffset: var(--ix-len, 200); } to { stroke-dashoffset: 0; } }
+@keyframes ix-fade-late { 0%, 55% { opacity: 0; } 65%, 100% { opacity: 1; } }
+@keyframes ix-drain { 0% { transform: scaleY(1); } 100% { transform: scaleY(0.08); } }
+@keyframes ix-dot-move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+.ix-anim .ix-belt-load { animation: ix-belt 2.4s linear infinite; }
+.ix-anim .ix-spin { transform-box: fill-box; transform-origin: center; animation: ix-spin 1.6s linear infinite; }
+.ix-anim .ix-throb { animation: ix-throb 1.8s ease-in-out infinite; }
+.ix-anim .ix-drain { transform-box: fill-box; transform-origin: bottom; animation: ix-drain 7s ease-in infinite alternate; }
+
+/* Sequence diagram: request travels, execution appears, acknowledgement is lost */
+@keyframes ix-seq-req { 0% { stroke-dashoffset: var(--ix-len, 320); } 18%, 100% { stroke-dashoffset: 0; } }
+@keyframes ix-seq-exec { 0%, 20% { opacity: 0; } 28%, 100% { opacity: 1; } }
+@keyframes ix-seq-ack { 0%, 36% { stroke-dashoffset: var(--ix-len, 200); opacity: 1; } 52% { stroke-dashoffset: 100; opacity: 1; } 58%, 100% { stroke-dashoffset: 100; opacity: 0.35; } }
+@keyframes ix-seq-lost { 0%, 52% { opacity: 0; } 58%, 100% { opacity: 1; } }
+@keyframes ix-seq-unknown { 0%, 66% { opacity: 0; } 74%, 100% { opacity: 1; } }
+.ix-anim .ix-seqdiag .ix-req { animation: ix-seq-req 7s ease-out infinite both; }
+.ix-anim .ix-seqdiag .ix-exec { animation: ix-seq-exec 7s ease-out infinite both; }
+.ix-anim .ix-seqdiag .ix-ack { stroke-dasharray: 200; animation: ix-seq-ack 7s linear infinite both; }
+.ix-anim .ix-seqdiag .ix-ack-t { animation: ix-seq-exec 7s ease-out infinite both; animation-delay: 2s; }
+.ix-anim .ix-seqdiag .ix-lost { animation: ix-seq-lost 7s ease-out infinite both; }
+.ix-anim .ix-seqdiag .ix-unknown { animation: ix-seq-unknown 7s ease-out infinite both; }
+
+.handbook-body .ix-fig.ix-anim { padding-top: 3.5rem; }
+.ix-paused *, .ix-paused *::before, .ix-paused *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ix-anim *, .ix-anim *::before, .ix-anim *::after { animation: none !important; transition: none !important; }
+  .ix-pause { display: none; }
+  .handbook-body .ix-fig.ix-anim { padding-top: clamp(1rem, 3.5vw, 1.75rem); }
+}
+
+/* Reference list */
+.handbook-body .ix-refs { padding-left: 0; }
+.handbook-body .ix-refs > li { list-style: none; margin-bottom: 0.9rem; }
+.handbook-body .ix-refs > li > span { display: block; font-size: 0.875rem; color: var(--ix-sub); }

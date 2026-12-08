@@ -10,6 +10,8 @@
     "build:iot-handbook": "python3 scripts/build-handbook.py --collection iot-handbook",
     "test:iot-visuals": "node tests/iot-visuals.cjs",
     "test:iot-sensors-visuals": "node tests/iot-static-visuals.cjs",
-    "test:iot-static-visuals": "node tests/iot-static-visuals.cjs"
+    "test:iot-static-visuals": "node tests/iot-static-visuals.cjs",
+    "build:iiot-handbook": "python3 scripts/build-handbook.py --collection iiot-handbook",
+    "test:iiot": "node --test tests/iiot-handbook.test.mjs"
   }
 }

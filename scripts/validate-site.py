@@ -59,7 +59,7 @@ FORBIDDEN = [
 ]
 
 PUBLISHED_GLOBS = ["*.html", "rss.xml", "sitemap.xml", "llms.txt"]
-PUBLISHED_DIRS = ["", "articles", "projects", "handbook", "iot-handbook", "research", "connect", "tamoz", "assets"]
+PUBLISHED_DIRS = ["", "articles", "projects", "handbook", "iot-handbook", "iiot-handbook", "research", "connect", "tamoz", "assets"]
 EXTRA_CODE_GLOBS = ["assets/js/*.js", "assets/css/*.css", "scripts/*.py"]
 
 CV_TIMELINE = [
@@ -125,7 +125,7 @@ def check_forbidden_surfaces():
             # Protocol terms and exact BLE state cells are not signup CTAs.
             candidate = text
             if pat == "subscribe":
-                candidate = re.sub(r'\bpublish/subscribe\b', '', candidate)
+                candidate = re.sub(r'\bpublish[-/]subscribe\b', '', candidate)
                 candidate = re.sub(r'<td>\s*connected(?: and|, not) subscribed\s*</td>', '', candidate)
             if pat.lower() in candidate:
                 offenders.append(f"{f.relative_to(ROOT)}: '{pat}'")
@@ -368,6 +368,7 @@ def check_content_validators():
         ["python3", "scripts/validate-projects.py"],
         ["python3", "scripts/validate-handbook.py"],
         ["python3", "scripts/validate-handbook.py", "--collection", "iot-handbook"],
+        ["python3", "scripts/validate-handbook.py", "--collection", "iiot-handbook"],
         ["python3", "scripts/validate-research.py"],
         ["python3", "-m", "unittest", "discover", "-s", "tests", "-q"],
     ]
@@ -570,7 +571,8 @@ def check_hero_contract():
 def check_handbook_mobile_toc():
     """Every handbook chapter exposes an 'On this page' control for small screens."""
     problems = []
-    for f in sorted([*(ROOT / "handbook").glob("chapter-*.html"), *(ROOT / "iot-handbook").glob("chapter-*.html")]):
+    for f in sorted(f for name in ("handbook", "iot-handbook", "iiot-handbook")
+                    for f in (ROOT / name).glob("chapter-*.html")):
         if "on-this-page" not in read(f):
             problems.append(f"handbook/{f.name}: no on-this-page control")
     report("handbook-mobile-toc", not problems, "; ".join(problems[:10]))

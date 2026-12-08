@@ -1,0 +1,72 @@
+{
+  "handbook": {
+    "title": "The IIoT Handbook",
+    "shortTitle": "IIoT Handbook",
+    "subtitle": "Foundations of intelligent industrial systems",
+    "code": "IIOT-CH",
+    "indexTagline": "Understand intelligent industrial systems",
+    "description": "Industrial automation, connected equipment, operational data and engineering judgment, taught through one worked conveyor case with interactive figures.",
+    "intro": "Follow a three-drive conveyor from local automation to industrial observation, diagnosis and operational value. Learn what intelligent industrial systems are, why organizations need them, and how trustworthy data, context and clear responsibilities lead to better decisions about physical equipment.",
+    "version": "1.0.0",
+    "baseUrl": "https://ghassan-alhamoud.com/iiot-handbook/",
+    "educationalLevel": "Beginner",
+    "courseWorkload": "PT1H10M",
+    "author": {
+      "name": "Ghassan Alhamoud",
+      "url": "https://ghassan-alhamoud.com/"
+    },
+    "chapters": [
+      {
+        "id": 1,
+        "slug": "from-industrial-automation-to-intelligent-industrial-systems",
+        "title": "From Industrial Automation to Intelligent Industrial Systems",
+        "shortTitle": "Industrial Automation to Intelligent Systems",
+        "subtitle": "What changes when industrial equipment becomes connected, observable, interoperable and intelligent?",
+        "description": "Follow a three-drive conveyor from automation to diagnosis. Learn IIoT architecture, reference models, load sharing, data freshness and why intelligence is not authority.",
+        "status": "published",
+        "editorialStatus": "Foundations of Industrial Systems",
+        "difficulty": "beginner",
+        "readingTime": "30–35 min",
+        "file": "chapter-01-from-industrial-automation-to-intelligent-industrial-systems.md",
+        "ogImage": "/images/og-default.webp",
+        "prerequisites": [],
+        "relatedPatterns": [],
+        "publishedAt": "2026-12-02",
+        "lastModified": "2026-12-08",
+        "outcome": "you can distinguish automation, observation and diagnosis, and define the evidence and authority an IIoT system requires.",
+        "prerequisiteText": "No industrial automation experience required. Familiarity with software engineering and networking is helpful."
+      },
+      {
+        "id": 2,
+        "slug": "why-do-we-need-intelligent-industrial-systems",
+        "title": "Why Do We Need Intelligent Industrial Systems?",
+        "shortTitle": "Why Intelligent Industrial Systems?",
+        "subtitle": "What limitations of conventional industrial systems make connected, observable and intelligent operations necessary?",
+        "description": "Why operating a machine is not understanding an operation: visibility, fragmentation, maintenance, bottlenecks, buffers, quality, energy and the chain from detection to real value.",
+        "status": "published",
+        "editorialStatus": "Foundations of Industrial Systems",
+        "difficulty": "beginner",
+        "readingTime": "35–40 min",
+        "file": "chapter-02-why-do-we-need-intelligent-industrial-systems.md",
+        "ogImage": "/images/og-default.webp",
+        "prerequisites": [
+          "from-industrial-automation-to-intelligent-industrial-systems"
+        ],
+        "relatedPatterns": [],
+        "publishedAt": "2026-12-08",
+        "lastModified": "2026-12-08",
+        "outcome": "you can explain the operational understanding gap, judge when more intelligence is justified, and trace how a technical capability becomes operational value.",
+        "prerequisiteText": "Chapter 1 of this handbook. No experience in maintenance, production management or industrial economics required."
+      }
+    ],
+    "requiredSections": [
+      "If You Only Read One Section",
+      "Summary",
+      "What Comes Next",
+      "Frequently Asked Questions",
+      "Glossary Terms Introduced",
+      "References and Further Reading",
+      "Revision History"
+    ]
+  }
+}
