@@ -1,0 +1,62 @@
+{
+  "handbook": {
+    "title": "The IIoT Handbook",
+    "shortTitle": "IIoT Handbook",
+    "subtitle": "Foundations of intelligent industrial systems",
+    "code": "IIOT-CH",
+    "indexTagline": "Understand intelligent industrial systems",
+    "description": "Industrial automation, connected equipment, operational data and engineering judgment. Learn through a worked conveyor case and interactive labs.",
+    "intro": "Follow a three-drive conveyor from local automation to industrial observation and diagnosis. Learn how to combine trustworthy data, operational context, and clear responsibilities to make better decisions about physical equipment.",
+    "version": "1.0.0",
+    "baseUrl": "https://ghassan-alhamoud.com/iiot-handbook/",
+    "educationalLevel": "Beginner",
+    "courseWorkload": "PT45M",
+    "author": {
+      "name": "Ghassan Alhamoud",
+      "url": "https://ghassan-alhamoud.com/"
+    },
+    "chapters": [
+      {
+        "id": 1,
+        "slug": "from-industrial-automation-to-intelligent-industrial-systems",
+        "title": "From Industrial Automation to Intelligent Industrial Systems",
+        "shortTitle": "Industrial Automation to Intelligent Systems",
+        "subtitle": "What changes when industrial equipment becomes connected, observable, interoperable and intelligent?",
+        "description": "Follow a three-drive conveyor from automation to diagnosis. Learn IIoT architecture, observe load sharing and data freshness, and test a diagnostic model.",
+        "status": "published",
+        "editorialStatus": "Foundations of Industrial Systems",
+        "difficulty": "beginner",
+        "readingTime": "40–50 min",
+        "file": "chapter-01-from-industrial-automation-to-intelligent-industrial-systems.md",
+        "ogImage": "/images/og-default.webp",
+        "prerequisites": [],
+        "relatedPatterns": [],
+        "publishedAt": "2026-12-02",
+        "lastModified": "2026-12-02",
+        "outcome": "you can distinguish automation, observation and diagnosis, and define the evidence and authority an IIoT system requires.",
+        "prerequisiteText": "No industrial automation experience required. Familiarity with software engineering and networking is helpful."
+      }
+    ],
+    "requiredSections": [
+      "1. If You Only Read One Section",
+      "2. Prerequisites and Learning Outcomes",
+      "3. Opening Problem: A Machine That Does Not Understand Its Own Condition",
+      "4. Foundational Concepts",
+      "5. System Boundaries and Assumptions",
+      "6. How It Works",
+      "7. Worked Example: From a Connected Conveyor to an Intelligent Conveyor",
+      "8. Alternatives and Trade-offs",
+      "9. Failure and Recovery",
+      "10. Safety, Security and Operational Constraints",
+      "11. Design Guidance",
+      "12. Verification and Measurable Acceptance Criteria",
+      "13. Experiments and Reproducible Exercises",
+      "14. Summary and Related Chapters",
+      "15. Questions and Worked Answers",
+      "16. Frequently Asked Questions",
+      "17. Glossary",
+      "18. References and Further Reading",
+      "19. Revision History"
+    ]
+  }
+}

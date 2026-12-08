@@ -199,7 +199,7 @@ def validate_catalog() -> list[str]:
 def main(argv=None):
     global HANDBOOK_DIR, HANDBOOK_JSON
     parser = argparse.ArgumentParser(description="Validate a handbook collection.")
-    parser.add_argument("--collection", choices=("handbook", "iot-handbook"), default="handbook")
+    parser.add_argument("--collection", choices=("handbook", "iot-handbook", "iiot-handbook"), default="handbook")
     if argv is not None:
         HANDBOOK_DIR = ROOT / parser.parse_args(argv).collection
         HANDBOOK_JSON = HANDBOOK_DIR / "handbook.json"

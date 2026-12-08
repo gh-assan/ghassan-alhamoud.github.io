@@ -1,0 +1,114 @@
+.handbook-body :is(.iiot-lab, .iiot-figure, .iiot-card) {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  background: var(--bg-secondary, transparent);
+}
+
+.iiot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+
+.iiot-grid .iiot-card > :last-child { margin-bottom: 0; }
+
+.handbook-body .iiot-caption {
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+}
+
+.handbook-body .iiot-equation {
+  margin-block: 1.25rem;
+  padding: 0.5rem 1rem;
+  border-inline-start: 2px solid currentColor;
+  font: 1.15rem/1.6 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.iiot-figure, .iiot-lab { margin: 1.75rem 0; min-width: 0; }
+.iiot-lab h4, .iiot-figure h4 { margin-top: 0; font-size: 1.125rem; }
+.iiot-figure figcaption { margin-top: 1rem; font-size: 0.9rem; }
+.handbook-body .iiot-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: iiot-step;
+}
+.handbook-body .iiot-flow li {
+  list-style: none;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  font-weight: 560;
+}
+.iiot-flow:not(.iiot-flow--group) li::before {
+  counter-increment: iiot-step;
+  content: counter(iiot-step) ". ";
+  font-variant-numeric: tabular-nums;
+}
+
+.iiot-chart + .iiot-chart { margin-top: 1.25rem; }
+.iiot-chart svg { display: block; width: 100%; height: auto; }
+.iiot-chart svg text { fill: currentColor; font: 18px system-ui, sans-serif; }
+.iiot-axis { stroke: currentColor; opacity: 0.25; }
+.iiot-series {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.iiot-series--1 { stroke: #bf4075; stroke-dasharray: 9 3; }
+.iiot-series--2 { stroke: #468180; stroke-dasharray: 3 3; }
+.iiot-series--3 { opacity: 0.6; stroke-dasharray: 2 6; }
+.iiot-series--off { visibility: hidden; }
+
+.iiot-lab form:not([hidden]) {
+  display: grid;
+  gap: 0.9rem;
+  margin-block: 1rem;
+}
+.iiot-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+}
+.iiot-field input { grid-column: 1 / -1; width: 100%; }
+.iiot-field output { font-variant-numeric: tabular-nums; }
+.iiot-select, .iiot-prompt { display: grid; gap: 0.25rem; }
+.iiot-lab :is(select, textarea), .iiot-button {
+  font: inherit;
+  color: inherit;
+  background: var(--bg-secondary, transparent);
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.6rem;
+}
+.iiot-lab :is(select, textarea) { width: 100%; }
+.iiot-button { justify-self: start; cursor: pointer; }
+.iiot-button:hover { text-decoration: underline; }
+.iiot-lab :focus-visible, .iiot-chart :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.iiot-chart-legend:not([hidden]), .iiot-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.iiot-question { min-width: 0; border: 1px solid var(--border); padding: 0.75rem; }
+.iiot-question label { display: block; margin-block: 0.35rem; }
+.iiot-question legend { padding-inline: 0.25rem; font-weight: 650; }
+.iiot-result { border-inline-start: 3px solid currentColor; padding-inline-start: 0.75rem; font-weight: 650; }
+.iiot-lab p:last-child { margin-bottom: 0; }
+.iiot-reading {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.handbook-body .iiot-chart details {
+  margin-top: 0.75rem;
+}
+
+.iiot-diagram { display: block; width: 100%; height: auto; }
+.iiot-diagram text { font: 24px system-ui, sans-serif; fill: currentColor; }
+.iiot-device { fill: var(--bg-primary, transparent); stroke: currentColor; }
+.iiot-diagram-dashed { stroke: currentColor; stroke-dasharray: 6 4; }

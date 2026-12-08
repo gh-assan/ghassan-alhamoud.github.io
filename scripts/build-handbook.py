@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build the AI and IoT engineering handbooks from Markdown into static HTML.
+Build the engineering handbooks from Markdown into static HTML.
 
 Usage:
     python3 scripts/build-handbook.py
@@ -29,7 +29,8 @@ JSON_PATH = HANDBOOK_DIR / "handbook.json"
 
 BASE_URL = "https://ghassan-alhamoud.com"
 
-# Both collections share the renderer, CSS and motion runtime.
+# All collections share the renderer, CSS and motion runtime.
+COLLECTION_NAMES = ("handbook", "iot-handbook", "iiot-handbook")
 COLLECTION = {
     "path": "/handbook/", "title": "The AI-Native Engineering Handbook",
     "shortTitle": "AI-Native Engineering Handbook", "code": "HDBK",
@@ -52,7 +53,8 @@ def configure_collection(name: str):
 
 def collection_links() -> str:
     links = []
-    for path, label in (("/handbook/", "AI Engineering"), ("/iot-handbook/", "IoT Engineering")):
+    for path, label in (("/handbook/", "AI Engineering"), ("/iot-handbook/", "IoT Engineering"),
+                        ("/iiot-handbook/", "IIoT Handbook")):
         current = ' aria-current="page"' if path == COLLECTION["path"] else ""
         links.append(f'<a href="{path}"{current}>{label}</a>')
     return '<nav class="handbook-collections" aria-label="Handbook collections">' + ''.join(links) + '</nav>'
@@ -399,6 +401,10 @@ def render_chapter(chapter: dict, all_chapters: list) -> str:
     body_html, toc_html = md_to_html(raw_md)
     body_html = wrap_diagrams(body_html)
     motion_head, motion_body = motion_assets(body_html)
+    if COLLECTION["path"] == "/iiot-handbook/":
+        motion_head += '\n  <link rel="stylesheet" href="/assets/css/iiot-handbook.css" />'
+    if 'data-iiot-lab=' in body_html:
+        motion_body += '\n  <script type="module" src="/assets/js/iiot-handbook.mjs"></script>'
 
     # Clean up title line so it doesn't render as H1 in body (we use hero)
     body_html = re.sub(r"<h1[^>]*>.*?</h1>", "", body_html, count=1, flags=re.DOTALL)
@@ -856,7 +862,7 @@ def render_index(handbook: dict, chapters: list) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description="Build a handbook collection.")
-    parser.add_argument("--collection", choices=("handbook", "iot-handbook"), default="handbook")
+    parser.add_argument("--collection", choices=COLLECTION_NAMES, default="handbook")
     configure_collection(parser.parse_args().collection)
     data = load_json()
     chapters = data["chapters"]
