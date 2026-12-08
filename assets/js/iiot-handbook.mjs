@@ -1,168 +1,221 @@
-const number = new Intl.NumberFormat('en');
-const usable = 'Usable subject to other quality checks.';
-const stale = 'Stale for this decision. The last known value is still visible.';
+// Interactive figures for the IIoT handbook.
+// Pure functions are exported for tests; DOM wiring runs only in a browser.
 
-export function loadMetrics(powers) {
-  const total = powers.reduce((sum, power) => sum + power, 0);
-  if (total === 0) return { total, spread: null, shares: [] };
-  return {
-    total,
-    spread: (Math.max(...powers) - Math.min(...powers)) / (total / powers.length) * 100,
-    shares: powers.map(power => power / total * 100),
+export const MORNING = {
+  times: ['08:00', '08:30', '09:00', '09:30', '10:00'],
+  drives: [[20, 21, 22, 25, 28], [20, 19, 16, 10, 5], [20, 20, 22, 25, 27]],
+  temperature: [58, 61, 66, 72, 78],
+  vibration: [2.0, 2.4, 3.2, 4.7, 6.1],
+  rated: 30,
+};
+
+export function loadShare(powers) {
+  const total = powers.reduce((sum, p) => sum + p, 0);
+  return { total, shares: powers.map(p => (total ? p / total * 100 : 0)) };
+}
+
+export function freshnessState(ageSeconds, limitSeconds) {
+  if (!Number.isFinite(ageSeconds) || ageSeconds < 0) return 'unknown';
+  return ageSeconds <= limitSeconds ? 'fresh' : 'stale';
+}
+
+export function bottleneck(stages) {
+  const output = Math.min(...stages.map(s => s.capacity));
+  const constraint = stages.findIndex(s => s.capacity === output);
+  return { output, constraint, idle: stages.map(s => s.capacity - output) };
+}
+
+export function responseWindow(warningHours, steps) {
+  const needed = steps.reduce((sum, s) => sum + (s.removed ? 0 : s.hours), 0);
+  return { needed, margin: warningHours - needed, fits: needed <= warningHours };
+}
+
+export function bufferOutcome(bufferTonnes, rateTph, stopHours) {
+  const cover = bufferTonnes / rateTph;
+  const starved = Math.max(0, stopHours - cover);
+  return { cover, starved, lostTonnes: Math.round(starved * rateTph) };
+}
+
+const fmtAge = s => (s < 60 ? `${Math.floor(s)} s` : s < 3600 ? `${Math.floor(s / 60)} min` : `${(s / 3600).toFixed(1)} h`);
+const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reveal = fig => fig.querySelectorAll('.ix-live').forEach(el => { el.hidden = false; });
+
+function whenVisible(el, onChange) {
+  if (!('IntersectionObserver' in globalThis)) { onChange(true); return; }
+  new IntersectionObserver(entries => entries.forEach(e => onChange(e.isIntersecting)), { threshold: 0.15 }).observe(el);
+}
+
+// Animated figures: pause button, and pause while off-screen.
+function animated(fig) {
+  if (reduced()) return;
+  let userPaused = false;
+  let offscreen = false;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'ix-pause';
+  const sync = () => {
+    fig.classList.toggle('ix-paused', userPaused || offscreen);
+    button.setAttribute('aria-pressed', String(userPaused));
+    button.setAttribute('aria-label', userPaused ? 'Play animation' : 'Pause animation');
+    button.textContent = userPaused ? 'Play' : 'Pause';
   };
+  button.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+  fig.prepend(button);
+  whenVisible(fig, visible => { offscreen = !visible; sync(); });
+  sync();
 }
 
-export function dataVolume(sensors, rate, bits, hours) {
-  const samples = sensors * 3 * rate;
-  const bitsPerSecond = samples * bits;
-  const gigabytesPerDay = bitsPerSecond / 8 * hours * 3600 / 1e9;
-  return { samples, megabitsPerSecond: bitsPerSecond / 1e6, gigabytesPerDay };
+function loadshare(fig) {
+  const slider = fig.querySelector('[data-ix-slider]');
+  const out = fig.querySelector('[data-ix-out]');
+  const play = fig.querySelector('[data-ix-play]');
+  const q = sel => fig.querySelector(sel);
+  let timer = null;
+  const render = i => {
+    const powers = MORNING.drives.map(d => d[i]);
+    const { total, shares } = loadShare(powers);
+    powers.forEach((p, d) => {
+      q(`[data-ix-bar="${d}"]`).style.setProperty('--h', `${p / 40 * 100}%`);
+      q(`[data-ix-val="${d}"]`).textContent = `${p} kW`;
+    });
+    const t = MORNING.times[i];
+    q('[data-ix-time]').textContent = t;
+    out.value = t;
+    q('[data-ix-total]').textContent = `${total} kW`;
+    q('[data-ix-share]').textContent = `${Math.round(shares[1])}%`;
+    q('[data-ix-temp]').textContent = `${MORNING.temperature[i]} °C`;
+    q('[data-ix-vib]').textContent = `${MORNING.vibration[i].toFixed(1)} mm/s`;
+  };
+  const stop = () => { clearInterval(timer); timer = null; play.setAttribute('aria-pressed', 'false'); play.textContent = 'Play 08:00 → 10:00'; };
+  slider.addEventListener('input', () => { stop(); render(Number(slider.value)); });
+  play.addEventListener('click', () => {
+    if (timer) return stop();
+    let i = 0;
+    slider.value = 0; render(0);
+    play.setAttribute('aria-pressed', 'true'); play.textContent = 'Stop';
+    timer = setInterval(() => {
+      i += 1;
+      if (i > 4) return stop();
+      slider.value = i; render(i);
+    }, reduced() ? 400 : 1100);
+  });
+  render(Number(slider.value));
+  reveal(fig);
 }
 
-export function freshness(age, limit) {
-  return Number.isFinite(age) && age >= 0 && age <= limit;
+function freshness(fig) {
+  const limit = 5;
+  const card = fig.querySelector('[data-ix-card]');
+  const state = fig.querySelector('[data-ix-state]');
+  const msg = fig.querySelector('[data-ix-msg]');
+  const gauge = fig.querySelector('[data-ix-gauge]');
+  const value = card.querySelector('.ix-v');
+  let observedAt = null;
+  let reading = 65.0;
+  const tick = () => {
+    if (observedAt === null) return;
+    const age = (Date.now() - observedAt) / 1000;
+    const s = freshnessState(age, limit);
+    const color = s === 'fresh' ? 'var(--ix-teal)' : 'var(--ix-amber)';
+    card.style.setProperty('--ix-c', color);
+    gauge.style.setProperty('--ix-c', color);
+    gauge.style.setProperty('--w', `${Math.min(age / (limit * 4), 1) * 100}%`);
+    state.textContent = s === 'fresh' ? `Fresh — ${fmtAge(age)} old` : `Stale — ${fmtAge(age)} old`;
+    state.style.color = color;
+    msg.textContent = s === 'fresh'
+      ? 'Usable for this decision, subject to other quality checks.'
+      : 'Current temperature is unknown. The last known value is still shown.';
+  };
+  fig.querySelector('[data-ix-receive]').addEventListener('click', () => {
+    reading = Math.round((reading + 0.4 + Math.random() * 0.8) * 10) / 10;
+    value.textContent = `${reading.toFixed(1)} °C`;
+    observedAt = Date.now();
+    tick();
+  });
+  whenVisible(fig, visible => { if (visible && observedAt === null) { observedAt = Date.now(); tick(); } });
+  setInterval(tick, 500);
+  reveal(fig);
 }
 
-export function diagnose(powers, mode, age, missing) {
-  if (mode !== 'steady_production') return ['NOT_APPLICABLE', 'Operating conditions are not comparable.'];
-  if (missing) return ['INSUFFICIENT_EVIDENCE', 'Power observation unavailable.'];
-  if (!freshness(age, 5)) return ['INSUFFICIENT_EVIDENCE', 'Observation timestamp unsuitable.'];
-  if (powers.some(power => !Number.isFinite(power) || power < 0)) {
-    return ['NOT_APPLICABLE', 'Power outside laboratory assumptions.'];
-  }
-  const metrics = loadMetrics(powers);
-  if (metrics.total < 30) return ['NOT_APPLICABLE', 'Total output below evaluation range.'];
-  return metrics.spread > 50
-    ? ['ABNORMAL', 'Load spread exceeds the configured laboratory threshold.', metrics]
-    : ['NO_IMBALANCE_DETECTED', 'Load spread is within the configured laboratory threshold.', metrics];
-}
-
-function updateReadouts(form) {
-  for (const field of form.querySelectorAll('.iiot-field')) {
-    const input = field.querySelector('input');
-    const unit = field.dataset.unit;
-    field.querySelector('output').value = [input.value, unit].filter(Boolean).join(' ');
-  }
-}
-
-function describeLoad(metrics) {
-  const spread = metrics.spread === null ? 'undefined at zero output' : `${metrics.spread.toFixed(1)}%`;
-  return `Total output: ${metrics.total} kW · Load-spread indicator: ${spread}.`;
-}
-
-function calculator(lab, form, result) {
-  const inputs = form.elements;
-  const get = name => Number(inputs[name].value);
-  const powers = () => [1, 2, 3].map(drive => get(`drive${drive}`));
-  const refresh = {
-    loads() {
-      const metrics = loadMetrics(powers());
-      const shares = metrics.shares.map(share => `${share.toFixed(1)}%`).join(', ');
-      return `${describeLoad(metrics)} Drive shares: ${shares || 'undefined at zero output'}.`;
-    },
-    scenarios() {
-      const values = inputs.scenario.value.split(',').map(Number);
-      return `${describeLoad(loadMetrics(values))} Drive outputs: ${values.join(', ')} kW.`;
-    },
-    volume() {
-      const volume = dataVolume(get('sensors'), get('rate'), get('bits'), get('hours'));
-      return `${volume.megabitsPerSecond.toFixed(2)} Mbps · ${volume.gigabytesPerDay.toFixed(2)} GB/day · ${(volume.gigabytesPerDay * 30).toFixed(1)} GB in 30 days · ${number.format(volume.samples)} scalar samples/s.`;
-    },
-    freshness() {
-      const status = freshness(get('age'), get('limit')) ? `Fresh. ${usable}` : stale;
-      return `${get('temperature')} °C · ${get('age')} s old · ${status}`;
-    },
-    diagnostic() {
-      const [status, reason, metrics] = diagnose(powers(), inputs.mode.value, get('age'), inputs.missing.checked);
-      return [status, reason, metrics && describeLoad(metrics), 'Root cause: unconfirmed.'].filter(Boolean).join(' · ');
-    },
-  }[lab];
+function bottleneckFig(fig) {
+  const sliders = [...fig.querySelectorAll('[data-ix-stage]')];
   const render = () => {
-    updateReadouts(form);
-    const value = refresh();
-    if (result.textContent !== value) result.textContent = value;
+    const stages = sliders.map(s => ({ capacity: Number(s.value) }));
+    const { output, constraint } = bottleneck(stages);
+    sliders.forEach((s, i) => {
+      const bar = fig.querySelector(`[data-ix-bar="${i}"]`);
+      bar.style.setProperty('--h', `${s.value / 400 * 100}%`);
+      bar.style.setProperty('--ix-c', i === constraint ? 'var(--ix-amber)' : 'var(--ix-teal)');
+      fig.querySelector(`[data-ix-val="${i}"]`).textContent = `${s.value} t/h`;
+      s.closest('label').querySelector('output').value = `${s.value} t/h`;
+    });
+    fig.querySelector('[data-ix-output]').textContent = `${output} t/h`;
+    fig.querySelector('[data-ix-constraint]').textContent = fig.querySelectorAll('.ix-bars-labels span')[constraint].textContent;
+    fig.querySelector('[data-ix-limit]').style.setProperty('--at', `${output / 400 * 100}%`);
   };
-  form.addEventListener('input', render);
-  form.addEventListener('change', render);
-  // The native reset restores defaults after the reset event is dispatched.
-  form.addEventListener('reset', () => setTimeout(render, 0));
-  form.addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    if (button.hasAttribute('data-receive')) inputs.age.value = 0;
-    else if (button.dataset.preset) {
-      button.dataset.preset.split(',').forEach((value, i) => { inputs[`drive${i + 1}`].value = value; });
-    } else return;
+  sliders.forEach(s => s.addEventListener('input', render));
+  fig.querySelectorAll('[data-ix-preset]').forEach(b => b.addEventListener('click', () => {
+    b.dataset.ixPreset.split(',').forEach((v, i) => { sliders[i].value = v; });
     render();
-  });
+  }));
   render();
+  reveal(fig);
 }
 
-function worksheet(form, result) {
-  const fallback = form.querySelector('[data-copy-fallback]');
-  form.querySelector('[data-copy]').addEventListener('click', async () => {
-    const responses = [...form.querySelectorAll('.iiot-prompt')].map(question => {
-      const prompt = question.firstChild.textContent.trim();
-      return `${prompt}\n${question.querySelector('textarea').value.trim() || '(unanswered)'}`;
+function warning(fig) {
+  const warningHours = Number(fig.dataset.ixWarning);
+  const segs = [...fig.querySelectorAll('[data-ix-step]')];
+  const toggles = [...fig.querySelectorAll('[data-ix-remove]')];
+  const status = fig.querySelector('.ix-status');
+  const scale = Number(fig.dataset.ixScale);
+  const render = () => {
+    const removed = new Set(toggles.filter(t => t.getAttribute('aria-pressed') === 'true').map(t => t.dataset.ixRemove));
+    const steps = segs.map(s => ({ hours: Number(s.dataset.ixHours), removed: removed.has(s.dataset.ixStep) }));
+    steps.forEach((st, i) => {
+      segs[i].style.setProperty('--w', `${(st.removed ? 0 : st.hours) / scale * 100}%`);
+      segs[i].classList.toggle('ix-gone', st.removed);
     });
-    const text = `Industrial system assessment\nSystem: ${form.elements.system.value}\n\n${responses.join('\n\n')}`;
-    try {
-      await navigator.clipboard.writeText(text);
-      fallback.hidden = true;
-      result.textContent = 'Assessment copied.';
-    } catch {
-      fallback.value = text;
-      fallback.hidden = false;
-      fallback.focus();
-      fallback.select();
-      result.textContent = 'Assessment selected. Use your browser’s copy command.';
-    }
-  });
-}
-
-function assessment(form, result) {
-  const questions = [...form.querySelectorAll('[data-answer]')];
-  const answered = () => questions.filter(q => q.querySelector(':checked')).length;
-  const progress = () => {
-    for (const q of questions) q.querySelector('[data-feedback]').hidden = true;
-    result.textContent = `${answered()} of ${questions.length} answered.`;
+    const r = responseWindow(warningHours, steps);
+    fig.querySelector('[data-ix-needed]').textContent = `${r.needed} h`;
+    status.style.setProperty('--ix-c', r.fits ? 'var(--ix-teal)' : 'var(--ix-amber)');
+    status.innerHTML = r.fits
+      ? `<b>The response fits.</b> It completes ${r.margin} h before the expected functional failure.`
+      : `<b>The warning is too late.</b> Failure is expected ${-r.margin} h before the response can be completed.`;
   };
-  form.addEventListener('change', progress);
-  form.addEventListener('reset', () => setTimeout(progress, 0));
-  form.querySelector('[data-evaluate]').addEventListener('click', () => {
-    let score = 0;
-    for (const q of questions) {
-      const selected = q.querySelector(':checked')?.value;
-      const correct = selected === q.dataset.answer;
-      const feedback = q.querySelector('[data-feedback]');
-      const answer = q.querySelectorAll('label')[Number(q.dataset.answer)].textContent.trim();
-      feedback.textContent = correct ? 'Correct.' : `${selected == null ? 'Unanswered.' : 'Try again.'} Answer: ${answer}`;
-      feedback.hidden = false;
-      if (correct) score++;
-    }
-    result.textContent = `${score} of ${questions.length} correct · ${answered()} answered.`;
-  });
+  toggles.forEach(t => t.addEventListener('click', () => {
+    t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true'));
+    render();
+  }));
+  render();
+  reveal(fig);
 }
 
-function setup(element) {
-  const key = element.dataset.iiotLab;
-  if (key === 'chart') {
-    element.addEventListener('change', event => {
-      const index = event.target.dataset.seriesToggle;
-      if (index === undefined) return;
-      element.querySelectorAll('[data-series]')[Number(index)].classList.toggle('iiot-series--off', !event.target.checked);
-    });
-  } else {
-    const form = element.querySelector('form');
-    const result = element.querySelector('[data-result]');
-    form.addEventListener('submit', event => event.preventDefault());
-    if (key === 'worksheet') worksheet(form, result);
-    else if (key === 'assessment') assessment(form, result);
-    else calculator(key, form, result);
-  }
-  element.querySelector('[data-enhanced]').hidden = false;
+function buffer(fig) {
+  const tonnes = Number(fig.dataset.ixBuffer);
+  const rate = Number(fig.dataset.ixRate);
+  const buttons = [...fig.querySelectorAll('[data-ix-stop]')];
+  const level = fig.querySelector('[data-ix-level]');
+  const status = fig.querySelector('.ix-status');
+  const select = b => {
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const stop = Number(b.dataset.ixStop);
+    const r = bufferOutcome(tonnes, rate, stop);
+    const remaining = Math.max(0, 1 - stop / r.cover);
+    level.style.setProperty('--h', `${remaining * 100}%`);
+    fig.querySelector('[data-ix-left]').textContent = `${Math.round(remaining * tonnes)} t`;
+    status.style.setProperty('--ix-c', r.starved ? 'var(--ix-amber)' : 'var(--ix-teal)');
+    status.innerHTML = r.starved
+      ? `<b>Processing stops.</b> The buffer covers ${r.cover} h; the remaining ${r.starved} h starve the next stage, about ${r.lostTonnes.toLocaleString('en')} t of lost production.`
+      : `<b>No production loss.</b> The ${stop} h stoppage fits within the ${r.cover} h the buffer can cover.`;
+  };
+  buttons.forEach(b => b.addEventListener('click', () => select(b)));
+  select(buttons.find(b => b.getAttribute('aria-pressed') === 'true') || buttons[0]);
+  reveal(fig);
 }
+
+const SETUP = { loadshare, freshness, bottleneck: bottleneckFig, warning, buffer };
 
 if (typeof document !== 'undefined') {
-  document.querySelectorAll('[data-iiot-lab]').forEach(setup);
+  document.querySelectorAll('[data-ix-anim]').forEach(animated);
+  document.querySelectorAll('[data-ix]').forEach(fig => SETUP[fig.dataset.ix]?.(fig));
 }

@@ -1,10 +1,22 @@
 # IIoT Handbook
 
-This collection lives at `/iiot-handbook/` and shares the engineering handbook renderer. Edit the chapter in `md/` and its catalogue entry in `handbook.json`. Commit regenerated HTML alongside source changes for GitHub Pages.
+This collection lives at `/iiot-handbook/` and shares the engineering handbook renderer. Edit chapters in `md/` and their catalogue entries in `handbook.json`. Commit regenerated HTML alongside source changes for GitHub Pages.
 
-Chapter 1 uses the revised manuscript dated 2026-12-02 from the shared ChatGPT conversation. The website edition uses the rendered manuscript as its source. Conceptual figures and interactive controls are website implementations. The three trend charts use the values plotted in the shared chapter. Worked examples and thresholds are synthetic and intended for teaching.
+| Chapter | Question | Source |
+|---|---|---|
+| 1 | What are intelligent industrial systems? | Revised ChatGPT manuscript (2026-12-02), condensed for the website on 2026-12-08 |
+| 2 | Why do we need them? | Revised ChatGPT manuscript (evidence date 2026-12-06), condensed for the website on 2026-12-08 |
 
-The page keeps written experiments, default results and chart data available without JavaScript. The browser labs operate locally. The worksheet only writes to the clipboard in response to its copy button, with a selectable text fallback.
+The website editions keep the explanations, worked conveyor case and references, and drop the exercises, quizzes, FAQ, glossary, acceptance-criteria tables and revision history of the source manuscripts. Worked examples, thresholds and timings are synthetic and intended for teaching. Case-study figures are as reported by their sources.
+
+## Figures
+
+Figures are built from the `ix-` component system in `/assets/css/iiot-handbook.css` (HTML/CSS diagrams that reflow on narrow screens, plus inline SVG for charts and illustrations). They use theme tokens only, so they work in both site themes.
+
+- `data-ix-anim` marks an animated figure. `/assets/js/iiot-handbook.mjs` adds a pause button and pauses it while off-screen. Reduced-motion users see a static figure.
+- `data-ix="…"` marks an interactive figure (`loadshare`, `freshness`, `bottleneck`, `warning`, `buffer`). Every interactive figure renders a meaningful default state without JavaScript; its controls (`.ix-live`) are revealed only when the script runs.
+
+The renderer adds the module script only when a chapter contains one of these hooks.
 
 ```sh
 npm run build:iiot-handbook

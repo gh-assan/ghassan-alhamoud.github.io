@@ -403,7 +403,7 @@ def render_chapter(chapter: dict, all_chapters: list) -> str:
     motion_head, motion_body = motion_assets(body_html)
     if COLLECTION["path"] == "/iiot-handbook/":
         motion_head += '\n  <link rel="stylesheet" href="/assets/css/iiot-handbook.css" />'
-    if 'data-iiot-lab=' in body_html:
+    if re.search(r'data-ix(?:=|-anim)', body_html):
         motion_body += '\n  <script type="module" src="/assets/js/iiot-handbook.mjs"></script>'
 
     # Clean up title line so it doesn't render as H1 in body (we use hero)

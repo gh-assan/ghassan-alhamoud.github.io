@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nature">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Chapter 2: Why Intelligent Industrial Systems? — IIoT Handbook</title>
+  <meta name="description" content="Why operating a machine is not understanding an operation: visibility, fragmentation, maintenance, bottlenecks, buffers, quality, energy and the chain from d..." />
+  <meta name="author" content="Ghassan Alhamoud" />
+  <link rel="canonical" href="https://ghassan-alhamoud.com/iiot-handbook/chapter-02-why-do-we-need-intelligent-industrial-systems.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ghassan-alhamoud.com/iiot-handbook/chapter-02-why-do-we-need-intelligent-industrial-systems.html" />
+  <meta property="og:title" content="Chapter 2: Why Do We Need Intelligent Industrial Systems? — What limitations of conventional industrial systems make connected, observable and intelligent operations necessary?" />
+  <meta property="og:description" content="Why operating a machine is not understanding an operation: visibility, fragmentation, maintenance, bottlenecks, buffers, quality, energy and the chain from d..." />
+  <meta property="og:image" content="https://ghassan-alhamoud.com/images/og-default.webp" />
+  <meta property="article:published_time" content="2026-12-08" />
+  <meta property="article:author" content="Ghassan Alhamoud" />
+
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://ghassan-alhamoud.com/iiot-handbook/chapter-02-why-do-we-need-intelligent-industrial-systems.html" />
+  <meta property="twitter:title" content="Chapter 2: Why Do We Need Intelligent Industrial Systems? — What limitations of conventional industrial systems make connected, observable and intelligent operations necessary?" />
+  <meta property="twitter:description" content="Why operating a machine is not understanding an operation: visibility, fragmentation, maintenance, bottlenecks, buffers, quality, energy and the chain from d..." />
+  <meta property="twitter:image" content="https://ghassan-alhamoud.com/images/og-default.webp" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "TechArticle",
+    "LearningResource"
+  ],
+  "headline": "Why Do We Need Intelligent Industrial Systems? \u2014 What limitations of conventional industrial systems make connected, observable and intelligent operations necessary?",
+  "description": "Why operating a machine is not understanding an operation: visibility, fragmentation, maintenance, bottlenecks, buffers, quality, energy and the chain from d...",
+  "author": {
+    "@type": "Person",
+    "name": "Ghassan Alhamoud",
+    "url": "https://ghassan-alhamoud.com/"
+  },
+  "isPartOf": {
+    "@type": "Course",
+    "name": "The IIoT Handbook",
+    "url": "https://ghassan-alhamoud.com/iiot-handbook/"
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "image": "https://ghassan-alhamoud.com/images/og-default.webp",
+  "learningResourceType": "Chapter",
+  "position": 2,
+  "mainEntityOfPage": "https://ghassan-alhamoud.com/iiot-handbook/chapter-02-why-do-we-need-intelligent-industrial-systems.html"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://ghassan-alhamoud.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IIoT Handbook",
+      "item": "https://ghassan-alhamoud.com/iiot-handbook/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Why Do We Need Intelligent Industrial Systems?",
+      "item": "https://ghassan-alhamoud.com/iiot-handbook/chapter-02-why-do-we-need-intelligent-industrial-systems.html"
+    }
+  ]
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="Ghassan Alhamoud — AI Architecture &amp; Automation" href="/rss.xml" />
+  <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/handbook.css" />
+  <link rel="stylesheet" href="/assets/css/iiot-handbook.css" />
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="/" class="nav__logo" aria-label="Home">
+        <svg class="nav__monogram" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#e4006f" fill-opacity="0.15"/>
+          <text x="18" y="24" text-anchor="middle" fill="#e4006f" font-family="Inter, sans-serif" font-weight="700" font-size="18">GA</text>
+        </svg>
+        <span class="nav__name">Ghassan Alhamoud</span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu" aria-label="Main navigation">
+        <li><a href="/projects/" class="nav__link">Systems</a></li>
+        <li><a href="/articles/" class="nav__link">Field Notes</a></li>
+        <li><a href="/handbook/" class="nav__link nav__link--active">Handbook</a></li>
+        <li><a href="/research/" class="nav__link">Research</a></li>
+        <li><a href="/#about" class="nav__link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="article-single handbook-page">
+    <div class="container article-layout">
+      <article>
+        <nav class="handbook-collections" aria-label="Handbook collections"><a href="/handbook/">AI Engineering</a><a href="/iot-handbook/">IoT Engineering</a><a href="/iiot-handbook/" aria-current="page">IIoT Handbook</a></nav>
+        <header class="article-single__header handbook-hero">
+          <span class="handbook-hero__badge">IIOT-CH-002</span>
+          <h1 class="handbook-hero__title">Why Do We Need Intelligent Industrial Systems?</h1>
+          <p class="handbook-hero__subtitle">What limitations of conventional industrial systems make connected, observable and intelligent operations necessary?</p>
+          <div class="handbook-hero__meta">
+            <span>Chapter 2</span>
+            <span class="handbook-hero__dot">•</span><span>35–40 min</span>
+            <span class="handbook-hero__dot">•</span><span>Beginner</span>
+            <span class="handbook-hero__dot">•</span><span>Updated 2026-12-08</span>
+          </div>
+        </header>
+
+        <div class="prerequisites-box"><h3 class="prerequisites-box__title">Prerequisites</h3><ul><li><a href="/iiot-handbook/chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html">From Industrial Automation to Intelligent Industrial Systems</a></li></ul></div>
+
+        <details class="on-this-page"><summary>On this page</summary><ul class="on-this-page__list"><li><a class="on-this-page__link" href="#if-you-only-read-one-section">If You Only Read One Section</a></li><li><a class="on-this-page__link" href="#the-opening-problem-a-factory-that-cannot-explain-its-own-behavior">The Opening Problem: A Factory That Cannot Explain Its Own Behavior</a></li><li><a class="on-this-page__link" href="#what-industrial-operations-are-trying-to-achieve">What Industrial Operations Are Trying to Achieve</a></li><li><a class="on-this-page__link" href="#the-limits-of-conventional-systems">The Limits of Conventional Systems</a></li><li><a class="on-this-page__link" href="#reliability-and-maintenance">Reliability and Maintenance</a></li><li><a class="on-this-page__link" href="#production-quality-and-resources">Production, Quality and Resources</a></li><li><a class="on-this-page__link" href="#flexibility-products-and-resilience">Flexibility, Products and Resilience</a></li><li><a class="on-this-page__link" href="#boundaries-and-assumptions">Boundaries and Assumptions</a></li><li><a class="on-this-page__link" href="#from-industrial-problems-to-operational-value">From Industrial Problems to Operational Value</a></li><li><a class="on-this-page__link" href="#worked-example-from-a-developing-conveyor-problem-to-a-better-operation">Worked Example: From a Developing Conveyor Problem to a Better Operation</a></li><li><a class="on-this-page__link" href="#alternatives-and-trade-offs">Alternatives and Trade-offs</a></li><li><a class="on-this-page__link" href="#when-intelligence-itself-fails">When Intelligence Itself Fails</a></li><li><a class="on-this-page__link" href="#safety-security-and-accountability">Safety, Security and Accountability</a></li><li><a class="on-this-page__link" href="#design-guidance">Design Guidance</a></li><li><a class="on-this-page__link" href="#summary">Summary</a></li><li><a class="on-this-page__link" href="#what-comes-next">What Comes Next</a></li><li><a class="on-this-page__link" href="#references-and-further-reading">References and Further Reading</a></li></ul></details>
+
+        <div class="article-single__body handbook-body">
+
+<h2 id="if-you-only-read-one-section">If You Only Read One Section</h2>
+<blockquote>
+<p><strong>Operating a physical system and understanding the operation of that system are different capabilities.</strong> Conventional automation is very good at the first. Intelligent industrial systems exist to extend the second.</p>
+</blockquote>
+<p>Industrial systems are remarkably capable of performing physical work. They manufacture millions of products, move enormous quantities of material, generate electricity and run continuously for years. Many already contain sophisticated automation, control and protection.</p>
+<p>So why do we need intelligent industrial systems?</p>
+<p>Not because conventional systems cannot operate. Consider the conveyor from Chapter 1. Its controller knows how to start it, regulate its speed and respond to configured faults. Yet the organization may still be unable to answer simple questions:</p>
+<ul>
+<li>Why is the conveyor using more energy than last month?</li>
+<li>Why is one motor behaving differently from the others?</li>
+<li>Will a developing abnormality affect tomorrow's production?</li>
+<li>Which maintenance activities deserve priority?</li>
+<li>What would an interruption here do to the rest of the factory?</li>
+</ul>
+<p>The machinery can work correctly while these questions stay unanswered.</p>
+<figure class="ix-fig">
+<ol class="ix-stack ix-narrow">
+<li class="ix-node"><b>What the machine does</b><span>Performs physical work</span></li>
+<li class="ix-node ix-amber"><b>What automation establishes</b><span>Controlled, repeatable operation</span></li>
+<li class="ix-node ix-teal"><b>What monitoring establishes</b><span>Visibility of selected conditions</span></li>
+<li class="ix-node ix-violet"><b>What intelligence adds</b><span>Context, interpretation and anticipation</span></li>
+<li class="ix-node ix-violet"><b>What the organization needs</b><span>Timely, coordinated and accountable decisions</span></li>
+</ol>
+<figcaption><b>Figure 2.1 — From performing physical work to developing operational understanding.</b></figcaption>
+</figure>
+
+<p>The gap widens as we move from one machine to a whole operation. A factory contains many interacting machines, each with its own condition, control logic and history. Production requirements change, equipment deteriorates, material varies, shifts change, spare parts run out and energy prices move. The organization has to coordinate all of this while keeping people safe, products good, equipment reliable and the business viable.</p>
+<p>That creates needs that reach beyond machine automation.</p>
+<table>
+<thead>
+<tr>
+<th>Industrial need</th>
+<th>Capability that intelligent systems add</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understand equipment behavior</td>
+<td>Continuous, contextualized observation</td>
+</tr>
+<tr>
+<td>Detect developing problems</td>
+<td>Anomaly detection and condition assessment</td>
+</tr>
+<tr>
+<td>Investigate complex failures</td>
+<td>Evidence integration and diagnosis</td>
+</tr>
+<tr>
+<td>Anticipate future conditions</td>
+<td>Prediction and forecasting</td>
+</tr>
+<tr>
+<td>Coordinate dependent processes</td>
+<td>Shared operational context</td>
+</tr>
+<tr>
+<td>Adapt to changing requirements</td>
+<td>Governed decision-making and adaptation</td>
+</tr>
+<tr>
+<td>Preserve engineering knowledge</td>
+<td>Persistent, accessible operational knowledge</td>
+</tr>
+<tr>
+<td>Use resources better</td>
+<td>Evidence-driven optimization</td>
+</tr>
+<tr>
+<td>Learn from the past</td>
+<td>Historical analysis and feedback</td>
+</tr>
+</tbody>
+</table>
+<p>None of these necessarily requires artificial intelligence. Some problems are solved by better instrumentation, standard communication, cleaner integration or a simple deterministic rule. Others need analytical models or AI agents. The problem decides.</p>
+<p>The mental model for this chapter is a gap.</p>
+<figure class="ix-fig">
+<div class="ix-stack ix-narrow">
+<div class="ix-node"><b>Physical and operational complexity</b><span>Interacting machines, changing conditions, many responsibilities</span></div>
+<div class="ix-node ix-amber"><b>The operational understanding gap</b><span>Limited visibility · Fragmented context · Delayed decisions</span></div>
+<div class="ix-node ix-teal"><b>Intelligent industrial capabilities</b><span>Observe · Understand · Anticipate · Coordinate · Verify</span></div>
+</div>
+<p class="ix-note">Reduce the gap without creating unacceptable risk.</p>
+<figcaption><b>Figure 2.2 — The operational understanding gap.</b> A conceptual model introduced by this handbook.</figcaption>
+</figure>
+
+<p>Not every operation needs the same amount of intelligence. A small, predictable, easily maintained machine may be fine with conventional automation. A large, interconnected, constantly changing operation may need capabilities that automation and manual work cannot economically provide alone.</p>
+<p><strong>The need comes from the nature of the operation, not from the availability of the technology.</strong></p>
+<h2 id="the-opening-problem-a-factory-that-cannot-explain-its-own-behavior">The Opening Problem: A Factory That Cannot Explain Its Own Behavior</h2>
+<h3 id="returning-to-our-conveyor">Returning to our conveyor</h3>
+<p>In Chapter 1 we met a 60-meter conveyor with three 30 kW drives, sensors, PLCs, protection and an operator interface. It is not outdated. It does its job.</p>
+<p>Now imagine you are responsible for the operation it belongs to. Upstream machines prepare material, downstream machines process it, maintenance looks after the equipment, planners coordinate orders and customers expect deliveries. Your objective is not to keep the conveyor moving. It is to keep a productive, reliable operation running.</p>
+<h3 id="a-normal-production-day">A normal production day</h3>
+<p>The morning starts normally. Material flows at the expected rate, operators see no significant alarms and the production manager expects to hit the plan.</p>
+<p>Meanwhile Drive 2's contribution is falling, its temperature is rising and its vibration is changing. Drives 1 and 3 compensate, and the total stays at 60 kW—exactly the situation in <a href="chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html#look-at-the-individual-drives">Chapter 1's load-sharing explorer</a>. Nothing in the production report shows that anything inside the conveyor has changed.</p>
+<p>The control system is still doing its job. The problem sits at another level: <strong>the organization does not yet understand what the changing behavior means.</strong></p>
+<h3 id="the-developing-problem">The developing problem</h3>
+<p>The abnormality continues. Eventually Drive 2 becomes unavailable and the conveyor enters its fault or stopping sequence. The production manager is notified, maintenance starts investigating, upstream has to slow or stop, and downstream starts consuming its stored material.</p>
+<figure class="ix-fig ix-anim" data-ix-anim>
+<ol class="ix-stack ix-tight ix-narrow ix-seq" style="--ix-dur: 7s">
+<li class="ix-node ix-amber"><b>Developing abnormality</b><span>Drive 2 condition changes</span></li>
+<li class="ix-node ix-amber"><b>Reduced capability</b><span>Remaining drives lose margin</span></li>
+<li class="ix-node ix-amber"><b>Conveyor interruption</b><span>Fault or stopping sequence</span></li>
+<li class="ix-node ix-amber"><b>Production disruption</b><span>Upstream blocked, downstream starved</span></li>
+<li class="ix-node ix-violet"><b>Organizational consequences</b><span>Late orders, urgent repairs, overtime</span></li>
+</ol>
+<figcaption><b>Figure 2.3 — How an equipment problem can become an operational problem.</b> Actual consequences depend on the installation.</figcaption>
+</figure>
+
+<p>A problem that began inside one component has become a problem for the whole operation.</p>
+<h3 id="the-investigation">The investigation</h3>
+<p>Afterwards the questions arrive. When did it begin? Was it mechanical, electrical or configuration? Did earlier inspections see anything? Were the other drives overloaded? Could it have been anticipated? Was a spare available? Could maintenance have been coordinated before the stop?</p>
+<table>
+<thead>
+<tr>
+<th>Information</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drive status and electrical measurements</td>
+<td>Motor drive</td>
+</tr>
+<tr>
+<td>Operating sequence</td>
+<td>PLC</td>
+</tr>
+<tr>
+<td>Recent alarms</td>
+<td>SCADA</td>
+</tr>
+<tr>
+<td>Historical temperatures</td>
+<td>Historian</td>
+</tr>
+<tr>
+<td>Vibration measurements</td>
+<td>Condition-monitoring equipment</td>
+</tr>
+<tr>
+<td>Component replacement history</td>
+<td>Maintenance system</td>
+</tr>
+<tr>
+<td>Spare-parts availability</td>
+<td>Enterprise system</td>
+</tr>
+<tr>
+<td>Production requirements</td>
+<td>Planning system</td>
+</tr>
+<tr>
+<td>Experience with similar failures</td>
+<td>Maintenance personnel</td>
+</tr>
+</tbody>
+</table>
+<p>Each system holds part of the explanation. None holds all of it. Engineers reconstruct the situation by exporting trends, reading documentation, talking to operators and comparing applications—while the operation stays affected.</p>
+<h3 id="the-opportunity">The opportunity</h3>
+<p>Now imagine a system that follows the relevant observations continuously. It knows the drives belong to one conveyor, sees the load redistribution, checks whether throughput, operating mode or configuration explain it, links it to temperature and vibration, and tells the right people while the conveyor is still running. It can also point to the affected production dependencies and the relevant maintenance information.</p>
+<p>It has replaced nothing—not the machinery, not the PLC, not the engineers. <strong>It has changed when and how the organization understands what is happening.</strong> That is one of the core reasons intelligent systems are needed: they create options that no longer exist once a physical failure has happened.</p>
+<h2 id="what-industrial-operations-are-trying-to-achieve">What Industrial Operations Are Trying to Achieve</h2>
+<h3 id="the-real-objective">The real objective</h3>
+<p>An organization does not run a machine because the machine exists. It runs it because the machine contributes to an outcome. A motor produces motion, a pump moves fluid, a furnace changes material properties, a conveyor transports material. The organization combines these capabilities to produce something useful.</p>
+<figure class="ix-fig">
+<div class="ix-row">
+<div class="ix-box ix-col"><p class="ix-head">Inputs</p><ul class="ix-list"><li>Materials</li><li>Energy</li><li>Labor</li><li>Information</li></ul></div>
+<div class="ix-box ix-col" style="--ix-c: var(--ix-teal)"><p class="ix-head">Industrial process</p><ul class="ix-list" style="--ix-c: var(--ix-teal)"><li>Machines</li><li>People</li><li>Coordination</li></ul></div>
+<div class="ix-box ix-col"><p class="ix-head">Outputs</p><ul class="ix-list"><li style="--ix-c: var(--ix-teal)">Products and services</li><li style="--ix-c: var(--ix-amber)">Waste and emissions</li></ul></div>
+</div>
+<figcaption><b>Figure 2.4 — An industrial operation as a resource-transformation system.</b></figcaption>
+</figure>
+
+<p>A productive system delivers appropriate output from an acceptable quantity of resources while staying within its constraints. That leads to several objectives.</p>
+<table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Central question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Productivity</td>
+<td>Can we produce the required output with fewer resources?</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Can we depend on the equipment to perform its function?</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Does the output meet its requirements?</td>
+</tr>
+<tr>
+<td>Flexibility</td>
+<td>Can we accommodate changing requirements?</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Can we avoid unacceptable risks to people and the environment?</td>
+</tr>
+<tr>
+<td>Sustainability</td>
+<td>Can we reduce unnecessary resource use and impact?</td>
+</tr>
+<tr>
+<td>Resilience</td>
+<td>Can we withstand disturbances and recover?</td>
+</tr>
+<tr>
+<td>Economic viability</td>
+<td>Can we sustain the operation financially?</td>
+</tr>
+</tbody>
+</table>
+<p>These objectives interact. Faster production can hurt quality. Cutting maintenance spend can raise failure exposure. Cutting inventory can make production fragile. <strong>Industrial intelligence has to support decisions with several objectives at once.</strong></p>
+<h3 id="different-industries-similar-needs">Different industries, similar needs</h3>
+<p>Discrete manufacturing cares about assembly correctness, speed, variants and traceability. Batch production cares about recipes, consistency and contamination. Continuous processes care about stability, availability, energy and controlled recovery. Logistics cares about throughput, routing and congestion. Utilities care about continuity and infrastructure resilience.</p>
+<p>The physics and constraints differ, but the questions recur: What is happening? Is it acceptable? What is likely next? What else will be affected? What should we do? That is why IIoT architecture transfers well between domains.</p>
+<h3 id="three-flows">Three flows</h3>
+<p>An operation can be read through three interacting flows.</p>
+<figure class="ix-fig">
+<div class="ix-grid" style="--ix-cols: 1; gap: .9rem">
+<div class="ix-row"><div class="ix-node ix-plain"><b>Material</b></div><div class="ix-node ix-plain"><b>Processing</b></div><div class="ix-node ix-plain"><b>Product</b></div></div>
+<div class="ix-row"><div class="ix-node ix-amber"><b>Energy supply</b></div><div class="ix-node ix-amber"><b>Conversion</b></div><div class="ix-node ix-amber"><b>Work and losses</b></div></div>
+<div class="ix-row"><div class="ix-node ix-teal"><b>Requirements</b></div><div class="ix-node ix-teal"><b>Observations</b></div><div class="ix-node ix-teal"><b>Decisions</b></div></div>
+</div>
+<figcaption><b>Figure 2.5 — Material, energy and information:</b> three complementary views of one operation.</figcaption>
+</figure>
+
+<p><strong>Material</strong> moves between equipment and stages; changes affect loading, capacity and downstream availability. <strong>Energy</strong> is converted into work, with some lost as heat; rising consumption may mean more production, different conditions or a deteriorating machine—context decides. <strong>Information</strong>—requirements, observations, states, alarms, instructions and decisions—coordinates the other two. If upstream never learns that downstream is unavailable, material piles up.</p>
+<p>IIoT mainly adds information capabilities. Its value appears only through what those capabilities do to the material and energy flows.</p>
+<h3 id="complexity-is-relational">Complexity is relational</h3>
+<p>A factory is not a collection of machines. It is a collection of relationships between machines, processes, people and resources. Two pumps that run independently do not affect each other. If they feed the same process, share an electrical supply, a cooling circuit or a maintenance team, they do.</p>
+<figure class="ix-fig">
+<svg class="ix-svg ix-narrow" viewBox="0 0 600 330" role="img" aria-labelledby="f26t">
+<title id="f26t">A power supply and a material source both feed Machine A and Machine B. Both machines depend on the same maintenance team and feed the same downstream process.</title>
+<path d="M130 62 150 132M130 62 450 132M470 62 150 132M470 62 450 132" class="ln s-amber" stroke-width="1.75"/>
+<path d="M150 186 130 258M450 186 130 258M150 186 470 258M450 186 470 258" class="ln s-teal" stroke-width="1.75"/>
+<rect x="30" y="14" width="200" height="48" rx="10" class="box-amber"/><text x="130" y="44" text-anchor="middle">Power supply</text>
+<rect x="370" y="14" width="200" height="48" rx="10" class="box-amber"/><text x="470" y="44" text-anchor="middle">Material source</text>
+<rect x="60" y="132" width="180" height="54" rx="10" class="box"/><text x="150" y="165" text-anchor="middle" class="t-b">Machine A</text>
+<rect x="360" y="132" width="180" height="54" rx="10" class="box"/><text x="450" y="165" text-anchor="middle" class="t-b">Machine B</text>
+<rect x="30" y="258" width="200" height="48" rx="10" class="box-teal"/><text x="130" y="288" text-anchor="middle">Maintenance team</text>
+<rect x="370" y="258" width="200" height="48" rx="10" class="box-teal"/><text x="470" y="288" text-anchor="middle">Downstream process</text>
+</svg>
+<figcaption><b>Figure 2.6 — Relationships extend beyond physical containment.</b> Shared supplies and shared people couple machines that never touch.</figcaption>
+</figure>
+
+<p>Relationships answer the questions that matter during an incident. If this component goes, which capabilities disappear? What is affected now, and what can continue for a while? What alternatives exist? Which decisions must be coordinated? Automation already encodes many dependencies as interlocks and sequences. The opportunity is to make them available to monitoring, diagnosis and planning as well.</p>
+<h2 id="the-limits-of-conventional-systems">The Limits of Conventional Systems</h2>
+<h3 id="automation-solves-a-different-problem">Automation solves a different problem</h3>
+<p>Modern controllers run complex state machines, advanced feedback, coordinated motion and process optimization. The difference between conventional and intelligent systems is not capable versus incapable. <strong>It is the scope of the problem being addressed.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Conventional responsibility</th>
+<th>Additional operational question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regulate belt speed</td>
+<td>Why does it take more drive effort to hold that speed?</td>
+</tr>
+<tr>
+<td>Detect configured drive faults</td>
+<td>Is an abnormality developing before a fault occurs?</td>
+</tr>
+<tr>
+<td>Execute a stopping sequence</td>
+<td>Which production processes will be affected?</td>
+</tr>
+<tr>
+<td>Display an alarm</td>
+<td>What evidence explains it?</td>
+</tr>
+<tr>
+<td>Restore equipment operation</td>
+<td>Was the underlying problem actually resolved?</td>
+</tr>
+<tr>
+<td>Report the current state</td>
+<td>How has behavior evolved over months?</td>
+</tr>
+</tbody>
+</table>
+<p>Some advanced automation products already cover parts of this. A good architecture discovers and reuses them before adding anything.</p>
+<h3 id="the-visibility-problem">The visibility problem</h3>
+<p>Many important conditions are invisible: a bearing deteriorating inside, a gearbox losing lubrication, a pump running inefficiently, a connection developing resistance, uneven temperature in a furnace. <strong>No alarm does not mean no problem.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Visibility limitation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing instrumentation</td>
+<td>No vibration sensor on a critical bearing</td>
+</tr>
+<tr>
+<td>Inaccessible information</td>
+<td>Drive diagnostics exist but maintenance software cannot reach them</td>
+</tr>
+<tr>
+<td>Insufficient resolution</td>
+<td>Sampled too rarely for the investigation</td>
+</tr>
+<tr>
+<td>Missing history</td>
+<td>Only the latest value is kept</td>
+</tr>
+<tr>
+<td>Missing context</td>
+<td>Temperature without operating load</td>
+</tr>
+<tr>
+<td>Fragmented visibility</td>
+<td>Measurements spread across disconnected applications</td>
+</tr>
+<tr>
+<td>Uncertain quality</td>
+<td>A sensor reports values nobody has validated</td>
+</tr>
+</tbody>
+</table>
+<p>More sensors fix only the first row. Observability is a systems-engineering problem.</p>
+<h3 id="visibility-is-not-understanding">Visibility is not understanding</h3>
+<p>Drive 2's temperature climbs from 58 °C to 78 °C over two hours (Chapter 1, Figure 1.26). What does that mean?</p>
+<figure class="ix-fig">
+<div class="ix-node ix-teal ix-narrow" style="text-align:center"><b>Temperature is increasing</b></div>
+<span class="ix-join ix-down"></span>
+<div class="ix-grid ix-3">
+<div class="ix-node ix-plain"><b>Normal warm-up</b><span>Recently started</span></div>
+<div class="ix-node ix-plain"><b>Higher loading</b><span>More material or friction</span></div>
+<div class="ix-node ix-plain"><b>Ambient change</b><span>Warmer surroundings</span></div>
+<div class="ix-node ix-plain"><b>Cooling problem</b><span>Fan or airflow degraded</span></div>
+<div class="ix-node ix-amber ix-plain"><b>Equipment degradation</b><span>Bearing or alignment</span></div>
+<div class="ix-node ix-plain ix-dashed"><b>Measurement issue</b><span>The sensor itself</span></div>
+</div>
+<figcaption><b>Figure 2.7 — The interpretation problem.</b> Each branch is a hypothesis that needs more evidence.</figcaption>
+</figure>
+
+<p>The observation is useful, but it is not an explanation. Understanding needs knowledge of the equipment, its relationships, its operating conditions and the mechanisms that drive its behavior, plus the discipline to separate plausible explanations from established facts. <strong>A dashboard gives visibility. A diagnostic capability builds understanding.</strong> Both are valuable; they solve different problems.</p>
+<h3 id="the-fragmentation-problem">The fragmentation problem</h3>
+<p>Organizations accumulate systems over decades: equipment from many vendors, several generations of automation, and applications bought for different departments.</p>
+<figure class="ix-fig">
+<div class="ix-grid ix-3 ix-split">
+<div class="ix-node ix-plain"><b>Production</b><span>MES, schedules</span></div>
+<div class="ix-node ix-plain"><b>Maintenance</b><span>CMMS, work orders</span></div>
+<div class="ix-node ix-plain"><b>Automation</b><span>PLC, SCADA</span></div>
+<div class="ix-node ix-plain"><b>Quality</b><span>Inspections, results</span></div>
+<div class="ix-node ix-plain"><b>Energy</b><span>Meters, reports</span></div>
+<div class="ix-node ix-plain"><b>Enterprise</b><span>ERP, procurement</span></div>
+</div>
+<figcaption><b>Figure 2.8 — Fragmented information responsibilities.</b> Each system works within its own boundary.</figcaption>
+</figure>
+
+<p>The OECD's 2026 work on AI in manufacturing names fragmented operational information, incompatible representations, incomplete integration and missing expertise as barriers to adoption [7]. A central database does not fix this by itself. The organization has to establish shared asset identities, meaning, permissions and ownership. If the maintenance record says "Motor B" and automation says "Drive 02", integration must know they are the same machine—or it will create wrong relationships instead of understanding.</p>
+<h3 id="the-temporal-problem">The temporal problem</h3>
+<p>Information loses value when it arrives late. If a condition develops over several days and is found early, maintenance can investigate, parts can be prepared, the schedule can be adjusted and an intervention coordinated. Found only at failure, most of those options are gone.</p>
+<figure class="ix-fig">
+<ol class="ix-timeline ix-3">
+<li style="--ix-c: var(--ix-amber)"><b>Abnormality develops</b><span>Physical condition starts to change.</span></li>
+<li style="--ix-c: var(--ix-teal)"><b>Early detection</b><span>The change becomes known.</span></li>
+<li style="--ix-c: var(--ix-red)"><b>Functional failure</b><span>The equipment can no longer do its job.</span></li>
+</ol>
+<div class="ix-cols ix-2" style="margin-top: 1rem">
+<div class="ix-box ix-col" style="--ix-c: var(--ix-teal)"><p class="ix-head">Before failure</p><ul class="ix-list" style="--ix-c: var(--ix-teal)"><li>Investigate</li><li>Prepare parts</li><li>Coordinate</li><li>Schedule</li></ul></div>
+<div class="ix-box ix-col" style="--ix-c: var(--ix-amber)"><p class="ix-head">After failure</p><ul class="ix-list" style="--ix-c: var(--ix-amber)"><li>Contain</li><li>Repair</li><li>Recover</li></ul></div>
+</div>
+<figcaption><b>Figure 2.9 — Earlier understanding preserves operational alternatives.</b></figcaption>
+</figure>
+
+<p>That is the real point of prediction. <strong>The aim is not to know the exact date of a failure, but to know early enough to make a better decision.</strong> A perfect prediction that arrives after the organization can no longer respond is worth little.</p>
+<h3 id="human-attention-is-limited">Human attention is limited</h3>
+<p>Operations depend on people. Experienced operators notice subtle changes, technicians recognize recurring failure patterns, engineers understand how machines, material and requirements interact. But nobody can watch every observation on hundreds of motors, pumps and drives, and one abnormal condition can produce dozens of measurements, events and alarms.</p>
+<p>Endsley's work on situation awareness describes three levels that attention, workload and complexity can limit [13]:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Operational purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perception</td>
+<td>Notice what is happening</td>
+</tr>
+<tr>
+<td>Comprehension</td>
+<td>Understand what it means</td>
+</tr>
+<tr>
+<td>Projection</td>
+<td>Anticipate how it may evolve</td>
+</tr>
+</tbody>
+</table>
+<p>Software can support all three: acquire continuously, organize evidence, investigate relationships and present developing situations. The goal is not to remove the operator but to let them concentrate on decisions that need judgment.</p>
+<h3 id="the-alarm-problem">The alarm problem</h3>
+<p>One physical problem can trigger many correct alarms.</p>
+<figure class="ix-fig">
+<div class="ix-node ix-red ix-narrow" style="text-align:center"><b>Drive fault</b></div>
+<span class="ix-join ix-down"></span>
+<div class="ix-grid ix-narrow"><div class="ix-node ix-amber ix-plain"><b>Conveyor unavailable</b></div><div class="ix-node ix-amber ix-plain"><b>Speed deviation</b></div></div>
+<span class="ix-join ix-down"></span>
+<div class="ix-grid ix-narrow"><div class="ix-node ix-amber ix-plain"><b>Upstream blocked</b></div><div class="ix-node ix-amber ix-plain"><b>Downstream starved</b></div></div>
+<span class="ix-join ix-down" style="--ix-c: var(--ix-violet)"></span>
+<div class="ix-node ix-violet ix-narrow" style="text-align:center"><b>One developing operational situation</b></div>
+<figcaption><b>Figure 2.10 — Several alarms describing one incident.</b></figcaption>
+</figure>
+
+<p>Shown as five independent alarms, the situation is harder to grasp. An intelligent system can relate them: initiating event, possible causes, affected equipment, secondary consequences. <strong>This is not permission to suppress required alarms.</strong> Alarm design, prioritization and operator response are established disciplines; the UK HSE publishes guidance on alarm management and human factors [14]. The goal is better comprehension, not fewer alarms.</p>
+<h3 id="the-knowledge-problem">The knowledge problem</h3>
+<p>A maintenance engineer knows the conveyor behaves differently in cold weather. An operator knows a certain sound precedes a mechanical problem. A commissioning engineer knows why a parameter differs from the factory default. That knowledge lives in heads, notebooks and conversations, and it leaves when people retire or move.</p>
+<p>Intelligent systems can help keep it by linking observations to explanations, investigations and verified outcomes. But not everything in a maintenance note is fact.</p>
+<table>
+<thead>
+<tr>
+<th>Knowledge type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified specification</td>
+<td>Rated motor power</td>
+</tr>
+<tr>
+<td>Recorded observation</td>
+<td>Temperature rose during production</td>
+</tr>
+<tr>
+<td>Engineering hypothesis</td>
+<td>Increased friction may explain it</td>
+</tr>
+<tr>
+<td>Confirmed finding</td>
+<td>Inspection found a damaged component</td>
+</tr>
+<tr>
+<td>Approved procedure</td>
+<td>Validated maintenance instructions</td>
+</tr>
+<tr>
+<td>Historical experience</td>
+<td>Similar behavior during a previous incident</td>
+</tr>
+</tbody>
+</table>
+<p>This matters most when AI retrieves and interprets documentation. <strong>An unverified old hypothesis must never silently become an authoritative instruction.</strong></p>
+<h3 id="the-coordination-problem">The coordination problem</h3>
+<p>Maintenance knows the equipment should be inspected. Production knows it is needed for an important order. Procurement knows the part arrives in five days. Engineering knows certain operating conditions are restricted.</p>
+<figure class="ix-fig">
+<div class="ix-grid ix-4">
+<div class="ix-node ix-plain"><b>Maintenance</b><span>Condition, resources</span></div>
+<div class="ix-node ix-plain"><b>Production</b><span>Orders, priorities</span></div>
+<div class="ix-node ix-plain"><b>Procurement</b><span>Parts, lead times</span></div>
+<div class="ix-node ix-plain"><b>Engineering</b><span>Limits, procedures</span></div>
+</div>
+<span class="ix-join ix-down" style="--ix-c: var(--ix-teal)"></span>
+<div class="ix-node ix-teal ix-narrow" style="text-align:center"><b>Coordinated decision</b><span>Within explicit accountability</span></div>
+<figcaption><b>Figure 2.11 — Decisions often depend on information owned by several functions.</b></figcaption>
+</figure>
+
+<p>A shared operational context can expose conflicts, missing prerequisites and alternatives. It does not replace accountable decision-making, and the system must know where its responsibility ends.</p>
+<h2 id="reliability-and-maintenance">Reliability and Maintenance</h2>
+<h3 id="unplanned-downtime">Unplanned downtime</h3>
+<p>Downtime is a period when an asset or capability is unavailable or not producing as required. Planned downtime—inspection, cleaning, changeovers—is normal. Unplanned downtime is hard because the organization must respond without preparation: production stops, technicians drop other work, parts are rushed in, related equipment goes through controlled stops and restarts. There may also be secondary damage: a failed bearing damages a shaft, a gearbox problem damages a motor.</p>
+<p><strong>What does the research say?</strong> In a survey-based study of US manufacturing, Thomas and Weiss at NIST estimated maintenance-related costs and losses at about $222 billion a year within their scope [1][2]. Organizations relying less on reactive maintenance reported large differences:</p>
+<figure class="ix-fig">
+<div class="ix-grid ix-3">
+<div class="ix-stat"><b>$222B</b><span>Estimated annual US maintenance costs and losses, within study scope</span></div>
+<div class="ix-stat" style="--ix-c: var(--ix-teal)"><b>52.7% less</b><span>Unplanned downtime among less reactive organizations</span></div>
+<div class="ix-stat" style="--ix-c: var(--ix-teal)"><b>78.5% less</b><span>Defects in the same comparison</span></div>
+</div>
+<figcaption><b>Figure 2.12 — Maintenance strategy and its consequences.</b> Source: Thomas and Weiss, NIST, 2020–2021. A survey association, not a savings guarantee.</figcaption>
+</figure>
+
+<p>This does not mean an IIoT platform will cut downtime by 52.7%. The compared organizations differ in equipment, practices, resources and management. The research shows that maintenance strategy is associated with large consequences—a strong reason to investigate better maintenance capabilities, not a promised return.</p>
+<h3 id="why-maintenance-needs-intelligence">Why maintenance needs intelligence</h3>
+<p>Bearings wear, lubricants degrade, insulation ages, components get contaminated, alignment drifts. Maintenance exists because equipment does not keep its original characteristics.</p>
+<figure class="ix-fig">
+<ol class="ix-timeline ix-5">
+<li style="--ix-c: var(--ix-line)"><b>Reactive</b><span>Repair after failure. Fine when consequences are small.</span></li>
+<li style="--ix-c: var(--ix-amber)"><b>Preventive</b><span>Service by interval, hours or usage.</span></li>
+<li style="--ix-c: var(--ix-teal)"><b>Condition-based</b><span>Act on observed equipment condition.</span></li>
+<li style="--ix-c: var(--ix-teal)"><b>Predictive</b><span>Estimate how condition will evolve.</span></li>
+<li style="--ix-c: var(--ix-violet)"><b>Prescriptive</b><span>Choose a response given condition, production and resources.</span></li>
+</ol>
+<figcaption><b>Figure 2.13 — Five maintenance strategies.</b> Complementary, not successive: one plant often uses all five.</figcaption>
+</figure>
+
+<p>A cheap, non-critical part can run to failure. A part with known servicing needs gets preventive maintenance. A critical gearbox may justify continuous monitoring. <strong>The right strategy depends on the failure mechanism and its consequences.</strong></p>
+<p>IIoT makes the more advanced strategies practical. Without reliable condition observations, condition-based maintenance is hard. Without history and representative models, prediction is hard. Without production and resource information, prescriptive maintenance is incomplete.</p>
+<h3 id="the-window-between-detection-and-failure">The window between detection and failure</h3>
+<p>A problem can often be detected before it stops equipment from doing its job. Maintenance engineering calls this the <strong>P–F interval</strong>: from potential failure (detectable) to functional failure.</p>
+<figure class="ix-fig">
+<svg class="ix-svg" viewBox="0 0 640 320" role="img" aria-labelledby="f214t">
+<title id="f214t">A P–F curve. Equipment condition stays high, then declines. Point P marks where degradation becomes detectable, point F where functional failure occurs. The shaded interval between them is the opportunity to intervene. Vibration changes become detectable earlier than noise or heat.</title>
+<path d="M60 270H620M60 270V20" class="axis"/>
+<text x="40" y="30" class="t-xs" transform="rotate(-90 40 30)" text-anchor="end">Equipment condition</text>
+<text x="620" y="292" class="t-xs" text-anchor="end">Time</text>
+<rect x="268" y="22" width="276" height="248" class="area-teal" style="fill: color-mix(in srgb, var(--ix-teal) 12%, transparent)"/>
+<text x="406" y="44" text-anchor="middle" class="t-s t-teal t-b">Opportunity to intervene</text>
+<path d="M60 70H230C300 72 360 100 420 150S520 240 544 262" class="series s-amber"/>
+<circle cx="268" cy="77" r="7" class="f-teal"/><text x="268" y="104" text-anchor="middle" class="t-b">P</text><text x="268" y="122" text-anchor="middle" class="t-xs">Detectable</text>
+<circle cx="544" cy="262" r="7" class="f-red"/><text x="558" y="262" class="t-b">F</text><text x="628" y="234" text-anchor="end" class="t-xs">Functional failure</text>
+<g class="t-xs"><circle cx="330" cy="88" r="4" class="f-violet"/><text x="340" y="84">Vibration change</text><circle cx="410" cy="141" r="4" class="f-violet"/><text x="420" y="137">Electrical change</text><circle cx="478" cy="209" r="4" class="f-violet"/><text x="466" y="214" text-anchor="end">Audible noise, heat</text></g>
+</svg>
+<figcaption><b>Figure 2.14 — A conceptual P–F curve.</b> Real degradation may be irregular, uncertain, or too fast to predict usefully.</figcaption>
+</figure>
+
+<p>Vibration may reveal a problem before anyone can hear it; electrical behavior may change before mechanical capability is lost. Other failures develop too fast for useful warning. The engineering question is whether a detectable condition leaves <strong>enough time for a meaningful response</strong>—and that depends on the organization as much as on the algorithm.</p>
+<figure class="ix-fig" data-ix="warning" data-ix-warning="48" data-ix-scale="70">
+<p class="ix-title">Does a 48-hour warning create an opportunity?</p>
+<div class="ix-track"><p>Warning before functional failure</p><div class="ix-lane"><span class="ix-seg" style="--w: 68.57%; --ix-c: var(--ix-teal)">48 h</span></div></div>
+<div class="ix-track"><p>Time the organization needs · <span data-ix-needed>62 h</span></p>
+<div class="ix-lane">
+<span class="ix-seg" data-ix-step="investigate" data-ix-hours="6" style="--w: 8.57%; --ix-c: var(--ix-violet)" title="Engineering investigation, 6 h">6 h</span>
+<span class="ix-seg" data-ix-step="component" data-ix-hours="36" style="--w: 51.43%; --ix-c: var(--ix-amber)">Obtain component · 36 h</span>
+<span class="ix-seg" data-ix-step="coordination" data-ix-hours="12" style="--w: 17.14%; --ix-c: var(--ix-amber)">Coordinate · 12 h</span>
+<span class="ix-seg" data-ix-step="intervene" data-ix-hours="8" style="--w: 11.43%; --ix-c: var(--ix-violet)" title="Intervention and verification, 8 h">8 h</span>
+<span class="ix-mark" style="--at: 68.57%"></span>
+</div>
+<div class="ix-scale"><span>0 h</span><span>24 h</span><span style="color: var(--ix-red); font-weight: 700">48 h · failure</span><span>70 h</span></div></div>
+<p class="ix-status" style="--ix-c: var(--ix-amber)"><b>The warning is too late.</b> Failure is expected 14 h before the response can be completed.</p>
+<div class="ix-controls ix-live" hidden>
+<button type="button" class="ix-btn" data-ix-remove="component" aria-pressed="false">Component already in stock</button>
+<button type="button" class="ix-btn" data-ix-remove="coordination" aria-pressed="false">Established maintenance workflow</button>
+</div>
+<figcaption><b>Figure 2.15 — The same prediction, different organizations.</b> The warning never changes; toggle the organizational preparations and watch whether the response fits. Illustrative sequential durations.</figcaption>
+</figure>
+
+<p><strong>A predictive system is worth more when the organization can act on its predictions.</strong> Improving preparation can matter as much as improving the model.</p>
+<h2 id="production-quality-and-resources">Production, Quality and Resources</h2>
+<h3 id="production-performance">Production performance</h3>
+<p>Reliability is only part of performance. The organization must also produce enough acceptable output.</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capacity</td>
+<td>What a system can produce under defined conditions</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>What actually passes through over time</td>
+</tr>
+<tr>
+<td>Utilization</td>
+<td>How much of a resource's capability is used</td>
+</tr>
+<tr>
+<td>Cycle time</td>
+<td>Time to complete one production cycle</td>
+</tr>
+<tr>
+<td>Lead time</td>
+<td>Time to fulfill a larger requirement</td>
+</tr>
+<tr>
+<td>Work in progress</td>
+<td>Material inside the process</td>
+</tr>
+<tr>
+<td>Yield</td>
+<td>Share of production that becomes acceptable output</td>
+</tr>
+</tbody>
+</table>
+<p>A machine can run at rated speed and produce too little useful output. A conveyor can run all day carrying little. A line can produce plenty that fails inspection. <strong>Maximizing equipment activity is not maximizing useful production.</strong></p>
+<h3 id="bottlenecks-and-local-optimization">Bottlenecks and local optimization</h3>
+<p>Three stages in series: preparation can supply 340 t/h, the conveyor can carry 300 t/h, processing can take 320 t/h. Under simple steady-state assumptions the conveyor limits the whole line.</p>
+<figure class="ix-fig" data-ix="bottleneck">
+<p class="ix-title">Find the real production constraint</p>
+<div class="ix-bars" style="--ix-cols: 3">
+<span class="ix-limit" data-ix-limit style="--at: 75%"><span>Line output</span></span>
+<div><span class="ix-val" data-ix-val="0">340 t/h</span><span class="ix-bar" data-ix-bar="0" style="--h: 85%; --ix-c: var(--ix-teal)"></span></div>
+<div><span class="ix-val" data-ix-val="1">300 t/h</span><span class="ix-bar" data-ix-bar="1" style="--h: 75%; --ix-c: var(--ix-amber)"></span></div>
+<div><span class="ix-val" data-ix-val="2">320 t/h</span><span class="ix-bar" data-ix-bar="2" style="--h: 80%; --ix-c: var(--ix-teal)"></span></div>
+</div>
+<div class="ix-bars-labels" style="--ix-cols: 3"><span>Preparation</span><span>Conveyor</span><span>Processing</span></div>
+<div class="ix-grid" style="margin-top: 1rem">
+<div class="ix-readout"><span class="ix-k">Line output</span><span class="ix-v" data-ix-output>300 t/h</span></div>
+<div class="ix-readout" style="--ix-c: var(--ix-amber)"><span class="ix-k">Constraint</span><span class="ix-v" data-ix-constraint>Conveyor</span></div>
+</div>
+<div class="ix-controls ix-live" hidden>
+<label>Preparation <input type="range" min="200" max="400" step="10" value="340" data-ix-stage aria-label="Preparation capacity"> <output>340 t/h</output></label>
+<label>Conveyor <input type="range" min="200" max="400" step="10" value="300" data-ix-stage aria-label="Conveyor capacity"> <output>300 t/h</output></label>
+<label>Processing <input type="range" min="200" max="400" step="10" value="320" data-ix-stage aria-label="Processing capacity"> <output>320 t/h</output></label>
+<button type="button" class="ix-btn" data-ix-preset="400,300,320">Improve preparation to 400</button>
+<button type="button" class="ix-btn" data-ix-preset="340,360,320">Improve conveyor to 360</button>
+<button type="button" class="ix-btn" data-ix-preset="340,300,320">Reset</button>
+</div>
+<figcaption><b>Figure 2.16 — Local versus global improvement.</b> Improve preparation and nothing changes; improve the conveyor and the constraint moves to processing. Assumes a simple serial line, steady flow and enough demand.</figcaption>
+</figure>
+
+<p>Raising preparation to 400 t/h improves a machine without improving the operation. <strong>The most expensive machine is not necessarily the most important optimization target, and a modest conveyor can constrain far more valuable equipment.</strong> An asset's importance comes partly from the relationships it participates in, and the constraint moves after every improvement, so the whole system has to be reassessed.</p>
+<h3 id="buffers-and-dependencies">Buffers and dependencies</h3>
+<p>Storage between stages lets downstream production continue for a while when upstream stops. How long depends on what is in the buffer.</p>
+<figure class="ix-fig" data-ix="buffer" data-ix-buffer="640" data-ix-rate="320">
+<p class="ix-title">One fault, different consequences</p>
+<div class="ix-tankrow">
+<div class="ix-node ix-amber"><b>Conveyor</b><span>Stopped</span></div>
+<span class="ix-arrow" aria-hidden="true">→</span>
+<div><div class="ix-tank" aria-label="Buffer level"><i data-ix-level style="--h: 25%"></i><b data-ix-left>160 t</b></div><p class="ix-note" style="margin-top:.4rem">Buffer · 640 t when full</p></div>
+<span class="ix-arrow" aria-hidden="true">→</span>
+<div class="ix-node ix-teal"><b>Processing</b><span>Consumes 320 t/h</span></div>
+</div>
+<p class="ix-status" style="--ix-c: var(--ix-teal)"><b>No production loss.</b> The 1.5 h stoppage fits within the 2 h the buffer can cover.</p>
+<div class="ix-controls ix-live" hidden>
+<button type="button" class="ix-btn" data-ix-stop="1.5" aria-pressed="true">Planned repair · 1.5 h</button>
+<button type="button" class="ix-btn" data-ix-stop="4" aria-pressed="false">Unplanned, part in stock · 4 h</button>
+<button type="button" class="ix-btn" data-ix-stop="10" aria-pressed="false">Unplanned, waiting for a part · 10 h</button>
+</div>
+<figcaption><b>Figure 2.17 — A buffer can stop an equipment interruption from becoming a downstream interruption.</b> The fault is the same in every scenario; only its duration and the stored material change. Production consequences only—this says nothing about whether operation is safe or permitted.</figcaption>
+</figure>
+
+<p>Two identical failures can have very different consequences. A system that only knows whether the conveyor is running cannot evaluate them; it also needs to understand the surrounding process.</p>
+<h3 id="quality-and-hidden-losses">Quality and hidden losses</h3>
+<p>Producing more does not mean producing more value.</p>
+<figure class="ix-fig">
+<svg class="ix-svg ix-narrow" viewBox="0 0 520 320" role="img" aria-labelledby="f218t">
+<title id="f218t">Stacked bars. The original operation makes 1,000 units: 980 good and 20 defective. The faster operation makes 1,100 units: 957 good and 143 defective.</title>
+<g class="grid"><path d="M70 270H500M70 210H500M70 150H500M70 90H500M70 30H500"/></g>
+<g class="t-xs" text-anchor="end"><text x="60" y="274">0</text><text x="60" y="214">300</text><text x="60" y="154">600</text><text x="60" y="94">900</text><text x="60" y="34">1,200</text></g>
+<rect x="130" y="74" width="100" height="196" class="f-teal"/><rect x="130" y="70" width="100" height="4" class="f-amber"/>
+<rect x="320" y="78.6" width="100" height="191.4" class="f-teal"/><rect x="320" y="50" width="100" height="28.6" class="f-amber"/>
+<text x="180" y="62" text-anchor="middle" class="t-b">1,000 units</text><text x="370" y="42" text-anchor="middle" class="t-b">1,100 units</text>
+<text x="180" y="176" text-anchor="middle" class="t-b" style="fill: var(--ix-paper)">980 good</text><text x="370" y="176" text-anchor="middle" class="t-b" style="fill: var(--ix-paper)">957 good</text>
+<text x="430" y="68" class="t-s t-amber">143 defective</text><text x="240" y="76" class="t-s t-amber">20 defective</text>
+<text x="180" y="296" text-anchor="middle">Original operation</text><text x="370" y="296" text-anchor="middle">Faster operation</text>
+</svg>
+<figcaption><b>Figure 2.18 — More units, fewer good units.</b> Synthetic example. The optimization improved one measurement and worsened the outcome.</figcaption>
+</figure>
+
+<p>The faster line also consumes more material, energy and labor for rework and scrap. Intelligent systems can relate defects to process conditions—temperature, speed, material, configuration—and make quality problems visible before large quantities of bad product exist. <strong>The challenge is not detecting defects. It is understanding how the process creates them.</strong></p>
+<h3 id="traceability">Traceability</h3>
+<p>When a defect is found after delivery, the organization needs to know which material was used, which equipment processed it, which settings applied and which inspections were done.</p>
+<figure class="ix-fig">
+<ol class="ix-stack ix-tight ix-narrow">
+<li class="ix-node"><b>Incoming material</b><span>Supplier, lot, properties</span></li>
+<li class="ix-node ix-teal"><b>Production activity</b><span>Equipment, order, settings</span></li>
+<li class="ix-node ix-teal"><b>Process observations</b><span>Conditions during processing</span></li>
+<li class="ix-node ix-violet"><b>Quality verification</b><span>Inspections and results</span></li>
+<li class="ix-node"><b>Delivered product</b><span>Serial, customer, date</span></li>
+</ol>
+<figcaption><b>Figure 2.19 — A conceptual production genealogy.</b></figcaption>
+</figure>
+
+<p>Without traceability, a quality investigation must cover far more products and activities than necessary. Traceability does not mean recording everything forever. It means keeping the information needed to establish the required history reliably.</p>
+<h3 id="energy">Energy</h3>
+<p>Energy moves material, drives motors, heats substances, compresses air and pumps fluids. Some consumption is useful, some is unavoidable loss and some can be reduced. The IEA identifies motor-system improvements, energy management and digitally enabled analysis as key opportunities for industrial efficiency [17][18]: compressed-air leaks, poorly loaded motors and pumps, unnecessary heating, conveyors running empty.</p>
+<p>Suppose the conveyor used more electricity this month. Has its efficiency dropped? Not necessarily: it may have carried more material, material properties may have changed, the schedule or the weather may differ. Energy per tonne transported under comparable conditions says more than total consumption. <strong>Resource consumption becomes meaningful when related to the work that produced it.</strong></p>
+<h3 id="waste">Waste</h3>
+<p>Lean manufacturing, rooted in the Toyota Production System, has addressed waste long before the term IIoT existed [11].</p>
+<table>
+<thead>
+<tr>
+<th>Waste</th>
+<th>Industrial example</th>
+<th>Possible IIoT contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waiting</td>
+<td>A machine waits for material</td>
+<td>Establish why interruptions happen</td>
+</tr>
+<tr>
+<td>Overproduction</td>
+<td>Products made before they are needed</td>
+<td>Integrate demand and production</td>
+</tr>
+<tr>
+<td>Excess inventory</td>
+<td>Material accumulates</td>
+<td>Make material flow observable</td>
+</tr>
+<tr>
+<td>Defects</td>
+<td>Rework or scrap</td>
+<td>Relate quality to process conditions</td>
+</tr>
+<tr>
+<td>Transportation</td>
+<td>Unnecessary movement</td>
+<td>Better logistics coordination</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Repeated unnecessary human activity</td>
+<td>Better work preparation and information access</td>
+</tr>
+<tr>
+<td>Extra processing</td>
+<td>Steps caused by poor coordination</td>
+<td>Identify redundant steps</td>
+</tr>
+<tr>
+<td>Underused expertise</td>
+<td>Engineers collecting data instead of solving problems</td>
+<td>Provide operational context</td>
+</tr>
+</tbody>
+</table>
+<p>IIoT does not replace lean. <strong>An inefficient process does not become efficient by being digitalized</strong>; sometimes the right improvement is changing the process.</p>
+<h2 id="flexibility-products-and-resilience">Flexibility, Products and Resilience</h2>
+<h3 id="flexible-manufacturing-and-mass-customization">Flexible manufacturing and mass customization</h3>
+<p>Mass production excels at large volumes of similar products. Many organizations now face variants, smaller orders and shorter delivery times—several variants in one shift, each with its own components, settings, steps and quality criteria.</p>
+<figure class="ix-fig">
+<div class="ix-cols ix-2">
+<div class="ix-box ix-col"><p class="ix-head">Dedicated production</p><div class="ix-chips"><span class="ix-chip">A</span><span class="ix-chip">A</span><span class="ix-chip">A</span><span class="ix-chip">A</span><span class="ix-chip">A</span></div><p class="ix-note">Same product, stable settings</p></div>
+<div class="ix-box ix-col" style="--ix-c: var(--ix-teal)"><p class="ix-head">Flexible production</p><div class="ix-chips"><span class="ix-chip">A</span><span class="ix-chip" style="--ix-c: var(--ix-violet)">C</span><span class="ix-chip" style="--ix-c: var(--ix-amber)">B</span><span class="ix-chip">A</span><span class="ix-chip" style="--ix-c: var(--ix-teal)">D</span></div><p class="ix-note">Each unit needs its own identity, configuration and checks</p></div>
+</div>
+<figcaption><b>Figure 2.20 — Flexibility turns production into an identity and coordination problem.</b></figcaption>
+</figure>
+
+<p>Mass customization goes further. A maker of electrical cabinets builds each order from a different combination of components, interfaces, enclosures and ratings. The right configuration has to travel unbroken from the customer to the delivered product.</p>
+<figure class="ix-fig">
+<ol class="ix-stack ix-tight ix-narrow">
+<li class="ix-node"><b>Customer requirements</b><span>Desired configuration</span></li>
+<li class="ix-node ix-violet"><b>Engineering definition</b><span>Approved specification</span></li>
+<li class="ix-node ix-violet"><b>Production planning</b><span>Materials, resources, sequence</span></li>
+<li class="ix-node ix-amber"><b>Machine configuration</b><span>Validated parameters and instructions</span></li>
+<li class="ix-node ix-teal"><b>Quality verification</b><span>Configuration-specific acceptance criteria</span></li>
+<li class="ix-node"><b>Product delivery</b><span>Correct product with a traceable history</span></li>
+</ol>
+<figcaption><b>Figure 2.21 — The information continuity individualized production requires.</b></figcaption>
+</figure>
+
+<p>That continuity is hard to keep with disconnected applications and manually copied instructions. Interoperability matters here: each machine must not interpret the same order through its own incompatible product representation.</p>
+<h3 id="connected-products-and-services">Connected products and services</h3>
+<p>The need extends past the factory gate. A pump manufacturer traditionally delivers equipment, services it periodically and helps when it breaks. A connected product allows an authorized digital relationship throughout its life.</p>
+<table>
+<thead>
+<tr>
+<th>Traditional offering</th>
+<th>Possible extended offering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equipment sale</td>
+<td>Equipment with ongoing condition assessment</td>
+</tr>
+<tr>
+<td>Scheduled service</td>
+<td>Condition-aware service</td>
+</tr>
+<tr>
+<td>Spare-parts replacement</td>
+<td>Anticipated parts requirements</td>
+</tr>
+<tr>
+<td>Product warranty</td>
+<td>Evidence-supported warranty investigation</td>
+</tr>
+<tr>
+<td>Fixed service agreement</td>
+<td>Usage- or performance-based services</td>
+</tr>
+</tbody>
+</table>
+<p>Field data can also improve future designs. But it brings obligations—customer data rights, cybersecurity, software support, service continuity and the consequences of wrong diagnoses. <strong>A connected product is a long-term digital and physical responsibility, not a machine with an extra revenue stream.</strong></p>
+<h3 id="resilience">Resilience</h3>
+<p>Efficiency is how well an operation uses resources under given conditions. Resilience is how it behaves when conditions change unexpectedly: equipment failures, supply interruptions, absent staff, energy shortages, communication failures, demand swings. A highly efficient factory can be fragile if it depends on one supplier, a long-lead component or a remote service.</p>
+<figure class="ix-fig">
+<svg class="ix-svg" viewBox="0 0 640 300" role="img" aria-labelledby="f222t">
+<title id="f222t">Operational performance over time. A disturbance occurs. Operation A drops slightly and recovers quickly. Operation B drops much further and takes much longer to recover.</title>
+<path d="M60 250H620M60 250V20" class="axis"/>
+<text x="68" y="18" class="t-xs">Operational performance</text><text x="620" y="272" class="t-xs" text-anchor="end">Time</text>
+<path d="M200 30V250" class="ln ln-dash s-red"/><text x="206" y="244" class="t-xs t-red">Disturbance</text>
+<path d="M60 60H200C220 60 225 100 245 100S290 62 330 60H610" class="series s-teal"/>
+<path d="M60 60H200C220 60 230 170 260 175S420 150 480 90S560 62 610 62" class="series s-amber" stroke-dasharray="9 6"/>
+<text x="300" y="92" class="t-s t-teal">A · reduced disruption, fast recovery</text>
+<text x="300" y="198" class="t-s t-amber">B · deeper disruption, longer recovery</text>
+</svg>
+<figcaption><b>Figure 2.22 — Two responses to the same disturbance.</b> Conceptual, not empirical data.</figcaption>
+</figure>
+
+<p>Intelligent systems can help detect disturbances earlier, clarify affected dependencies and coordinate recovery. They also add dependencies. An operation that relies on a frequently unavailable cloud service becomes less resilient. <strong>Intelligence improves resilience only when the architecture and the organization support it.</strong></p>
+<h3 id="industry-50-and-the-choice-of-objectives">Industry 5.0 and the choice of objectives</h3>
+<p>The European Commission's Industry 5.0 framework, published in 2021, adds human-centricity, sustainability and resilience as complementary objectives [16]. For engineers it makes one thing explicit: optimization needs an objective. Optimize only for speed and a system may recommend more wear, energy use and pressure on people. Optimize only for maintenance cost and reliability suffers. <strong>A smarter optimizer cannot compensate for a wrongly defined objective.</strong></p>
+<h3 id="why-now">Why now?</h3>
+<p>Failures, fragmented information, inefficiency and limited attention are old problems. What changed is what is practical.</p>
+<table>
+<thead>
+<tr>
+<th>Development</th>
+<th>Industrial significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cheaper, more accessible sensing</td>
+<td>More conditions become economically observable</td>
+</tr>
+<tr>
+<td>Better industrial communication</td>
+<td>Information crosses heterogeneous equipment</td>
+</tr>
+<tr>
+<td>More capable embedded computing</td>
+<td>Specialized analysis runs near equipment</td>
+</tr>
+<tr>
+<td>Scalable data infrastructure</td>
+<td>Longer operational history can be kept and analyzed</td>
+</tr>
+<tr>
+<td>Standardized information models</td>
+<td>Integration becomes reusable</td>
+</tr>
+<tr>
+<td>Advanced analytics and AI</td>
+<td>More complex patterns can be investigated</td>
+</tr>
+<tr>
+<td>Digital engineering and simulation</td>
+<td>Changes can be studied before they are made</td>
+</tr>
+<tr>
+<td>Changing customer requirements</td>
+<td>Flexibility and responsiveness gain value</td>
+</tr>
+<tr>
+<td>Energy and resource pressure</td>
+<td>Inefficiency costs more</td>
+</tr>
+<tr>
+<td>Workforce and knowledge challenges</td>
+<td>Tools that keep knowledge and support people matter more</td>
+</tr>
+</tbody>
+</table>
+<p>Technology makes the capabilities possible. Industrial pressures make them valuable. Neither is enough alone. <strong>A factory does not need AI because AI exists. It needs a capability when an important problem exists and the capability can address it reliably.</strong></p>
+<h2 id="boundaries-and-assumptions">Boundaries and Assumptions</h2>
+<p>Before judging whether intelligence is needed, fix which problem and which boundary we mean.</p>
+<figure class="ix-fig">
+<div class="ix-box ix-narrow" style="--ix-c: var(--ix-violet)"><p class="ix-head">Organizational boundary<span>Maintenance, production, procurement, quality, engineering</span></p>
+<div class="ix-box" style="--ix-c: var(--ix-teal)"><p class="ix-head">Production boundary<span>Upstream, buffers, downstream</span></p>
+<div class="ix-box" style="--ix-c: var(--ix-amber)"><p class="ix-head">Machine boundary<span>The conveyor</span></p>
+<div class="ix-grid ix-3"><div class="ix-node ix-plain"><b>Drive 1</b></div><div class="ix-node ix-amber ix-plain"><b>Drive 2</b></div><div class="ix-node ix-plain"><b>Drive 3</b></div></div>
+</div></div></div>
+<figcaption><b>Figure 2.23 — Each boundary brings different information and intelligence requirements.</b></figcaption>
+</figure>
+
+<p>The same abnormality reads differently at each level. At the machine boundary it is a developing drive problem. At the production boundary it is a risk to material transport. At the organizational boundary it is a need to coordinate maintenance resources and schedules. These interpretations complement each other.</p>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing automation does its job</td>
+<td>We extend it rather than replace it</td>
+</tr>
+<tr>
+<td>Equipment conditions change over time</td>
+<td>History and context are useful</td>
+</tr>
+<tr>
+<td>Equipment belongs to a larger operation</td>
+<td>Local conditions have wider consequences</td>
+</tr>
+<tr>
+<td>People keep operational responsibility</td>
+<td>Applications support existing accountability</td>
+</tr>
+<tr>
+<td>Not every failure is predictable</td>
+<td>Prediction is judged per failure mechanism</td>
+</tr>
+<tr>
+<td>Benefits must be verified</td>
+<td>Adopting technology is not success</td>
+</tr>
+<tr>
+<td>The conveyor is hypothetical</td>
+<td>Its numbers illustrate reasoning, not validated performance</td>
+</tr>
+</tbody>
+</table>
+<p>The mechanics of motors, bearings, gearboxes and conveyors belong to Chapter 3. Reliability distributions, optimization algorithms and investment models will come when a specific problem needs them.</p>
+<h2 id="from-industrial-problems-to-operational-value">From Industrial Problems to Operational Value</h2>
+<p>The question is not whether a technology works in isolation. It is whether introducing it changes how the operation behaves, for the better.</p>
+<h3 id="the-value-realization-chain">The value-realization chain</h3>
+<p>A condition-monitoring application detects unusual vibration in a motor. Has it created value? Potentially—but several more things must happen first.</p>
+<figure class="ix-fig ix-anim" data-ix-anim>
+<ol class="ix-stack ix-tight ix-narrow ix-seq">
+<li class="ix-node ix-teal"><b>Physical observation</b><span>Unusual vibration is measured</span></li>
+<li class="ix-node ix-teal"><b>Operational understanding</b><span>Its meaning and consequences are established</span></li>
+<li class="ix-node ix-violet"><b>Decision</b><span>A suitable response is chosen</span></li>
+<li class="ix-node ix-violet"><b>Coordination</b><span>People, parts and production are aligned</span></li>
+<li class="ix-node ix-amber"><b>Authorized intervention</b><span>The work is carried out</span></li>
+<li class="ix-node ix-teal"><b>Physical verification</b><span>The condition is confirmed resolved</span></li>
+<li class="ix-node"><b>Operational value</b><span>A better outcome is realized</span></li>
+</ol>
+<figcaption><b>Figure 2.24 — The value-realization chain.</b> Technology creates opportunities; operational activities realize them. A break anywhere loses the value.</figcaption>
+</figure>
+
+<p>A correct detection that never reaches maintenance is lost. A received assessment without the needed part stays unrealized. An intervention that misses the real problem does not improve the equipment. An improved machine whose extra capability production cannot use delivers little. <strong>IIoT is part of an industrial system, not an isolated software product.</strong></p>
+<h3 id="from-reactive-to-anticipatory-operations">From reactive to anticipatory operations</h3>
+<p>Imagine three organizations with identical equipment.</p>
+<figure class="ix-fig">
+<ol class="ix-timeline ix-3">
+<li style="--ix-c: var(--ix-amber)"><b>Reactive</b><em>After the problem</em><span>Detect the failure, investigate, obtain resources, restore.</span></li>
+<li style="--ix-c: var(--ix-teal)"><b>Condition-aware</b><em>During development</em><span>Observe abnormalities and investigate before functional failure where possible.</span></li>
+<li style="--ix-c: var(--ix-violet)"><b>Anticipatory</b><em>Before consequences</em><span>Evaluate emerging risks and coordinate future activities.</span></li>
+</ol>
+<figcaption><b>Figure 2.25 — Three operating postures.</b></figcaption>
+</figure>
+
+<p>The anticipatory organization can prepare better, but it depends on more information and more coordination. Its advantage comes from <strong>preserving useful decision opportunities</strong>, not from making predictions for their own sake.</p>
+<h3 id="measuring-whether-operations-improve">Measuring whether operations improve</h3>
+<p>A key performance indicator (KPI) is a measure tied to an important objective. ISO 22400 provides an industry-neutral framework for manufacturing operations KPIs [9][10].</p>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>What it helps establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Availability</td>
+<td>Is equipment available when required?</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Is the required quantity achieved?</td>
+</tr>
+<tr>
+<td>Quality yield</td>
+<td>Does production become acceptable output?</td>
+</tr>
+<tr>
+<td>MTBF</td>
+<td>How often defined failures occur</td>
+</tr>
+<tr>
+<td>MTTR</td>
+<td>How long repair or restoration takes</td>
+</tr>
+<tr>
+<td>Energy intensity</td>
+<td>Energy per relevant unit of output</td>
+</tr>
+<tr>
+<td>Schedule attainment</td>
+<td>Are commitments met?</td>
+</tr>
+<tr>
+<td>Maintenance backlog</td>
+<td>Is required work accumulating?</td>
+</tr>
+</tbody>
+</table>
+<p>Definitions matter. A repair may take two hours of work while the equipment stays unavailable six more hours waiting for a part. Mean repair time and total downtime describe different realities, and an IIoT system must preserve that difference or it will produce precise numbers about the wrong thing.</p>
+<p><strong>Overall Equipment Effectiveness (OEE)</strong> combines three kinds of loss: <strong>availability</strong> (did it run when intended?), <strong>performance</strong> (did it run at the expected rate?) and <strong>quality</strong> (was the output acceptable?). Its value is recognizing that equipment can lose capability by stopping, by running slowly or by making bad product—problems that need different interventions. Two machines can have similar OEE, one losing to frequent stops and the other to slow running. A good system identifies the condition responsible for the loss rather than chasing the aggregate. OEE does not say whether the machine is the bottleneck, whether extra output is useful or whether operation is safe.</p>
+<h3 id="leading-and-lagging-indicators">Leading and lagging indicators</h3>
+<table>
+<thead>
+<tr>
+<th>Leading information</th>
+<th>Related lagging outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rising bearing vibration</td>
+<td>Equipment failure</td>
+</tr>
+<tr>
+<td>Developing drive-load imbalance</td>
+<td>Loss of transport capability</td>
+</tr>
+<tr>
+<td>Rising process variability</td>
+<td>Defective production</td>
+</tr>
+<tr>
+<td>Falling material buffer</td>
+<td>Downstream interruption</td>
+</tr>
+<tr>
+<td>Growing maintenance backlog</td>
+<td>Reliability problems</td>
+</tr>
+<tr>
+<td>Rising energy intensity</td>
+<td>Higher operating cost</td>
+</tr>
+</tbody>
+</table>
+<p>Each relationship must be established by engineering evidence; rising vibration does not guarantee failure. Traditional reporting shows what happened. Connected, intelligent capabilities show what is developing. Both remain necessary.</p>
+<h3 id="connecting-equipment-to-economics">Connecting equipment to economics</h3>
+<p>A motor bearing costs €400. Its price is a small part of what its failure can cost.</p>
+<figure class="ix-fig">
+<div class="ix-node ix-amber ix-narrow" style="text-align:center"><b>Failed bearing</b><span>€400 component</span></div>
+<span class="ix-join ix-down" style="--ix-c: var(--ix-amber)"></span>
+<div class="ix-grid ix-4">
+<div class="ix-node ix-plain"><b>Repair activities</b><span>Labor, urgent logistics</span></div>
+<div class="ix-node ix-plain"><b>Secondary damage</b><span>Shaft, gearbox, motor</span></div>
+<div class="ix-node ix-plain"><b>Production impact</b><span>Lost or delayed output</span></div>
+<div class="ix-node ix-plain"><b>Recovery activities</b><span>Restart, quality checks</span></div>
+</div>
+<span class="ix-join ix-down" style="--ix-c: var(--ix-violet)"></span>
+<div class="ix-node ix-violet ix-narrow" style="text-align:center"><b>Total operational consequences</b></div>
+<figcaption><b>Figure 2.26 — A component is bought by its price; a failure is judged by its consequences.</b> Not every incident produces every consequence.</figcaption>
+</figure>
+
+<p>The same bearing may be unimportant in one installation and critical in another. That is <strong>asset criticality</strong>, and it is why intelligence usually starts where failures have the largest consequences.</p>
+<p>Downtime is often quoted as a fixed cost per hour. Useful, but misleading. The conveyor stopping during full production with unmet demand is expensive; stopping while the buffer is full has little immediate effect; stopping when no production is needed costs almost nothing. Some lost output can be recovered later, and an interruption also avoids some material and energy use. Lost sales, lost contribution, recovery costs and maintenance costs are not interchangeable. <strong>Intelligence needs operational context before its economic value can be understood.</strong></p>
+<h3 id="what-a-digital-capability-really-costs">What a digital capability really costs</h3>
+<p>Sensors, computers, installation, engineering, software, training and support all cost something. Capital expenditure (CAPEX), operating expenditure (OPEX), total cost of ownership (TCO), return on investment (ROI) and payback period are the usual vocabulary; the exact classification depends on accounting policy.</p>
+<p>The engineering point is the difference between buying a component and establishing a sustainable capability. A sensor may be cheap. Installing it, integrating it, validating its measurements and maintaining it for ten years is not. A real IIoT capability includes acquisition, installation and integration, commissioning and validation, training and adoption, security and lifecycle support, updates, replacement and eventual retirement.</p>
+<h3 id="from-digitization-to-transformation">From digitization to transformation</h3>
+<p>Chapter 1 separated digitization, digitalization and transformation. Operationally: digitizing paper inspection records changes the information; letting continuous measurements trigger maintenance changes the process; coordinating production, maintenance, procurement and engineering around equipment condition changes the operating model. The third needs decisions about how information drives decisions, who owns them and how outcomes are evaluated. Research on manufacturing transformation emphasizes culture and business processes as much as technology [6]. <strong>The transformation happens in the operation; technology enables it.</strong></p>
+<h3 id="maturity-applied-to-problems">Maturity, applied to problems</h3>
+<p>The acatech Maturity Index (2017, updated 2020) describes six stages [4][5]. Seen through the problems they address:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Problem addressed</th>
+<th>For our conveyor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computerization</td>
+<td>Executing individual tasks efficiently</td>
+<td>Programmable equipment control</td>
+</tr>
+<tr>
+<td>Connectivity</td>
+<td>Information isolation</td>
+<td>Drive data reaches authorized applications</td>
+</tr>
+<tr>
+<td>Visibility</td>
+<td>Not knowing what is happening</td>
+<td>Individual drive output, temperature and vibration are visible</td>
+</tr>
+<tr>
+<td>Transparency</td>
+<td>Not understanding why</td>
+<td>The system sees one drive diverging while others compensate</td>
+</tr>
+<tr>
+<td>Predictive capacity</td>
+<td>Late awareness of consequences</td>
+<td>Validated models estimate effects on availability</td>
+</tr>
+<tr>
+<td>Adaptability</td>
+<td>Not turning understanding into timely action</td>
+<td>Maintenance and production coordinate around the condition</td>
+</tr>
+</tbody>
+</table>
+<p>Not every asset needs prediction, and not every decision needs automated execution. acatech also assesses four structural areas, not just technology: <strong>resources</strong>, <strong>information systems</strong>, <strong>organizational structure</strong> and <strong>culture</strong>. An organization can own excellent sensors, data infrastructure and models and still be unable to act—because nobody owns the assessments, maintenance and production pursue conflicting goals, people do not trust the data, or procedures cannot change. The technology can be mature while the operational capability is not.</p>
+<h3 id="from-pilot-to-production">From pilot to production</h3>
+<p>Demonstrating a technology is easier than running it as a dependable capability. A pilot on one machine has developers who configure it by hand, review every alert and fix data problems as they appear. Extend it to 200 machines and the organization must define onboarding, validation, configuration management, updates and review.</p>
+<figure class="ix-fig">
+<div class="ix-row">
+<div class="ix-node"><b>Successful pilot</b><span>One machine, hand-tuned</span></div>
+<div class="ix-node ix-amber"><b>Scaling challenge</b><span>Onboarding, data quality, ownership, updates</span></div>
+<div class="ix-node ix-teal"><b>Repeatable capability</b><span>Standard models, processes and support</span></div>
+</div>
+<figcaption><b>Figure 2.27 — From a successful experiment to sustainable operation.</b></figcaption>
+</figure>
+
+<p>The World Economic Forum's Global Lighthouse Network research highlights repeatable deployment, workforce adoption and enterprise-wide scaling as recurring themes of successful transformations [21][22]. Architecture, standardization and lifecycle management are not paperwork added afterwards. They are what make the technology sustainable.</p>
+<h3 id="a-practical-roadmap">A practical roadmap</h3>
+<p>Start with the operation, not a technology portfolio.</p>
+<figure class="ix-fig">
+<ol class="ix-timeline">
+<li style="--ix-c: var(--ix-line)"><b>Understand the operation</b><span>Processes, responsibilities, dependencies, constraints.</span></li>
+<li style="--ix-c: var(--ix-line)"><b>Identify important losses</b><span>Where missing information or coordination costs something.</span></li>
+<li style="--ix-c: var(--ix-teal)"><b>Discover existing capabilities</b><span>Sensors, controllers, systems and people's knowledge.</span></li>
+<li style="--ix-c: var(--ix-teal)"><b>Define a targeted improvement</b><span>One outcome, and how it will be measured.</span></li>
+<li style="--ix-c: var(--ix-violet)"><b>Introduce a limited capability</b><span>The smallest trustworthy solution.</span></li>
+<li style="--ix-c: var(--ix-violet)"><b>Validate usefulness</b><span>Does it enable a better decision or outcome?</span></li>
+<li style="--ix-c: var(--ix-amber)"><b>Integrate into workflows</b><span>Ownership, maintenance, lifecycle support.</span></li>
+<li style="--ix-c: var(--ix-amber)"><b>Scale and improve</b><span>Extend where justified; keep evaluating.</span></li>
+</ol>
+<figcaption><b>Figure 2.28 — A problem-first transformation roadmap.</b> No AI model, platform, protocol or cloud is chosen until step 5.</figcaption>
+</figure>
+
+<h2 id="worked-example-from-a-developing-conveyor-problem-to-a-better-operation">Worked Example: From a Developing Conveyor Problem to a Better Operation</h2>
+<p>Chapter 1 showed how a drive abnormality becomes observable and interpretable. Here we follow why that matters to the organization.</p>
+<h3 id="the-operational-environment">The operational environment</h3>
+<p>The conveyor keeps its Chapter 1 characteristics: 60 m, three 30 kW drives, 2 m/s, 300 t/h, 16 hours a day. It now feeds a downstream buffer and processing stage, and it lives inside a maintenance organization and a planning system.</p>
+<figure class="ix-fig">
+<div class="ix-node ix-violet ix-narrow" style="text-align:center"><b>Production planning</b><span>Orders and schedules</span></div>
+<span class="ix-join ix-down" style="--ix-c: var(--ix-violet)"></span>
+<div class="ix-row">
+<div class="ix-node ix-plain"><b>Upstream</b><span>Preparation</span></div>
+<div class="ix-node ix-teal"><b>Conveyor</b><span>3 drives</span></div>
+<div class="ix-node ix-plain"><b>Buffer</b><span>Stored material</span></div>
+<div class="ix-node ix-plain"><b>Processing</b><span>Downstream</span></div>
+</div>
+<span class="ix-join ix-up" style="--ix-c: var(--ix-amber)"></span>
+<div class="ix-grid ix-narrow"><div class="ix-node ix-amber ix-plain"><b>Maintenance</b><span>People and work orders</span></div><div class="ix-node ix-amber ix-plain"><b>Spare parts</b><span>Stock and lead times</span></div></div>
+<figcaption><b>Figure 2.29 — The conveyor inside its wider operation.</b></figcaption>
+</figure>
+
+<p>The objective: transport the required material reliably while preserving equipment condition, safety and acceptable resource use. The existing environment has a PLC, drives, SCADA and a maintenance system. It works most of the time, but developing abnormalities are not always found before the equipment stops.</p>
+<h3 id="observe-relate-contextualize">Observe, relate, contextualize</h3>
+<p>The drives develop exactly as in Chapter 1: total 60 kW throughout, while Drive 2 falls from 20 to 5 kW and Drives 1 and 3 rise to 28 and 27 kW.</p>
+<figure class="ix-fig">
+<div class="ix-grid">
+<div class="ix-readout" style="--ix-c: var(--ix-line)"><span class="ix-k">Aggregate production view</span><span class="ix-v">60 kW</span><span class="ix-s" style="color: var(--ix-teal)">Looks normal</span></div>
+<div class="ix-readout" style="--ix-c: var(--ix-amber)"><span class="ix-k">Individual drives at 10:00</span><span class="ix-v">28 · <span style="color: var(--ix-amber)">5</span> · 27 kW</span><span class="ix-s" style="color: var(--ix-amber)">Drive 2 has lost most of its share</span></div>
+</div>
+<figcaption><b>Figure 2.30 — What is visible depends on what is observed.</b> Synthetic scenario.</figcaption>
+</figure>
+
+<p>The observations do not establish a root cause. They do establish a reason to investigate. The drives move the same belt, so if Drives 1 and 3 keep compensating their operating margin shrinks—though whether either is overloaded depends on ratings, mechanical arrangement, duty and configuration. The system should report the relationship and its possible significance without inventing conclusions.</p>
+<p>Drive data alone is not enough. The surrounding context changes what the observations mean and what can be done:</p>
+<table>
+<thead>
+<tr>
+<th>Information</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material throughput</td>
+<td>Was the change a legitimate production change?</td>
+</tr>
+<tr>
+<td>Belt speed</td>
+<td>Is transport still being delivered?</td>
+</tr>
+<tr>
+<td>Operating mode</td>
+<td>Production, start-up, stopping or maintenance?</td>
+</tr>
+<tr>
+<td>Drive configuration</td>
+<td>Does a change explain the redistribution?</td>
+</tr>
+<tr>
+<td>Buffer inventory</td>
+<td>How serious would an interruption be?</td>
+</tr>
+<tr>
+<td>Downstream requirements</td>
+<td>How urgently is material needed?</td>
+</tr>
+<tr>
+<td>Maintenance history</td>
+<td>What do we know about these components?</td>
+</tr>
+<tr>
+<td>Spare-parts availability</td>
+<td>Which interventions are possible?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>This is the difference between equipment monitoring and operationally contextualized intelligence.</strong> The extra information may not change the physical diagnosis. It changes the ability to understand consequences and coordinate a response.</p>
+<h3 id="three-possible-futures">Three possible futures</h3>
+<p>Follow the same developing abnormality down three paths.</p>
+<figure class="ix-fig">
+<div class="ix-grid ix-3">
+<div class="ix-box" style="--ix-c: var(--ix-amber)"><p class="ix-head">A · Reactive</p><ol class="ix-stack ix-tight ix-plainlinks"><li class="ix-node ix-amber ix-plain"><b>Not detected</b></li><li class="ix-node ix-amber ix-plain"><b>Functional failure</b></li><li class="ix-node ix-amber ix-plain"><b>Investigate and repair under pressure</b></li></ol></div>
+<div class="ix-box"><p class="ix-head">B · Monitoring only</p><ol class="ix-stack ix-tight ix-plainlinks"><li class="ix-node ix-teal ix-plain"><b>Detected early</b></li><li class="ix-node ix-plain"><b>Notification, no owner</b></li><li class="ix-node ix-amber ix-plain"><b>Failure anyway</b></li></ol></div>
+<div class="ix-box" style="--ix-c: var(--ix-teal)"><p class="ix-head">C · Integrated</p><ol class="ix-stack ix-tight ix-plainlinks"><li class="ix-node ix-teal ix-plain"><b>Detected with context</b></li><li class="ix-node ix-violet ix-plain"><b>Coordinated, authorized response</b></li><li class="ix-node ix-teal ix-plain"><b>Outcome verified</b></li></ol></div>
+</div>
+<figcaption><b>Figure 2.31 — Three operational paths.</b> Earlier detection enables, but does not guarantee, a better outcome.</figcaption>
+</figure>
+
+<p><strong>Path A</strong> finds the problem at failure and recovers while production suffers. <strong>Path B</strong> detects it early, but there is no workflow for investigating the notification; production carries on and maintenance resources are not available when needed—awareness without a useful intervention. <strong>Path C</strong> detects it, attaches context, gives maintenance an evidence-based assessment, establishes the production consequences and available resources, chooses a response through the existing operational authority and verifies the result.</p>
+<p>Path C is the full value-realization chain, and it never requires the application to operate the machinery itself. The buffer explorer in Figure 2.17 shows why the context matters: the same fault means different things depending on what is stored downstream.</p>
+<h3 id="the-operational-situation-assessment">The operational situation assessment</h3>
+<p>Combining equipment observations with production and maintenance context, the system can produce something more useful than an alarm.</p>
+<figure class="ix-fig">
+<div class="ix-assess">
+<header><div><b>Plant 01 / Conveyor 01 · Developing drive-system abnormality</b><span>Advisory assessment</span></div><span class="ix-badge" style="--ix-c: var(--ix-amber)">Investigation required</span></header>
+<dl>
+<dt>Equipment</dt><dd>Drive 2's output contribution is falling; Drives 1 and 3 are compensating. Drive 2 temperature and vibration are rising.</dd>
+<dt>Current condition</dt><dd>The conveyor is still transporting material. Operating conditions and measurement validity need confirmation.</dd>
+<dt>Consequences</dt><dd>Further loss of drive capability may affect transport and downstream production. Remaining drives may have less margin.</dd>
+<dt>Organization</dt><dd>Production requirement: active · Downstream buffer: partially available · Root cause: unconfirmed · Spare part: not established.</dd>
+<dt>Next step</dt><dd>Validate observations, examine drive diagnostics, involve maintenance and establish permitted operational alternatives.</dd>
+</dl>
+<footer>Advisory only. It does not authorize continued operation, stopping, drive isolation or any equipment change.</footer>
+</div>
+<figcaption><b>Figure 2.32 — An assessment that connects equipment behavior to the organization's responsibilities.</b></figcaption>
+</figure>
+
+<p>It explains why the measurements may matter, connects them to the wider organization and says what remains unknown. That is a valuable form of intelligence.</p>
+<h3 id="value-before-technology">Value before technology</h3>
+<p>Before building anything, the organization should ask: Which failures occur? Which develop detectably? What do they cost? What interventions are available, and at what cost? What will monitoring cost over its life? How will improvement be verified?</p>
+<p>A small, qualitative investigation may show that detection is not the main limitation at all. It may be spare-parts availability, a recurring installation defect or the lack of an approved maintenance workflow. Then a sophisticated monitoring platform is not the best improvement. <strong>Intelligence should help address the real constraint.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>Additional capability</th>
+<th>Potential improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Limited view of drive relationships</td>
+<td>Contextualized individual measurements</td>
+<td>Earlier awareness</td>
+</tr>
+<tr>
+<td>Separate temperature and vibration data</td>
+<td>Correlated equipment evidence</td>
+<td>Better investigation</td>
+</tr>
+<tr>
+<td>Unclear downstream impact</td>
+<td>Production dependency information</td>
+<td>Better prioritization</td>
+</tr>
+<tr>
+<td>Maintenance starts after interruption</td>
+<td>Developing-condition assessment</td>
+<td>Earlier preparation</td>
+</tr>
+<tr>
+<td>Separate organizational information</td>
+<td>Integrated operational context</td>
+<td>Better coordination</td>
+</tr>
+<tr>
+<td>Unstructured incident history</td>
+<td>Persistent evidence and outcomes</td>
+<td>Organizational learning</td>
+</tr>
+</tbody>
+</table>
+<p>We have not shown that a real conveyor fails this way, or that the system cuts downtime by any percentage; that needs field evidence. We have shown the <strong>mechanism</strong> by which intelligence could create value—and the mechanism determines what to design, build and verify.</p>
+<h3 id="real-industrial-transformations">Real industrial transformations</h3>
+<p>The conveyor is hypothetical. Documented cases show the same motivations in real plants, each starting from an identifiable operational problem.</p>
+<figure class="ix-fig">
+<div class="ix-grid ix-narrow" style="--ix-cols: 1">
+<div class="ix-box ix-col"><p class="ix-head">Siemens Electronics Works, Amberg<span>Electronics · Germany</span></p><div class="ix-grid ix-3"><div class="ix-stat"><b>1,200</b><span>products</span></div><div class="ix-stat"><b>350</b><span>changeovers a day</span></div><div class="ix-stat"><b>17M</b><span>components a year</span></div></div><p class="ix-note">Variety turns production into an information and coordination problem [19].</p></div>
+<div class="ix-box ix-col"><p class="ix-head">Haier refrigerators, Qingdao<span>Appliances · China</span></p><div class="ix-grid ix-3"><div class="ix-stat" style="--ix-c: var(--ix-teal)"><b>−35%</b><span>order lead time</span></div><div class="ix-stat" style="--ix-c: var(--ix-teal)"><b>+35%</b><span>efficiency</span></div><div class="ix-stat" style="--ix-c: var(--ix-teal)"><b>+36%</b><span>quality</span></div></div><p class="ix-note">Value came from integration across the product lifecycle [20].</p></div>
+<div class="ix-box ix-col"><p class="ix-head">Schneider Electric, El Paso<span>Data-center equipment · USA</span></p><div class="ix-grid"><div class="ix-stat" style="--ix-c: var(--ix-line)"><b>61%</b><span>on-time delivery before</span></div><div class="ix-stat" style="--ix-c: var(--ix-teal)"><b>97%</b><span>after</span></div></div><p class="ix-note">The headline outcome is delivery, not sensor count [23].</p></div>
+<div class="ix-box ix-col"><p class="ix-head">DCM Shriram, Gujarat<span>Caustic soda · India</span></p><div class="ix-grid ix-3"><div class="ix-stat" style="--ix-c: var(--ix-amber)"><b>−32%</b><span>power cost</span></div><div class="ix-stat" style="--ix-c: var(--ix-amber)"><b>−15%</b><span>material cost</span></div><div class="ix-stat" style="--ix-c: var(--ix-amber)"><b>−14%</b><span>CO₂</span></div></div><p class="ix-note">In energy-intensive industry, resource use matters as much as output [23].</p></div>
+</div>
+<figcaption><b>Figure 2.33 — Four documented transformations.</b> Figures as reported by Siemens and the World Economic Forum, not independently verified.</figcaption>
+</figure>
+
+<p><strong>Amberg</strong> makes automation products, including PLCs, with a huge portfolio and frequent changeovers. Automation remains essential; integrated information coordinates how it is used. <strong>Haier</strong> needed customization, faster delivery and consistent quality, and combined manufacturing improvements, digital engineering, analytics and visual inspection. <strong>Schneider Electric El Paso</strong> faced engineer-to-order complexity across manufacturing, testing and logistics, and combined data engineering, IIoT, integrated logistics and AI. <strong>DCM Shriram</strong> faced cost pressure in an energy-intensive process and introduced AI-enabled process control and maintenance assistance.</p>
+<p>The problems differ—production variety, customization, delivery, energy. The need for better information, interpretation and coordination is shared.</p>
+<p>Read these cases with care. The Lighthouse Network selects comparatively successful transformations, so they are not what every factory should expect. Improvements usually come from many technologies, process changes and organizational efforts together, and cannot be attributed to IIoT or AI alone. They are credible examples of what is possible, not controlled experiments.</p>
+<h2 id="alternatives-and-trade-offs">Alternatives and Trade-offs</h2>
+<p>Not every problem needs a new intelligent system. Compare alternatives against the same requirement: detect developing abnormalities early enough to support useful maintenance decisions, without touching existing control and protection, without disrupting production, and with evidence people can investigate.</p>
+<figure class="ix-fig">
+<div class="ix-stack ix-narrow ix-widen">
+<div class="ix-node" style="margin-inline: 18%"><b>Improved maintenance practices</b><span>Inspections, lubrication, histories, spares</span></div>
+<div class="ix-node" style="margin-inline: 12%"><b>Extended existing monitoring</b><span>More measurements, limits, trends, alarms</span></div>
+<div class="ix-node ix-teal" style="margin-inline: 6%"><b>Specialized analytics</b><span>Dedicated condition monitoring and diagnostics</span></div>
+<div class="ix-node ix-violet"><b>Integrated intelligence</b><span>Equipment, production, maintenance and knowledge together</span></div>
+</div>
+<p class="ix-note">Increasing scope, not necessarily increasing suitability.</p>
+<figcaption><b>Figure 2.34 — Four scopes of improvement.</b></figcaption>
+</figure>
+
+<p><strong>Improve maintenance practices.</strong> More consistent inspections, better lubrication, component histories and the right spares. Little new infrastructure, often enough for well-understood failure mechanisms. But observations stay intermittent, and conditions developing between inspections can be missed.</p>
+<p><strong>Extend existing automation and monitoring.</strong> Add measurements, limits, trends and better alarm handling inside the current environment. Powerful when the conditions are well understood; a validated rule may catch a known abnormality. It runs out when interpretation needs information outside the automation system's responsibilities.</p>
+<p><strong>Specialized condition monitoring.</strong> Dedicated vibration, temperature and electrical acquisition with statistical and equipment-specific models. Useful when operational measurements cannot reveal condition, but diagnosis may stay disconnected from production and maintenance coordination.</p>
+<p><strong>Integrated intelligence.</strong> Equipment observations, functional relationships, production requirements, maintenance information and engineering knowledge together. Broader understanding, paid for with integration complexity, organizational change, validation effort and lifecycle responsibility.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Maintenance practices</th>
+<th>Existing monitoring</th>
+<th>Specialized analytics</th>
+<th>Integrated intelligence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial complexity</td>
+<td>Low</td>
+<td>Low–medium</td>
+<td>Medium</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Continuous visibility</td>
+<td>Limited</td>
+<td>Often available</td>
+<td>Strong</td>
+<td>Strong if reliable</td>
+</tr>
+<tr>
+<td>Equipment diagnosis</td>
+<td>Human-led</td>
+<td>Rule-dependent</td>
+<td>Specialized</td>
+<td>Potentially cross-system</td>
+</tr>
+<tr>
+<td>Production context</td>
+<td>Manual</td>
+<td>Limited</td>
+<td>Needs integration</td>
+<td>Explicitly integrated</td>
+</tr>
+<tr>
+<td>Organizational coordination</td>
+<td>Manual</td>
+<td>Existing workflows</td>
+<td>Extra integration</td>
+<td>Potentially supported</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>Simple maintenance problems</td>
+<td>Known observable conditions</td>
+<td>Complex equipment behavior</td>
+<td>Cross-system operational problems</td>
+</tr>
+</tbody>
+</table>
+<p>Qualitative tendencies, not benchmarks. The best solution meets the requirements with acceptable cost, complexity and risk.</p>
+<p><strong>When is more intelligence unnecessary?</strong> A small, predictable machine that is easy to inspect, cheap to repair, has spares on the shelf and constrains nothing else probably does not need predictive maintenance. And if the problem is a badly installed component, fix the installation. <strong>Intelligence should not compensate indefinitely for a correctable engineering problem.</strong></p>
+<p><strong>When does it become valuable?</strong> When several of these coexist: high failure consequences, degradation that is hard to observe, complex equipment relationships, large equipment populations, fragmented information, changing operating conditions, several possible responses, and the chance to reuse the integration across many assets. These conditions say more information and reasoning deserve investigation—not that AI is required.</p>
+<h2 id="when-intelligence-itself-fails">When Intelligence Itself Fails</h2>
+<p>Systems introduced to fix limitations bring limitations of their own: monitoring goes down, models are wrong, applications flood people with notifications, workflows fail to respond.</p>
+<h3 id="the-false-sense-of-visibility">The false sense of visibility</h3>
+<p>A dashboard shows the latest values from all three drives. The operator assumes the conveyor is continuously monitored. One sensor stopped communicating 25 minutes ago, and its last value is still there.</p>
+<figure class="ix-fig">
+<div class="ix-grid">
+<div class="ix-readout" style="--ix-c: var(--ix-line)"><span class="ix-k">Motor temperature · misleading</span><span class="ix-v">62 °C</span><span class="ix-s" style="color: var(--ix-teal)">Normal</span><span class="ix-m">Observation age not shown.</span></div>
+<div class="ix-readout" style="--ix-c: var(--ix-amber)"><span class="ix-k">Motor temperature · honest</span><span class="ix-v">62 °C</span><span class="ix-s" style="color: var(--ix-amber)">Stale — 25 minutes</span><span class="ix-m">The current temperature is unknown.</span></div>
+</div>
+<figcaption><b>Figure 2.35 — The new system can create awareness it does not have.</b></figcaption>
+</figure>
+
+<p>That can make the operation less trustworthy than before the system existed. <strong>A trustworthy system communicates the limits of its own visibility.</strong></p>
+<h3 id="wrong-answers-wrong-objectives-misplaced-trust">Wrong answers, wrong objectives, misplaced trust</h3>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Operational consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>False positive</td>
+<td>Unnecessary investigation</td>
+</tr>
+<tr>
+<td>Repeated false positives</td>
+<td>Lost confidence and extra workload</td>
+</tr>
+<tr>
+<td>False negative</td>
+<td>Missed chance to investigate or prepare</td>
+</tr>
+<tr>
+<td>Overconfident diagnosis</td>
+<td>Wrong maintenance priorities</td>
+</tr>
+<tr>
+<td>Late detection</td>
+<td>Correct but useless</td>
+</tr>
+</tbody>
+</table>
+<p>Evaluate monitoring under ordinary operation, changing production and realistic measurement problems, not only against synthetic failures. The goal is useful awareness, not the largest number of detections.</p>
+<p>An optimizer told to maximize throughput may recommend conditions that stress the equipment: output rises, and so does maintenance. That is not an algorithm failure but an <strong>objective</strong> failure. Required output does not override equipment limits; economic efficiency does not override safety.</p>
+<p>People also learn to over-trust a system that has been right before. If the diagnostic screen says "no abnormality" while an experienced operator hears something wrong, the operator may hesitate. <strong>The absence of a detected abnormality is not proof of acceptable condition.</strong> A good application says what it evaluated, what information it had and what is outside its scope, and lets people challenge it.</p>
+<h3 id="organizational-failure-and-new-dependencies">Organizational failure and new dependencies</h3>
+<p>The system detects the abnormality and creates a maintenance notification. Nobody reviews it. The equipment fails. Technically the monitoring worked; operationally the capability failed. Ownership, prioritization, escalation and response expectations are part of the system.</p>
+<p>New sensors, gateways, networks, databases and services also add failure modes.</p>
+<figure class="ix-fig">
+<div class="ix-stack ix-narrow">
+<div class="ix-node ix-amber ix-dashed"><b>Additional intelligent capability unavailable</b><span>Gateway, network or service lost</span></div>
+<div class="ix-node ix-teal"><b>Existing automation retains its responsibilities</b><span>Control and protection continue as validated</span></div>
+<div class="ix-node"><b>Physical equipment</b></div>
+</div>
+<figcaption><b>Figure 2.36 — A design objective for non-essential advisory intelligence.</b> Losing it should not compromise existing control.</figcaption>
+</figure>
+
+<p>This does not mean equipment must always keep running when a digital system fails. If a capability has become necessary for safe or permitted operation, its loss must be handled by the validated requirements. The dependencies must be intentional and understood.</p>
+<table>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>What happens</th>
+<th>Recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technology without a problem</td>
+<td>Data, but little change</td>
+<td>Reassess the objective</td>
+</tr>
+<tr>
+<td>Poor information quality</td>
+<td>Unreliable assessments</td>
+<td>Restore and validate quality</td>
+</tr>
+<tr>
+<td>Excessive false alarms</td>
+<td>People stop trusting the system</td>
+<td>Investigate alert performance and context</td>
+</tr>
+<tr>
+<td>No organizational owner</td>
+<td>Detected situations get no response</td>
+<td>Establish responsibility and escalation</td>
+</tr>
+<tr>
+<td>Wrong optimization objective</td>
+<td>Local gains, wider losses</td>
+<td>Reassess system-level objectives</td>
+</tr>
+<tr>
+<td>Pilot cannot scale</td>
+<td>Manual integration dominates</td>
+<td>Build reusable models and processes</td>
+</tr>
+<tr>
+<td>Uncontrolled dependence</td>
+<td>Digital failures disrupt production</td>
+<td>Restore intended boundaries</td>
+</tr>
+<tr>
+<td>Invalid benefit assumptions</td>
+<td>Returns do not materialize</td>
+<td>Re-establish baseline and evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Recovering from a failed transformation means re-establishing the intended operational capability, not restarting software.</p>
+<h2 id="safety-security-and-accountability">Safety, Security and Accountability</h2>
+<p>A system that improves productivity while creating unacceptable physical risk is not an acceptable industrial solution.</p>
+<figure class="ix-fig">
+<div class="ix-box ix-narrow"><p class="ix-head">All possible operational alternatives</p>
+<div class="ix-box" style="--ix-c: var(--ix-amber)"><p class="ix-head">Permitted operating conditions<span>Safety, equipment limits, regulations</span></p>
+<div class="ix-node ix-teal"><b>Operational optimization</b><span>Energy, throughput, cost, maintenance</span></div>
+</div></div>
+<figcaption><b>Figure 2.37 — Optimization stays inside established constraints.</b> Conceptual, not a safety validation method.</figcaption>
+</figure>
+
+<p><strong>Safety is not another optimization target.</strong> Energy, throughput and maintenance cost are legitimate objectives. Required safety conditions decide which alternatives are permitted at all. An application must never bypass a protection mechanism because doing so looks good for production.</p>
+<p>Earlier awareness can support safety by revealing developing conditions and hazardous deviations. But a bearing-monitoring system is not a validated protection system, and an AI assistant spotting possible hazards does not replace risk assessments, protective devices or safe working procedures. As Chapter 1 put it, <strong>identifying a problem does not establish the authority or dependability to perform a safety function.</strong></p>
+<p><strong>Connectivity has a security cost.</strong> New communication creates new interfaces and attack surfaces; remote service adds dependencies; updates can change equipment-facing behavior. NIST SP 800-82 Rev. 3 stresses that OT security must respect the performance, reliability and safety requirements of physical processes [15]. Read-only monitoring gets only the permissions it needs, boundaries stay explicit, and changes affecting equipment follow established engineering and authorization processes. The benefit of connectivity cannot be weighed without the cost of securing it.</p>
+<p><strong>Human-centric design</strong> means people should not end up supervising a growing number of unreliable analytical systems. Good applications reduce cognitive effort, make evidence easy to investigate, communicate uncertainty, separate routine from important and let qualified people challenge conclusions. It does not mean everything stays manual.</p>
+<p><strong>Accountability stays explicit.</strong> When an application recommends maintenance, the organization still decides whether it is appropriate, whether resources exist and whether the work can be done safely.</p>
+<table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>Appropriate owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observe equipment condition</td>
+<td>Authorized monitoring systems and personnel</td>
+</tr>
+<tr>
+<td>Investigate abnormal behavior</td>
+<td>Engineering and diagnostic capabilities</td>
+</tr>
+<tr>
+<td>Evaluate production consequences</td>
+<td>Operational personnel with supporting applications</td>
+</tr>
+<tr>
+<td>Approve maintenance</td>
+<td>Authorized organizational role</td>
+</tr>
+<tr>
+<td>Execute machine-control behavior</td>
+<td>Validated control mechanisms</td>
+</tr>
+<tr>
+<td>Verify recovery</td>
+<td>Established operational and engineering processes</td>
+</tr>
+</tbody>
+</table>
+<p>Organizations allocate these differently. What matters is that ownership is never ambiguous.</p>
+<h2 id="design-guidance">Design Guidance</h2>
+<ol>
+<li><strong>Start with the problem, not the technology.</strong> Missing information, missing understanding, poor maintenance planning and a physical design flaw need different solutions.</li>
+<li><strong>Understand the physical process before optimizing it.</strong> Without it, an application finds correlations without knowing their significance—which is why Chapter 3 is about the physical world.</li>
+<li><strong>Identify the operational boundary.</strong> Component, machine, line, facility or organization? Do not judge system-level improvement with equipment-level measures.</li>
+<li><strong>Map the dependencies.</strong> What depends on this equipment, what happens if its capacity drops, and which buffers, alternatives and shared resources exist?</li>
+<li><strong>Prioritize by criticality,</strong> using function, failure consequences, detectability and maintenance alternatives—not purchase price.</li>
+<li><strong>Discover available information first.</strong> New sensors should fill specific gaps. The goal is the evidence needed to understand the problem, not maximum data.</li>
+<li><strong>Decide how every output will be used.</strong> Who needs it, why, and what can they do? A prediction without a response mechanism has little value; a notification without an owner creates ambiguity.</li>
+<li><strong>Make human expertise part of the system.</strong> Involve experienced people in defining normal behavior, failure scenarios, diagnostic criteria and responses.</li>
+<li><strong>Use the simplest sufficient mechanism.</strong> A rule, a statistical baseline or a physics model before general-purpose AI; an agent when an investigation spans many tools and sources.</li>
+<li><strong>Preserve uncertainty.</strong> A developing abnormality is not a confirmed failure, a forecast interruption is not an established event, and a recommendation is not an authorized operation.</li>
+<li><strong>Design for change.</strong> Motors get replaced and processes modified; baselines, digital representations and knowledge must follow.</li>
+<li><strong>Measure realized value.</strong> Connected devices, processed messages and deployed models measure activity. Improved awareness, investigation, coordination and outcomes measure value.</li>
+</ol>
+<p>Verification follows the same chain. A capability can succeed technically (it acquires and processes the information) and analytically (it finds meaningful conditions with honest uncertainty) yet fail operationally (the information never reaches someone who can act) or economically (no outcome improves). Establish a baseline before changing anything, so improvements can be attributed. Keep claims separate: <em>an abnormality was detected</em>, <em>degradation was confirmed</em>, <em>an intervention was performed</em>, <em>a failure may have been avoided</em> and <em>money was saved</em> each need different evidence. And because important failures are rare, a quiet pilot proves neither success nor failure; historical recordings, simulations, controlled experiments and longer field observation each answer a different question.</p>
+<h2 id="summary">Summary</h2>
+<p>Conventional automation lets equipment perform its physical responsibilities. Intelligent industrial systems extend the organization's ability to observe, understand, anticipate and coordinate them.</p>
+<p>The need comes from recurring limitations: conditions that remain unobserved, measurements that do not explain behavior, evidence spread across disconnected systems, problems that become visible too late, people who cannot watch everything, departments that must coordinate, and operating conditions that keep changing. Better instrumentation, integration, analytics, prediction, knowledge management and governed coordination can each address part of that.</p>
+<p>The conveyor showed the mechanism. A stable 60 kW total hid a failing drive; the evidence existed in separate systems; and its value depended on buffers, spare parts, workflows and authority as much as on detection.</p>
+<figure class="ix-fig">
+<div class="ix-cols ix-2 ix-pairs">
+<div class="ix-node ix-amber ix-plain"><b>Equipment degradation</b></div><div class="ix-node ix-teal ix-plain"><b>Condition intelligence</b></div>
+<div class="ix-node ix-amber ix-plain"><b>Unplanned downtime</b></div><div class="ix-node ix-teal ix-plain"><b>Anticipation</b></div>
+<div class="ix-node ix-amber ix-plain"><b>Inefficiency</b></div><div class="ix-node ix-teal ix-plain"><b>Context-aware optimization</b></div>
+<div class="ix-node ix-amber ix-plain"><b>Quality variation</b></div><div class="ix-node ix-teal ix-plain"><b>Process understanding and traceability</b></div>
+<div class="ix-node ix-amber ix-plain"><b>Fragmented knowledge</b></div><div class="ix-node ix-teal ix-plain"><b>Integrated evidence</b></div>
+<div class="ix-node ix-amber ix-plain"><b>Changing requirements</b></div><div class="ix-node ix-teal ix-plain"><b>Flexible coordination</b></div>
+<div class="ix-node ix-amber ix-plain"><b>Disruption</b></div><div class="ix-node ix-teal ix-plain"><b>Resilient, governed adaptation</b></div>
+</div>
+<figcaption><b>Figure 2.38 — Industrial problems and the capabilities that may address them.</b> Introduce what the operation justifies, not every possibility.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Do not confuse</th>
+<th>With</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machine operation</td>
+<td>Understanding machine behavior</td>
+</tr>
+<tr>
+<td>Equipment connectivity</td>
+<td>Operational information integration</td>
+</tr>
+<tr>
+<td>Visibility</td>
+<td>Understanding</td>
+</tr>
+<tr>
+<td>Detection</td>
+<td>Diagnosis</td>
+</tr>
+<tr>
+<td>Prediction</td>
+<td>An available response opportunity</td>
+</tr>
+<tr>
+<td>Equipment downtime</td>
+<td>Lost production</td>
+</tr>
+<tr>
+<td>Production quantity</td>
+<td>Useful production</td>
+</tr>
+<tr>
+<td>Machine efficiency</td>
+<td>System-level performance</td>
+</tr>
+<tr>
+<td>Technical capability</td>
+<td>Realized operational value</td>
+</tr>
+<tr>
+<td>A successful pilot</td>
+<td>A sustainable capability</td>
+</tr>
+<tr>
+<td>Technology adoption</td>
+<td>Digital transformation</td>
+</tr>
+<tr>
+<td>Human assistance</td>
+<td>Unrestricted autonomous operation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The technology is not the objective. The objective is a better industrial operation.</strong></p>
+<h2 id="what-comes-next">What Comes Next</h2>
+<p><a href="chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html">Chapter 1</a> established <strong>what</strong> intelligent industrial systems are. This chapter established <strong>why</strong> organizations need them. One question remains.</p>
+<p>When a system receives a temperature, what physical process produced it? When motor current changes, what does that say about mechanical work? When a vibration pattern shifts, which mechanisms could explain it? When it evaluates an operation, how does it know what the machinery can physically do?</p>
+<p>Software engineering alone cannot answer these. <strong>Chapter 3 — How Does the Physical World They Interact With Actually Work?</strong> returns to machinery, energy, material movement, motors, gearboxes, bearings, conveyors, pumps, thermal behavior and degradation. The goal is not to turn software engineers into mechanical engineers, but to give them enough physical understanding to build software that reasons meaningfully about the real world.</p>
+<h2 id="references-and-further-reading">References and Further Reading</h2>
+<ol class="ix-refs">
+<li>[1] Thomas, D. and Weiss, B. (2020). <a href="https://doi.org/10.6028/NIST.AMS.100-34">Economics of Manufacturing Machinery Maintenance</a>. NIST AMS 100-34.<span>US machinery maintenance costs, losses and benefits.</span></li>
+<li>[2] Thomas, D. and Weiss, B. (2021). <a href="https://doi.org/10.36001/ijphm.2021.v12i1.2883">Maintenance Costs and Advanced Maintenance Techniques in Manufacturing Machinery</a>. International Journal of Prognostics and Health Management.<span>Associations between maintenance strategy, downtime, quality and cost.</span></li>
+<li>[3] NIST Applied Economics Office. <a href="https://www.nist.gov/el/applied-economics-office/manufacturing-machinery-maintenance">Manufacturing Machinery Maintenance</a>.<span>Overview of the maintenance research programme.</span></li>
+<li>[4] Schuh, G. et al. (2017). <a href="https://en.acatech.de/publication/industrie-4-0-maturity-index-managing-the-digital-transformation-of-companies/">Industrie 4.0 Maturity Index</a>. acatech.<span>The original six-stage maturity framework.</span></li>
+<li>[5] Schuh, G. et al. (2020). <a href="https://en.acatech.de/publication/industrie-4-0-maturity-index-update-2020/">Industrie 4.0 Maturity Index — Update 2020</a>. acatech.<span>Resources, information systems, organizational structure and culture.</span></li>
+<li>[6] Jones, M. D., Hutcheson, S. and Camba, J. D. (2021). <a href="https://doi.org/10.1016/j.jmsy.2021.03.006">Past, Present, and Future Barriers to Digital Transformation in Manufacturing: A Review</a>. Journal of Manufacturing Systems.<span>Why technology adoption does not automatically become transformation.</span></li>
+<li>[7] OECD (2026). <a href="https://www.oecd.org/en/publications/progress-in-implementing-the-european-union-coordinated-plan-on-artificial-intelligence-volume-2_3ac96d41-en/full-report/ai-in-manufacturing_5df4a60d.html">AI in Manufacturing</a>.<span>Applications and barriers: data, skills, legacy equipment, readiness.</span></li>
+<li>[8] Cambridge Industrial Innovation Policy. <a href="https://www.ciip.group.cam.ac.uk/reports-and-articles/digital-manufacturing-opportunities-and-barriers/">Digital Manufacturing: Opportunities and Barriers</a>.<span>Competitiveness, skills and implementation challenges.</span></li>
+<li>[9] ISO 22400-1:2014. <a href="https://www.iso.org/standard/56847.html">KPIs for Manufacturing Operations Management — Part 1</a>.<span>Concepts and terminology.</span></li>
+<li>[10] ISO 22400-2:2014. <a href="https://www.iso.org/standard/54497.html">KPIs for Manufacturing Operations Management — Part 2</a>.<span>Definitions and descriptions; a revision is in development.</span></li>
+<li>[11] Toyota Motor Corporation. <a href="https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/system/change.html">Toyota Production System</a>.<span>Foundations of just-in-time and stopping at abnormalities.</span></li>
+<li>[12] NIST. <a href="https://www.nist.gov/programs-projects/operations-driven-performance-measurement-smart-manufacturing-systems">Operations-Driven Performance Measurement for Smart Manufacturing Systems</a>.<span>Measuring productivity, agility, quality and sustainability.</span></li>
+<li>[13] Endsley, M. R. (1995). <a href="https://doi.org/10.1518/001872095779049543">Toward a Theory of Situation Awareness in Dynamic Systems</a>. Human Factors, 37(1).<span>Perception, comprehension and projection.</span></li>
+<li>[14] Health and Safety Executive. <a href="https://www.hse.gov.uk/humanfactors/topics/alarm-management.htm">Alarm Management</a>.<span>Alarm systems and human factors.</span></li>
+<li>[15] Stouffer, K. et al. (2023). <a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">Guide to Operational Technology (OT) Security</a>. NIST SP 800-82 Rev. 3.<span>Revision 4 was an initial public draft at the time of writing.</span></li>
+<li>[16] European Commission (2021). <a href="https://research-and-innovation.ec.europa.eu/knowledge-publications-tools-and-data/publications/all-publications/industry-50-towards-sustainable-human-centric-and-resilient-european-industry_en">Industry 5.0: Towards a Sustainable, Human-Centric and Resilient European Industry</a>.<span>The three complementary objectives.</span></li>
+<li>[17] International Energy Agency (2025). <a href="https://www.iea.org/reports/energy-efficiency-2025/industry">Energy Efficiency 2025 — Industry</a>.<span>Industrial energy use and efficiency opportunities.</span></li>
+<li>[18] International Energy Agency. <a href="https://www.iea.org/reports/energy-management-for-industry">Energy Management for Industry</a>.<span>Energy-management practice, digitalization and AI.</span></li>
+<li>[19] Siemens. <a href="https://www.siemens.com/en-us/company/insights/electronics-digital-enterprise-future-technologies/">Electronics Works Amberg</a>.<span>Digital engineering and automation in a high-variety plant.</span></li>
+<li>[20] World Economic Forum. <a href="https://initiatives.weforum.org/global-lighthouse-network/case-study-details/-refrigerators/aJY68000000KyjpGAC">Global Lighthouse Network — Haier Qingdao Refrigerators</a>.<span>Customization, quality and order responsiveness.</span></li>
+<li>[21] World Economic Forum (2025). <a href="https://www.weforum.org/publications/global-lighthouse-network-the-mindset-shifts-driving-impact-and-scale-in-digital-transformation">The Mindset Shifts Driving Impact and Scale in Digital Transformation</a>.<span>Scaling, workforce engagement and repeatable capabilities.</span></li>
+<li>[22] World Economic Forum (2026). <a href="https://www.weforum.org/publications/global-lighthouse-network-rewiring-operations-for-resilience-and-impact-at-scale">Rewiring Operations for Resilience and Impact at Scale</a>.<span>Resilience, AI and enterprise-wide adoption.</span></li>
+<li>[23] World Economic Forum (2026). <a href="https://www.weforum.org/media/new-global-lighthouse-sites-demonstrate-how-ai-is-rewiring-manufacturing-and-supply-chains">New Global Lighthouse Sites Demonstrate How AI Is Rewiring Manufacturing and Supply Chains</a>.<span>Includes Schneider Electric El Paso and DCM Shriram.</span></li>
+</ol>
+
+<p>The conveyor, its buffer and its timings are synthetic teaching examples. Case-study figures are as reported by their sources and illustrate possible outcomes, not expected returns.</p>
+        </div>
+
+        <nav class="chapter-nav" aria-label="Chapter navigation">
+<a href="/iiot-handbook/chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html" class="chapter-nav__link chapter-nav__link--prev"><div class="chapter-nav__label">← Previous Chapter</div><div class="chapter-nav__title">From Industrial Automation to Intelligent Industrial Systems</div></a>
+<div class="chapter-nav__link chapter-nav__link--next chapter-nav__link--disabled"><div class="chapter-nav__label">Next Chapter →</div><div class="chapter-nav__title">Coming Soon</div></div>
+</nav>
+
+        <div class="article-cta">
+  <p class="article-cta__text">Continue with more handbook chapters and related engineering patterns.</p>
+  <a href="/iiot-handbook/" class="btn btn--primary">Read the Handbook</a>
+</div>
+      </article>
+
+      <aside class="article-sidebar handbook-sidebar">
+        <div class="handbook-toc"><h3 class="handbook-toc__title">On this page</h3>
+<ul class="handbook-toc__list">
+<li><a class="handbook-toc__link" href="#if-you-only-read-one-section">If You Only Read One Section</a></li>
+<li><a class="handbook-toc__link" href="#the-opening-problem-a-factory-that-cannot-explain-its-own-behavior">The Opening Problem: A Factory That Cannot Explain Its Own Behavior</a><ul>
+<li><a class="handbook-toc__link" href="#returning-to-our-conveyor">Returning to our conveyor</a></li>
+<li><a class="handbook-toc__link" href="#a-normal-production-day">A normal production day</a></li>
+<li><a class="handbook-toc__link" href="#the-developing-problem">The developing problem</a></li>
+<li><a class="handbook-toc__link" href="#the-investigation">The investigation</a></li>
+<li><a class="handbook-toc__link" href="#the-opportunity">The opportunity</a></li>
+</ul>
+</li>
+<li><a class="handbook-toc__link" href="#what-industrial-operations-are-trying-to-achieve">What Industrial Operations Are Trying to Achieve</a><ul>
+<li><a class="handbook-toc__link" href="#the-real-objective">The real objective</a></li>
+<li><a class="handbook-toc__link" href="#different-industries-similar-needs">Different industries, similar needs</a></li>
+<li><a class="handbook-toc__link" href="#three-flows">Three flows</a></li>
+<li><a class="handbook-toc__link" href="#complexity-is-relational">Complexity is relational</a></li>
+</ul>
+</li>
+<li><a class="handbook-toc__link" href="#the-limits-of-conventional-systems">The Limits of Conventional Systems</a><ul>
+<li><a class="handbook-toc__link" href="#automation-solves-a-different-problem">Automation solves a different problem</a></li>
+<li><a class="handbook-toc__link" href="#the-visibility-problem">The visibility problem</a></li>
+<li><a class="handbook-toc__link" href="#visibility-is-not-understanding">Visibility is not understanding</a></li>
+<li><a class="handbook-toc__link" href="#the-fragmentation-problem">The fragmentation problem</a></li>
+<li><a class="handbook-toc__link" href="#the-temporal-problem">The temporal problem</a></li>
+<li><a class="handbook-toc__link" href="#human-attention-is-limited">Human attention is limited</a></li>
+<li><a class="handbook-toc__link" href="#the-alarm-problem">The alarm problem</a></li>
+<li><a class="handbook-toc__link" href="#the-knowledge-problem">The knowledge problem</a></li>
+<li><a class="handbook-toc__link" href="#the-coordination-problem">The coordination problem</a></li>
+</ul>
+</li>
+<li><a class="handbook-toc__link" href="#reliability-and-maintenance">Reliability and Maintenance</a><ul>
+<li><a class="handbook-toc__link" href="#unplanned-downtime">Unplanned downtime</a></li>
+<li><a class="handbook-toc__link" href="#why-maintenance-needs-intelligence">Why maintenance needs intelligence</a></li>
+<li><a class="handbook-toc__link" href="#the-window-between-detection-and-failure">The window between detection and failure</a></li>
+</ul>
+</li>
+<li><a class="handbook-toc__link" href="#production-quality-and-resources">Production, Quality and Resources</a><ul>
+<li><a class="handbook-toc__link" href="#production-performance">Production performance</a></li>
+<li><a class="handbook-toc__link" href="#bottlenecks-and-local-optimization">Bottlenecks and local optimization</a></li>
+<li><a class="handbook-toc__link" href="#buffers-and-dependencies">Buffers and dependencies</a></li>
+<li><a class="handbook-toc__link" href="#quality-and-hidden-losses">Quality and hidden losses</a></li>
+<li><a class="handbook-toc__link" href="#traceability">Traceability</a></li>
+<li><a class="handbook-toc__link" href="#energy">Energy</a></li>
+<li><a class="handbook-toc__link" href="#waste">Waste</a></li>
+</ul>
+</li>
+<li><a class="handbook-toc__link" href="#flexibility-products-and-resilience">Flexibility, Products and Resilience</a><ul>
+<li><a class="handbook-toc__link" href="#flexible-manufacturing-and-mass-customization">Flexible manufacturing and mass customization</a></li>
+<li><a class="handbook-toc__link" href="#connected-products-and-services">Connected products and services</a></li>
+<li><a class="handbook-toc__link" href="#resilience">Resilience</a></li>
+<li><a class="handbook-toc__link" href="#industry-50-and-the-choice-of-objectives">Industry 5.0 and the choice of objectives</a></li>
+<li><a class="handbook-toc__link" href="#why-now">Why now?</a></li>
+</ul>
+</li>
+<li><a class="handbook-toc__link" href="#boundaries-and-assumptions">Boundaries and Assumptions</a></li>
+<li><a class="handbook-toc__link" href="#from-industrial-problems-to-operational-value">From Industrial Problems to Operational Value</a><ul>
+<li><a class="handbook-toc__link" href="#the-value-realization-chain">The value-realization chain</a></li>
+<li><a class="handbook-toc__link" href="#from-reactive-to-anticipatory-operations">From reactive to anticipatory operations</a></li>
+<li><a class="handbook-toc__link" href="#measuring-whether-operations-improve">Measuring whether operations improve</a></li>
+<li><a class="handbook-toc__link" href="#leading-and-lagging-indicators">Leading and lagging indicators</a></li>
+<li><a class="handbook-toc__link" href="#connecting-equipment-to-economics">Connecting equipment to economics</a></li>
+<li><a class="handbook-toc__link" href="#what-a-digital-capability-really-costs">What a digital capability really costs</a></li>
+<li><a class="handbook-toc__link" href="#from-digitization-to-transformation">From digitization to transformation</a></li>
+<li><a class="handbook-toc__link" href="#maturity-applied-to-problems">Maturity, applied to problems</a></li>
+<li><a class="handbook-toc__link" href="#from-pilot-to-production">From pilot to production</a></li>
+<li><a class="handbook-toc__link" href="#a-practical-roadmap">A practical roadmap</a></li>
+</ul>
+</li>
+<li><a class="handbook-toc__link" href="#worked-example-from-a-developing-conveyor-problem-to-a-better-operation">Worked Example: From a Developing Conveyor Problem to a Better Operation</a><ul>
+<li><a class="handbook-toc__link" href="#the-operational-environment">The operational environment</a></li>
+<li><a class="handbook-toc__link" href="#observe-relate-contextualize">Observe, relate, contextualize</a></li>
+<li><a class="handbook-toc__link" href="#three-possible-futures">Three possible futures</a></li>
+<li><a class="handbook-toc__link" href="#the-operational-situation-assessment">The operational situation assessment</a></li>
+<li><a class="handbook-toc__link" href="#value-before-technology">Value before technology</a></li>
+<li><a class="handbook-toc__link" href="#real-industrial-transformations">Real industrial transformations</a></li>
+</ul>
+</li>
+<li><a class="handbook-toc__link" href="#alternatives-and-trade-offs">Alternatives and Trade-offs</a></li>
+<li><a class="handbook-toc__link" href="#when-intelligence-itself-fails">When Intelligence Itself Fails</a><ul>
+<li><a class="handbook-toc__link" href="#the-false-sense-of-visibility">The false sense of visibility</a></li>
+<li><a class="handbook-toc__link" href="#wrong-answers-wrong-objectives-misplaced-trust">Wrong answers, wrong objectives, misplaced trust</a></li>
+<li><a class="handbook-toc__link" href="#organizational-failure-and-new-dependencies">Organizational failure and new dependencies</a></li>
+</ul>
+</li>
+<li><a class="handbook-toc__link" href="#safety-security-and-accountability">Safety, Security and Accountability</a></li>
+<li><a class="handbook-toc__link" href="#design-guidance">Design Guidance</a></li>
+<li><a class="handbook-toc__link" href="#summary">Summary</a></li>
+<li><a class="handbook-toc__link" href="#what-comes-next">What Comes Next</a></li>
+<li><a class="handbook-toc__link" href="#references-and-further-reading">References and Further Reading</a></li>
+</ul>
+
+</div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="footer__brand-link" aria-label="Home">
+          <svg class="footer__monogram" width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="8" fill="#e4006f" fill-opacity="0.15"/>
+            <text x="18" y="24" text-anchor="middle" fill="#e4006f" font-family="Inter, sans-serif" font-weight="700" font-size="18">GA</text>
+          </svg>
+        </a>
+        <p class="footer__tagline">Senior Software Engineer — AI Agent Enabler, Software Architecture</p>
+        <div class="footer__socials">
+          <a href="https://github.com/gh-assan" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/ghassanalhamoud" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <div class="footer__nav-col">
+          <span class="footer__nav-heading">Explore</span>
+          <a href="/projects/" class="footer__nav-link">Systems</a>
+          <a href="/articles/" class="footer__nav-link">Field Notes</a>
+          <a href="/handbook/" class="footer__nav-link">Handbook</a>
+          <a href="/research/" class="footer__nav-link">Research</a>
+          <a href="/#about" class="footer__nav-link">About</a>
+        </div>
+        <div class="footer__nav-col">
+          <span class="footer__nav-heading">Connect</span>
+          <a href="mailto:galhamoud@gmx.de" class="footer__nav-link">Email</a>
+          <a href="https://github.com/gh-assan" target="_blank" rel="noopener noreferrer" class="footer__nav-link">GitHub</a>
+          <a href="https://linkedin.com/in/ghassanalhamoud" target="_blank" rel="noopener noreferrer" class="footer__nav-link">LinkedIn</a>
+        </div>
+        <div class="footer__nav-col">
+          <span class="footer__nav-heading">Legal</span>
+          <a href="/impressum.html" class="footer__nav-link">Impressum</a>
+          <a href="/privacy.html" class="footer__nav-link">Privacy</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <span class="footer__copy">&copy; 2026 Ghassan Alhamoud — All rights reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      document.documentElement.classList.add('js');
+      var saved = localStorage.getItem("theme");
+      if (saved) {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+  <script src="/assets/js/nav.js" defer></script>
+  <script type="module" src="/assets/js/iiot-handbook.mjs"></script>
+</body>
+</html>

@@ -1,81 +1,82 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dataVolume, diagnose, freshness, loadMetrics } from '../assets/js/iiot-handbook.mjs';
+import { MORNING, bottleneck, bufferOutcome, freshnessState, loadShare, responseWindow } from '../assets/js/iiot-handbook.mjs';
 
-const stem = 'chapter-01-from-industrial-automation-to-intelligent-industrial-systems';
-const rendered = readFileSync(new URL(`../iiot-handbook/${stem}.html`, import.meta.url), 'utf8');
-const source = readFileSync(new URL(`../iiot-handbook/md/${stem}.md`, import.meta.url), 'utf8');
+const chapters = {
+  1: 'chapter-01-from-industrial-automation-to-intelligent-industrial-systems',
+  2: 'chapter-02-why-do-we-need-intelligent-industrial-systems',
+};
+const page = n => readFileSync(new URL(`../iiot-handbook/${chapters[n]}.html`, import.meta.url), 'utf8');
+const source = n => readFileSync(new URL(`../iiot-handbook/md/${chapters[n]}.md`, import.meta.url), 'utf8');
 
-test('conveyor examples have the same total at different degrees of imbalance', () => {
-  const cases = [
-    [[20, 20, 20], 60, 0],
-    [[15, 15, 15], 45, 0],
-    [[28, 5, 27], 60, 115],
-    [[30, 0, 30], 60, 150],
-    [[0, 0, 0], 0, null],
-  ];
-  for (const [power, total, spread] of cases) {
-    const actual = loadMetrics(power);
-    assert.equal(actual.total, total);
-    assert.equal(actual.spread == null ? null : Math.round(actual.spread), spread);
-    assert.equal(Math.round(actual.shares.reduce((sum, share) => sum + share, 0)), total ? 100 : 0);
-  }
+test('the conveyor keeps a constant total while Drive 2 loses its share', () => {
+  MORNING.times.forEach((_, i) => {
+    const { total, shares } = loadShare(MORNING.drives.map(d => d[i]));
+    assert.equal(total, 60);
+    assert.equal(Math.round(shares.reduce((a, b) => a + b, 0)), 100);
+  });
+  assert.equal(Math.round(loadShare([28, 5, 27]).shares[1]), 8);
+  assert.deepEqual(loadShare([0, 0, 0]).shares, [0, 0, 0]);
 });
 
-test('recording window changes storage independently of sampling bandwidth', () => {
-  const full = dataVolume(3, 12800, 16, 24);
-  const half = dataVolume(3, 12800, 16, 12);
-  assert.deepEqual(full, { samples: 115200, megabitsPerSecond: 1.8432, gigabytesPerDay: 19.90656 });
-  assert.equal(half.megabitsPerSecond, full.megabitsPerSecond);
-  assert.equal(half.gigabytesPerDay, full.gigabytesPerDay / 2);
+test('freshness distinguishes fresh, stale and unknown observations', () => {
+  assert.equal(freshnessState(5, 5), 'fresh');
+  assert.equal(freshnessState(5.01, 5), 'stale');
+  assert.equal(freshnessState(-1, 5), 'unknown');
+  assert.equal(freshnessState(NaN, 5), 'unknown');
 });
 
-test('the browser diagnostic agrees with the chapter Python example', () => {
-  const [definition, example] = [...source.matchAll(/^```python\n([\s\S]*?)^```/gm)].map(match => match[1]);
-  const cases = [
-    [[28, 5, 27], 'steady_production', 1, false],
-    [[20, 20, 20], 'steady_production', 5, false],
-    [[15, 10, 5], 'steady_production', 5.01, false],
-    [[12.5, 10, 7.5], 'steady_production', 5, false],
-    [[28, 5, 27], 'steady_production', 1, true],
-    [[28, 5, 27], 'startup', 1, true],
-    [[3, 3, 3], 'steady_production', 1, false],
-    [[30, -1, 25], 'steady_production', 1, false],
-  ];
-  const python = definition + `\nimport json
-print(json.dumps([
-    assess_drives([
-        DriveObservation("drive-01", powers[0], 1),
-        DriveObservation("drive-02", None if missing else powers[1], age),
-        DriveObservation("drive-03", powers[2], 1),
-    ], mode)
-    for powers, mode, age, missing in json.loads(${JSON.stringify(JSON.stringify(cases))})
-]))`;
-  const outcomes = JSON.parse(execFileSync('python3', ['-c', python], { encoding: 'utf8' }));
-  cases.forEach((args, i) => {
-    const [status, , metrics] = diagnose(...args);
-    assert.equal(status, outcomes[i].status);
-    if (metrics) {
-      assert.equal(metrics.total, outcomes[i].total_power_kw);
-      assert.equal(Number(metrics.spread.toFixed(2)), outcomes[i].load_spread_percent);
+test('the line output follows the constraint, which moves after an improvement', () => {
+  const caps = c => c.map(capacity => ({ capacity }));
+  assert.deepEqual(bottleneck(caps([340, 300, 320])).output, 300);
+  assert.equal(bottleneck(caps([340, 300, 320])).constraint, 1);
+  assert.equal(bottleneck(caps([400, 300, 320])).output, 300);
+  assert.equal(bottleneck(caps([340, 360, 320])).constraint, 2);
+});
+
+test('the same warning fits or fails depending on organizational preparation', () => {
+  const steps = removed => [6, 36, 12, 8].map((hours, i) => ({ hours, removed: removed.includes(i) }));
+  assert.deepEqual(responseWindow(48, steps([])), { needed: 62, margin: -14, fits: false });
+  assert.equal(responseWindow(48, steps([2])).fits, false);
+  assert.deepEqual(responseWindow(48, steps([1])), { needed: 26, margin: 22, fits: true });
+});
+
+test('buffer cover decides whether a stoppage starves the next stage', () => {
+  assert.deepEqual(bufferOutcome(640, 320, 1.5), { cover: 2, starved: 0, lostTonnes: 0 });
+  assert.deepEqual(bufferOutcome(640, 320, 4), { cover: 2, starved: 2, lostTonnes: 640 });
+  assert.equal(bufferOutcome(640, 320, 10).lostTonnes, 2560);
+});
+
+for (const n of [1, 2]) {
+  test(`chapter ${n}: figures are numbered contiguously and the page is lean`, () => {
+    const html = page(n);
+    const figures = [...html.matchAll(new RegExp(`<figcaption><b>Figure ${n}\\.(\\d+)\\b`, 'g'))].map(m => Number(m[1]));
+    assert.ok(figures.length > 20, `chapter ${n} has ${figures.length} figures`);
+    assert.deepEqual(figures, Array.from({ length: figures.length }, (_, i) => i + 1));
+    assert.match(html, /type="module" src="\/assets\/js\/iiot-handbook.mjs"/);
+    assert.doesNotMatch(source(n), /```python|data-answer=|data-iiot-lab=|^## .*(Questions|Glossary|Revision History|Frequently Asked)/m);
+    for (const h of ['If You Only Read One Section', 'Summary', 'What Comes Next', 'References and Further Reading']) {
+      assert.ok(html.includes(`>${h}</h2>`), h);
+    }
+    for (const svg of html.match(/<svg class="ix-svg[\s\S]*?<\/svg>/g) || []) {
+      assert.match(svg, /role="img"/);
+      assert.match(svg, /<title id=/);
     }
   });
-  assert.match(execFileSync('python3', ['-c', definition + '\n' + example], { encoding: 'utf8' }), /'status': 'ABNORMAL'/);
-  assert.equal(freshness(5, 5), true);
-  assert.equal(freshness(5.01, 5), false);
-  assert.equal(freshness(-1, 5), false);
-});
+}
 
-test('generated chapter includes the manuscript, native figures, and all source interactions', () => {
-  const figures = [...rendered.matchAll(/<figcaption>Figure 1\.(\d+)\b/g)].map(match => Number(match[1]));
-  assert.deepEqual(figures, Array.from({ length: 24 }, (_, i) => i + 1));
-  assert.equal((rendered.match(/<h2 id="\d+-/g) || []).length, 19);
-  assert.match(rendered, /type="module" src="\/assets\/js\/iiot-handbook.mjs"/);
-  for (const key of ['loads', 'volume', 'scenarios', 'freshness', 'diagnostic', 'worksheet', 'assessment']) {
-    assert.ok(rendered.includes(`data-iiot-lab="${key}"`), key);
+test('every interactive figure is wired and works without JavaScript', () => {
+  const hooks = { 1: ['loadshare', 'freshness'], 2: ['warning', 'bottleneck', 'buffer'] };
+  for (const [n, keys] of Object.entries(hooks)) {
+    const html = page(n);
+    for (const key of keys) {
+      const fig = html.match(new RegExp(`<figure class="ix-fig" data-ix="${key}"[\\s\\S]*?</figure>`))?.[0];
+      assert.ok(fig, `${key} figure`);
+      assert.match(fig, /class="ix-controls ix-live" hidden/, `${key} hides controls until enhanced`);
+      assert.match(fig, /<figcaption>/);
+    }
   }
-  assert.equal([...rendered.matchAll(/data-answer="[012]"/g)].length, 8);
-  assert.doesNotMatch(rendered, /Editorial notes — outside the chapter|data-client-defined-widget/);
+  assert.ok(page(1).includes('data-ix-anim'));
+  assert.ok(page(2).includes('data-ix-anim'));
 });

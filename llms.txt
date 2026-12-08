@@ -89,4 +89,5 @@ Core themes:
 ## IIoT Handbook
 
 - [The IIoT Handbook](https://ghassan-alhamoud.com/iiot-handbook/): Industrial automation, connected equipment, operational context and evidence.
-- [From Industrial Automation to Intelligent Industrial Systems](https://ghassan-alhamoud.com/iiot-handbook/chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html): Conveyor case study, system architecture, verification and interactive laboratories.
+- [From Industrial Automation to Intelligent Industrial Systems](https://ghassan-alhamoud.com/iiot-handbook/chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html): What intelligent industrial systems are: conveyor case study, architecture, reference models, failure handling and operational authority.
+- [Why Do We Need Intelligent Industrial Systems?](https://ghassan-alhamoud.com/iiot-handbook/chapter-02-why-do-we-need-intelligent-industrial-systems.html): The operational understanding gap, maintenance, bottlenecks, buffers, quality, energy and how technical capability becomes operational value.
