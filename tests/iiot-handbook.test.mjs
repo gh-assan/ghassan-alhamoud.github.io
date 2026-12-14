@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MORNING, beltInventory, bottleneck, bufferOutcome, driveShare, freshnessState, gearTrain, loadShare, mechanicalPower, resonance, responseWindow, thermalResponse } from '../assets/js/iiot-handbook.mjs';
+import { MORNING, aliasFrequency, aliasPlot, beltInventory, encoderSpeed, loopBudget, loopCurrent, storageStall, transport, velocityFromAcceleration, bottleneck, bufferOutcome, driveShare, freshnessState, gearTrain, loadShare, mechanicalPower, resonance, responseWindow, thermalResponse } from '../assets/js/iiot-handbook.mjs';
 
 const chapters = {
   1: 'chapter-01-from-industrial-automation-to-intelligent-industrial-systems',
   2: 'chapter-02-why-do-we-need-intelligent-industrial-systems',
   3: 'chapter-03-how-does-the-physical-world-actually-work',
+  4: 'chapter-04-sensors-actuators-and-embedded-systems',
 };
 const page = n => readFileSync(new URL(`../iiot-handbook/${chapters[n]}.html`, import.meta.url), 'utf8');
 const source = n => readFileSync(new URL(`../iiot-handbook/md/${chapters[n]}.md`, import.meta.url), 'utf8');
@@ -49,7 +50,7 @@ test('buffer cover decides whether a stoppage starves the next stage', () => {
   assert.equal(bufferOutcome(640, 320, 10).lostTonnes, 2560);
 });
 
-for (const n of [1, 2, 3]) {
+for (const n of [1, 2, 3, 4]) {
   test(`chapter ${n}: figures are numbered contiguously, sections match the handbook template`, () => {
     const html = page(n);
     const figures = [...html.matchAll(new RegExp(`<figcaption><b>Figure ${n}\\.(\\d+)\\b`, 'g'))].map(m => Number(m[1]));
@@ -70,7 +71,7 @@ for (const n of [1, 2, 3]) {
 }
 
 test('every interactive figure is wired and works without JavaScript', () => {
-  const hooks = { 1: ['loadshare', 'freshness'], 2: ['warning', 'bottleneck', 'buffer'], 3: ['gearbox', 'thermal', 'resonance', 'beltload', 'drivemargin'] };
+  const hooks = { 1: ['loadshare', 'freshness'], 2: ['warning', 'bottleneck', 'buffer'], 3: ['gearbox', 'thermal', 'resonance', 'beltload', 'drivemargin'], 4: ['loop', 'encoder', 'alias', 'stall', 'transport'] };
   for (const [n, keys] of Object.entries(hooks)) {
     const html = page(n);
     for (const key of keys) {
@@ -83,6 +84,7 @@ test('every interactive figure is wired and works without JavaScript', () => {
   assert.ok(page(1).includes('data-ix-anim'));
   assert.ok(page(2).includes('data-ix-anim'));
   assert.ok(page(3).includes('data-ix-anim'));
+  assert.ok(page(4).includes('data-ix-anim'));
 });
 
 test('chapter 3: physical models reproduce the numbers quoted in the text', () => {
@@ -113,4 +115,41 @@ test('chapter 3: physical models reproduce the numbers quoted in the text', () =
   assert.deepEqual(driveShare(60, 5), { each: 27.5, margin: 2.5, within: true });
   assert.deepEqual(driveShare(60, 0), { each: 30, margin: 0, within: true });
   assert.equal(driveShare(70, 0).within, false);
+});
+
+test('chapter 4: measurement models reproduce the numbers quoted in the text', () => {
+  assert.equal(loopCurrent(0), 4);
+  assert.equal(loopCurrent(100), 20);
+  assert.equal(loopCurrent(58).toFixed(2), '13.28');
+  assert.equal(loopCurrent(78).toFixed(2), '16.48');
+  const mid = loopBudget(21.6, loopCurrent(78));
+  assert.equal(mid.receiverV.toFixed(2), '4.12');
+  assert.equal(mid.margin.toFixed(2), '0.82');
+  assert.ok(mid.ok);
+  assert.equal(loopBudget(21.6, 20).ok, false, 'the loop fails at full scale on a low supply');
+  assert.equal(loopBudget(21.6, 22).receiverV.toFixed(1), '5.5');
+  assert.equal(aliasFrequency(900, 1000), 100);
+  assert.equal(aliasFrequency(900, 6400), 900);
+  assert.equal(aliasFrequency(5500, 6400), 900);
+  assert.equal(aliasPlot(900, 1000).samples.length, 11);
+  const fast = encoderSpeed(1500);
+  assert.equal(fast.expected, 60);
+  assert.equal(fast.rpmPerCount, 25);
+  assert.deepEqual(fast.readings, [1500]);
+  const slow = encoderSpeed(15);
+  assert.equal(slow.expected.toFixed(1), '0.6');
+  assert.deepEqual(slow.readings, [0, 25]);
+  assert.equal(slow.intervalMs.toFixed(1), '16.7');
+  assert.equal(velocityFromAcceleration(1, 25).toFixed(1), '6.4');
+  assert.equal(velocityFromAcceleration(1, 1000).toFixed(2), '0.16');
+  assert.deepEqual(storageStall(2), { backlog: 76800, lost: 0, recovery: 4 });
+  assert.ok(storageStall(3.4).lost > 0, 'a stall past about three seconds loses data');
+  assert.equal(storageStall(3.3).lost, 0);
+  const t10 = transport(10);
+  assert.equal(t10.front, 20);
+  assert.equal(t10.tonnes.toFixed(2), '2.22');
+  assert.equal(t10.discharge, 300);
+  assert.equal(transport(30).discharge, 200);
+  assert.equal(transport(40).tonnes.toFixed(2), '1.67');
+  assert.equal(Math.round(Math.hypot(4.0, 4.61) * 10) / 10, 6.1, 'the two vibration bands add up to the reported overall value');
 });

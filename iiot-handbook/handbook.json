@@ -5,12 +5,12 @@
     "subtitle": "Foundations of intelligent industrial systems",
     "code": "IIOT-CH",
     "indexTagline": "Understand intelligent industrial systems",
-    "description": "Industrial automation, connected equipment, operational data and the physics of machinery, taught through one worked conveyor case with interactive figures.",
-    "intro": "Follow a three-drive conveyor from local automation to industrial observation, diagnosis and operational value. Learn what intelligent industrial systems are, why organizations need them, and how the machinery they observe actually works, so that trustworthy data, context and clear responsibilities lead to better decisions about physical equipment.",
+    "description": "Industrial automation, connected equipment, the physics of machinery and how it is measured, taught through one worked conveyor case with interactive figures.",
+    "intro": "Follow a three-drive conveyor from local automation to industrial observation, diagnosis and operational value. Learn what intelligent industrial systems are, why organizations need them, how the machinery they observe actually works and how sensors, actuators and embedded devices connect it to software, so that trustworthy data, context and clear responsibilities lead to better decisions about physical equipment.",
     "version": "1.0.0",
     "baseUrl": "https://ghassan-alhamoud.com/iiot-handbook/",
     "educationalLevel": "Beginner",
-    "courseWorkload": "PT1H45M",
+    "courseWorkload": "PT2H15M",
     "author": {
       "name": "Ghassan Alhamoud",
       "url": "https://ghassan-alhamoud.com/"
@@ -79,6 +79,28 @@
         "lastModified": "2026-12-14",
         "outcome": "you can explain how common industrial machinery converts energy and degrades, read measurements as consequences of physical processes, and keep competing physical explanations open.",
         "prerequisiteText": "Chapters 1 and 2 of this handbook. No mechanical or electrical engineering background required."
+      },
+      {
+        "id": 4,
+        "slug": "sensors-actuators-and-embedded-systems",
+        "title": "Sensors, Actuators and Embedded Systems",
+        "shortTitle": "Sensors, Actuators and Embedded Systems",
+        "subtitle": "How do machines perceive and act on the physical world, and what decides whether their measurements and actions can be trusted?",
+        "description": "Measurands and boundaries, temperature sensors, current loops, encoders, vibration and aliasing, embedded timing and buffers, and actuators, applied to the Drive 2 investigation with interactive explorers.",
+        "status": "published",
+        "editorialStatus": "Foundations of Industrial Systems",
+        "difficulty": "beginner",
+        "readingTime": "25–30 min",
+        "file": "chapter-04-sensors-actuators-and-embedded-systems.md",
+        "ogImage": "/images/og-default.webp",
+        "prerequisites": [
+          "how-does-the-physical-world-actually-work"
+        ],
+        "relatedPatterns": [],
+        "publishedAt": "2026-12-14",
+        "lastModified": "2026-12-14",
+        "outcome": "you can choose a measurement point from the physical question, trace a reading through its signal chain, spot aliasing and timing faults, and verify an action by its physical result.",
+        "prerequisiteText": "Chapters 1 to 3 of this handbook. No electronics or embedded programming background required."
       }
     ],
     "requiredSections": [

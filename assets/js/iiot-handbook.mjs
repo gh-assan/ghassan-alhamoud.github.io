@@ -71,6 +71,61 @@ export function driveShare(demandKw, drive2Kw, ratedKw = 30) {
   return { each, margin: ratedKw - each, within: each <= ratedKw };
 }
 
+// ----- Chapter 4: measurement, acquisition and actuation (educational) -----
+
+// 4–20 mA transmitter scaled 0–100 °C.
+export function loopCurrent(value, lo = 0, hi = 100) {
+  return 4 + 16 * (value - lo) / (hi - lo);
+}
+
+// Voltage budget of a loop: receiver and cable drop plus a fixed allowance for transmitter and barrier.
+export const LOOP = { receiverOhm: 250, cableOhm: 40, deviceV: 16 };
+export function loopBudget(supplyV, mA, { receiverOhm, cableOhm, deviceV } = LOOP) {
+  const required = (receiverOhm + cableOhm) * mA / 1000 + deviceV;
+  return { receiverV: receiverOhm * mA / 1000, required, margin: supplyV - required, ok: supplyV >= required };
+}
+
+// Frequency that a sampled cosine appears to have.
+export function aliasFrequency(f, fs) {
+  return Math.abs(f - fs * Math.round(f / fs));
+}
+
+// Fixed-gate counting versus timing between edges.
+export function encoderSpeed(rpm, countsPerRev = 240, gateS = 0.01) {
+  const expected = rpm / 60 * countsPerRev * gateS;
+  const rpmPerCount = 60 / (countsPerRev * gateS);
+  return {
+    expected,
+    rpmPerCount,
+    readings: [...new Set([Math.floor(expected + 1e-9), Math.ceil(expected - 1e-9)])].map(c => c * rpmPerCount),
+    intervalMs: rpm > 0 ? 60000 / (rpm * countsPerRev) : Infinity,
+  };
+}
+
+export function velocityFromAcceleration(accelRms, freqHz) {
+  return accelRms / (2 * Math.PI * freqHz) * 1000; // m/s² → mm/s
+}
+
+// Backlog after storage stops accepting writes for a while, with a fixed queue.
+export const ACQ = { rate: 38400, write: 57600, queue: 128000 }; // bytes/s, bytes/s, bytes
+export function storageStall(stallS, { rate, write, queue } = ACQ) {
+  const backlog = rate * stallS;
+  const kept = Math.min(backlog, queue);
+  return { backlog, lost: Math.max(0, backlog - queue), recovery: kept / (write - rate) };
+}
+
+// Feed reduced at t = 0 on a uniformly loaded belt at constant speed.
+export function transport(t, { length = 60, speed = 2, before = 300, after = 200 } = {}) {
+  const front = Math.min(Math.max(speed * t, 0), length);
+  const kgPerM = tph => tph * 1000 / 3600 / speed;
+  return {
+    front,
+    tonnes: (front * kgPerM(after) + (length - front) * kgPerM(before)) / 1000,
+    inlet: after,
+    discharge: front >= length ? after : before,
+  };
+}
+
 const fmtAge = s => (s < 60 ? `${Math.floor(s)} s` : s < 3600 ? `${Math.floor(s / 60)} min` : `${(s / 3600).toFixed(1)} h`);
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reveal = fig => fig.querySelectorAll('.ix-live').forEach(el => { el.hidden = false; });
@@ -392,7 +447,175 @@ function drivemargin(fig) {
   reveal(fig);
 }
 
-const SETUP = { loadshare, freshness, bottleneck: bottleneckFig, warning, buffer, gearbox, thermal: thermalFig, resonance: resonanceFig, beltload, drivemargin };
+// ----- Chapter 4 explorers -----
+
+function loop(fig) {
+  const temp = fig.querySelector('[data-ix-temp-in]');
+  const supply = fig.querySelector('[data-ix-supply-in]');
+  const diag = fig.querySelector('[data-ix-diag]');
+  const status = fig.querySelector('[data-ix-status]');
+  const q = sel => fig.querySelector(sel);
+  const render = () => {
+    const t = Number(temp.value);
+    const s = Number(supply.value);
+    const fault = diag.getAttribute('aria-pressed') === 'true';
+    const mA = fault ? 22 : loopCurrent(t);
+    const b = loopBudget(s, mA);
+    setOut(temp, `${t} °C`);
+    setOut(supply, `${s.toFixed(1)} V`);
+    q('[data-ix-temp]').textContent = fault ? 'Fault signal' : `${t} °C`;
+    q('[data-ix-ma]').textContent = `${mA.toFixed(1)} mA`;
+    q('[data-ix-rv]').textContent = `${b.receiverV.toFixed(2)} V`;
+    q('[data-ix-margin]').textContent = `${b.margin >= 0 ? '+' : '−'}${Math.abs(b.margin).toFixed(2)} V`;
+    q('[data-ix-margin]').closest('.ix-readout').style.setProperty('--ix-c', b.ok ? 'var(--ix-teal)' : 'var(--ix-red)');
+    q('[data-ix-drop]').style.setProperty('--w', `${(b.required - LOOP.deviceV) / 26 * 100}%`);
+    q('[data-ix-supply]').style.setProperty('--at', `${s / 26 * 100}%`);
+    let text = b.ok
+      ? `<b>Enough voltage.</b> The loop can drive ${mA.toFixed(1)} mA with ${b.margin.toFixed(2)} V to spare.`
+      : `<b>Not enough voltage.</b> At ${mA.toFixed(1)} mA the loop needs ${b.required.toFixed(1)} V but the supply gives ${s.toFixed(1)} V. The current, and so the reading, cannot reach its true value.`;
+    if (b.receiverV > 5) text += ` The receiver sees ${b.receiverV.toFixed(2)} V, above a 0–5 V converter input: it clips before software sees the fault level.`;
+    status.style.setProperty('--ix-c', b.ok && b.receiverV <= 5 ? 'var(--ix-teal)' : b.ok ? 'var(--ix-amber)' : 'var(--ix-red)');
+    status.innerHTML = text;
+  };
+  [temp, supply].forEach(s => s.addEventListener('input', render));
+  diag.addEventListener('click', () => { diag.setAttribute('aria-pressed', String(diag.getAttribute('aria-pressed') !== 'true')); render(); });
+  render();
+  reveal(fig);
+}
+
+// Points for the sampling explorer; shared with the static figure in the page.
+export const ALIAS_VIEW = { x0: 40, x1: 580, mid: 100, amp: 70, windowS: 0.01 };
+export function aliasPlot(f, fs, { x0, x1, mid, amp, windowS } = ALIAS_VIEW) {
+  const toX = t => x0 + t / windowS * (x1 - x0);
+  const wave = (freq, n) => Array.from({ length: n + 1 }, (_, i) => {
+    const t = windowS * i / n;
+    return `${toX(t).toFixed(1)},${(mid - amp * Math.cos(2 * Math.PI * freq * t)).toFixed(1)}`;
+  }).join(' ');
+  const fa = aliasFrequency(f, fs);
+  const samples = Array.from({ length: Math.floor(windowS * fs + 1e-9) + 1 }, (_, i) => {
+    const t = i / fs;
+    return [toX(t).toFixed(1), (mid - amp * Math.cos(2 * Math.PI * f * t)).toFixed(1)];
+  });
+  return { fa, truth: wave(f, Math.min(1400, Math.max(300, Math.round(f * windowS * 24)))), alias: wave(fa, 300), samples };
+}
+
+function alias(fig) {
+  const slider = fig.querySelector('[data-ix-slider]');
+  const rates = [...fig.querySelectorAll('[data-ix-fs]')];
+  const status = fig.querySelector('[data-ix-status]');
+  const dots = fig.querySelector('[data-ix-dots]');
+  const q = sel => fig.querySelector(sel);
+  let fs = Number(rates.find(b => b.getAttribute('aria-pressed') === 'true').dataset.ixFs);
+  const render = () => {
+    const f = Number(slider.value);
+    const p = aliasPlot(f, fs);
+    setOut(slider, `${num(f)} Hz`);
+    q('[data-ix-true]').setAttribute('points', p.truth);
+    q('[data-ix-alias]').setAttribute('points', p.alias);
+    dots.innerHTML = p.samples.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${fs > 2000 ? 3 : 5}"/>`).join('');
+    q('[data-ix-f]').textContent = `${num(f)} Hz`;
+    q('[data-ix-rate]').textContent = `${num(fs)} /s`;
+    q('[data-ix-fa]').textContent = `${num(p.fa)} Hz`;
+    const faithful = f < fs / 2;
+    status.style.setProperty('--ix-c', faithful ? 'var(--ix-teal)' : 'var(--ix-amber)');
+    status.innerHTML = faithful
+      ? `<b>Faithful.</b> Below half the sample rate (${num(fs / 2)} Hz), the samples identify the signal.`
+      : p.fa === 0
+        ? `<b>Aliased.</b> Every sample lands on the same point of the wave: the ${num(f)} Hz signal looks like a constant.`
+        : `<b>Aliased.</b> The ${num(f)} Hz signal gives exactly the same samples as a ${num(p.fa)} Hz signal. Nothing done later can tell them apart.`;
+  };
+  slider.addEventListener('input', render);
+  rates.forEach(b => b.addEventListener('click', () => {
+    rates.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    fs = Number(b.dataset.ixFs);
+    render();
+  }));
+  render();
+  reveal(fig);
+}
+
+function encoder(fig) {
+  const slider = fig.querySelector('[data-ix-slider]');
+  const status = fig.querySelector('[data-ix-status]');
+  const q = sel => fig.querySelector(sel);
+  const render = () => {
+    const rpm = Number(slider.value);
+    const e = encoderSpeed(rpm);
+    setOut(slider, `${num(rpm)} rpm`);
+    q('[data-ix-rpm]').textContent = `${num(rpm)} rpm`;
+    q('[data-ix-counts]').textContent = num(e.expected, e.expected % 1 ? 1 : 0);
+    q('[data-ix-gate]').textContent = e.readings.map(r => num(r)).join(' or ') + ' rpm';
+    q('[data-ix-interval]').textContent = `${num(e.intervalMs, e.intervalMs < 10 ? 2 : 1)} ms`;
+    const fine = e.expected >= 10;
+    status.style.setProperty('--ix-c', fine ? 'var(--ix-teal)' : 'var(--ix-amber)');
+    status.innerHTML = fine
+      ? `<b>Counting works.</b> One count is ${num(e.rpmPerCount)} rpm, small next to ${num(rpm)} rpm.`
+      : `<b>Too few counts.</b> Each 10 ms gate sees ${num(e.expected, 1)} counts on average, so readings jump between ${e.readings.map(r => num(r)).join(' and ')} rpm. Timing the ${num(e.intervalMs, 1)} ms between edges gives a usable estimate.`;
+  };
+  slider.addEventListener('input', render);
+  fig.querySelectorAll('[data-ix-preset]').forEach(b => b.addEventListener('click', () => { slider.value = b.dataset.ixPreset; render(); }));
+  render();
+  reveal(fig);
+}
+
+function transportFig(fig) {
+  const slider = fig.querySelector('[data-ix-slider]');
+  const status = fig.querySelector('[data-ix-status]');
+  const q = sel => fig.querySelector(sel);
+  const pxPerM = 520 / 60;
+  const render = () => {
+    const t = Number(slider.value);
+    const s = transport(t);
+    const x = 60 + s.front * pxPerM;
+    setOut(slider, `${t} s`);
+    q('[data-ix-new]').setAttribute('width', (s.front * pxPerM).toFixed(1));
+    q('[data-ix-old]').setAttribute('x', x.toFixed(1));
+    q('[data-ix-old]').setAttribute('width', (580 - x).toFixed(1));
+    q('[data-ix-front]').setAttribute('d', `M${x.toFixed(1)} 66V136`);
+    q('[data-ix-t]').textContent = `${t} s`;
+    q('[data-ix-dis]').textContent = `${s.discharge} t/h`;
+    q('[data-ix-tonnes]').textContent = `${s.tonnes.toFixed(2)} t`;
+    const arrived = s.discharge === s.inlet;
+    status.style.setProperty('--ix-c', arrived ? 'var(--ix-teal)' : 'var(--ix-amber)');
+    status.innerHTML = t === 0
+      ? '<b>Command just accepted.</b> The inlet has changed; nothing downstream has yet.'
+      : arrived
+        ? `<b>The change has reached the discharge.</b> A downstream check is meaningful from 30 s onward (plus any scale averaging).`
+        : `<b>The discharge still sees the old loading.</b> The new material is ${num(s.front)} m along. A discharge check now would wrongly report that the action failed.`;
+  };
+  slider.addEventListener('input', render);
+  render();
+  reveal(fig);
+}
+
+function stall(fig) {
+  const slider = fig.querySelector('[data-ix-slider]');
+  const status = fig.querySelector('[data-ix-status]');
+  const q = sel => fig.querySelector(sel);
+  const render = () => {
+    const sec = Number(slider.value);
+    const s = storageStall(sec);
+    setOut(slider, `${sec.toFixed(1)} s`);
+    q('[data-ix-backlog]').textContent = `${num(s.backlog / 1000, 1)} kB`;
+    q('[data-ix-recovery]').textContent = `${num(s.recovery, 1)} s`;
+    q('[data-ix-lost]').textContent = `${num(s.lost / 1000, 1)} kB`;
+    const fill = Math.min(s.backlog / ACQ.queue, 1);
+    const gauge = q('[data-ix-gauge]');
+    gauge.style.setProperty('--w', `${fill * 100}%`);
+    gauge.style.setProperty('--ix-c', s.lost ? 'var(--ix-red)' : fill > 0.75 ? 'var(--ix-amber)' : 'var(--ix-teal)');
+    status.style.setProperty('--ix-c', s.lost ? 'var(--ix-red)' : 'var(--ix-teal)');
+    status.innerHTML = s.lost
+      ? `<b>Samples lost.</b> The queue overflows and ${num(s.lost / 1000, 1)} kB of vibration data are gone. The window must be marked incomplete, not analysed.`
+      : sec === 0
+        ? '<b>No stall.</b> Writes keep up with acquisition.'
+        : `<b>Nothing lost, yet.</b> The queue holds the backlog and needs ${num(s.recovery, 1)} s to drain. Another stall in that time could still overflow it.`;
+  };
+  slider.addEventListener('input', render);
+  render();
+  reveal(fig);
+}
+
+const SETUP = { loadshare, freshness, bottleneck: bottleneckFig, warning, buffer, gearbox, thermal: thermalFig, resonance: resonanceFig, beltload, drivemargin, loop, alias, encoder, transport: transportFig, stall };
 
 if (typeof document !== 'undefined') {
   document.querySelectorAll('[data-ix-anim]').forEach(animated);
