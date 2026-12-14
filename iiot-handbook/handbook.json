@@ -5,12 +5,12 @@
     "subtitle": "Foundations of intelligent industrial systems",
     "code": "IIOT-CH",
     "indexTagline": "Understand intelligent industrial systems",
-    "description": "Industrial automation, connected equipment, operational data and engineering judgment, taught through one worked conveyor case with interactive figures.",
-    "intro": "Follow a three-drive conveyor from local automation to industrial observation, diagnosis and operational value. Learn what intelligent industrial systems are, why organizations need them, and how trustworthy data, context and clear responsibilities lead to better decisions about physical equipment.",
+    "description": "Industrial automation, connected equipment, operational data and the physics of machinery, taught through one worked conveyor case with interactive figures.",
+    "intro": "Follow a three-drive conveyor from local automation to industrial observation, diagnosis and operational value. Learn what intelligent industrial systems are, why organizations need them, and how the machinery they observe actually works, so that trustworthy data, context and clear responsibilities lead to better decisions about physical equipment.",
     "version": "1.0.0",
     "baseUrl": "https://ghassan-alhamoud.com/iiot-handbook/",
     "educationalLevel": "Beginner",
-    "courseWorkload": "PT1H10M",
+    "courseWorkload": "PT1H45M",
     "author": {
       "name": "Ghassan Alhamoud",
       "url": "https://ghassan-alhamoud.com/"
@@ -54,9 +54,31 @@
         ],
         "relatedPatterns": [],
         "publishedAt": "2026-12-08",
-        "lastModified": "2026-12-08",
+        "lastModified": "2026-12-14",
         "outcome": "you can explain the operational understanding gap, judge when more intelligence is justified, and trace how a technical capability becomes operational value.",
         "prerequisiteText": "Chapter 1 of this handbook. No experience in maintenance, production management or industrial economics required."
+      },
+      {
+        "id": 3,
+        "slug": "how-does-the-physical-world-actually-work",
+        "title": "How Does the Physical World They Interact With Actually Work?",
+        "shortTitle": "How the Physical World Works",
+        "subtitle": "What do motors, gearboxes, bearings, conveyors, pumps, heat and vibration actually do, and why does it matter to the software that observes them?",
+        "description": "Energy, force, torque and power; motors, gearboxes, bearings, conveyors, pumps, heat and vibration; degradation and failure, all applied to the three-drive conveyor with interactive physical models.",
+        "status": "published",
+        "editorialStatus": "Foundations of Industrial Systems",
+        "difficulty": "beginner",
+        "readingTime": "30–35 min",
+        "file": "chapter-03-how-does-the-physical-world-actually-work.md",
+        "ogImage": "/images/og-default.webp",
+        "prerequisites": [
+          "why-do-we-need-intelligent-industrial-systems"
+        ],
+        "relatedPatterns": [],
+        "publishedAt": "2026-12-14",
+        "lastModified": "2026-12-14",
+        "outcome": "you can explain how common industrial machinery converts energy and degrades, read measurements as consequences of physical processes, and keep competing physical explanations open.",
+        "prerequisiteText": "Chapters 1 and 2 of this handbook. No mechanical or electrical engineering background required."
       }
     ],
     "requiredSections": [

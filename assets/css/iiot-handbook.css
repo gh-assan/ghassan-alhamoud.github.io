@@ -280,8 +280,8 @@
 .ix-timeline.ix-3 { --ix-cols: 3; }
 .ix-timeline.ix-5 { --ix-cols: 5; }
 @container (max-width: 46rem) { .handbook-body .ix-timeline.ix-5 { --ix-cols: 3; } }
-@container (max-width: 34rem) { .handbook-body .ix-timeline { --ix-cols: 2; } .handbook-body .ix-timeline.ix-3 { --ix-cols: 1; } }
-@container (max-width: 24rem) { .handbook-body .ix-timeline { --ix-cols: 1; } }
+@container (max-width: 34rem) { .handbook-body .ix-timeline, .handbook-body .ix-timeline.ix-5 { --ix-cols: 2; } .handbook-body .ix-timeline.ix-3 { --ix-cols: 1; } }
+@container (max-width: 24rem) { .handbook-body .ix-timeline, .handbook-body .ix-timeline.ix-5 { --ix-cols: 1; } }
 
 /* ----- Inline SVG figures ----- */
 .ix-svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -393,7 +393,8 @@
 .ix-bars > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-height: 0; }
 .ix-bars .ix-bar { flex: none; }
 .ix-bars .ix-bar { width: min(4.5rem, 80%); height: var(--h, 0%); border-radius: 0.4rem 0.4rem 0 0; background: var(--ix-c, var(--ix-teal)); transition: height 0.45s cubic-bezier(0.33, 1, 0.68, 1), background-color 0.3s; }
-.ix-bars .ix-val { font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 0.3rem; color: var(--ix-ink); }
+.ix-bars .ix-val { font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 0.3rem; color: var(--ix-ink); white-space: nowrap; }
+@container (max-width: 30rem) { .ix-bars .ix-val { font-size: 0.85rem; } }
 .ix-bars-labels { display: grid; grid-template-columns: repeat(var(--ix-cols, 3), minmax(0, 1fr)); gap: 1rem; margin-top: 0.4rem; text-align: center; font-size: 0.85rem; color: var(--ix-sub); }
 .ix-limit { position: absolute; left: 0; right: 0; bottom: var(--at, 75%); border-top: 2px dashed var(--ix-amber); }
 .ix-limit > span { position: absolute; right: 0; bottom: 0.2rem; font-size: 0.75rem; color: var(--ix-amber); font-weight: 700; background: var(--bg-secondary); padding-inline: 0.25rem; }
@@ -462,6 +463,13 @@
 .ix-anim .ix-belt-load { animation: ix-belt 2.4s linear infinite; }
 .ix-anim .ix-spin { transform-box: fill-box; transform-origin: center; animation: ix-spin 1.6s linear infinite; }
 .ix-anim .ix-throb { animation: ix-throb 1.8s ease-in-out infinite; }
+/* Chapter 3: counter-rotating gears, moving belts and travelling waveforms */
+@keyframes ix-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes ix-beltmove { to { stroke-dashoffset: 44; } }
+@keyframes ix-wave { to { transform: translateX(var(--ix-shift, -40px)); } }
+.ix-anim .ix-spin-rev { transform-box: fill-box; transform-origin: center; animation: ix-spin-rev 8s linear infinite; }
+.ix-anim .ix-beltmove { animation: ix-beltmove 0.4s linear infinite; }
+.ix-anim .ix-wave { animation: ix-wave 1.6s linear infinite; }
 .ix-anim .ix-drain { transform-box: fill-box; transform-origin: bottom; animation: ix-drain 7s ease-in infinite alternate; }
 
 /* Sequence diagram: request travels, execution appears, acknowledgement is lost */
