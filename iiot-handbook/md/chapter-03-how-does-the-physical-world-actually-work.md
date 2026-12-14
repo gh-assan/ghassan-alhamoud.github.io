@@ -1008,7 +1008,7 @@ The conveyor showed what this buys. Three drives share one belt carrying 2.5 ton
 
 We now have three foundations: [what intelligent industrial systems are](chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html), [why organizations need them](chapter-02-why-do-we-need-intelligent-industrial-systems.html), and how the physical world they interact with works.
 
-One link is missing. How does a temperature become an electrical signal? How does vibration become a digital recording, rotation a speed measurement, and a digital decision a physical action? **Chapter 4 — Sensors, Actuators and Embedded Systems** covers the interface between physical reality and digital information: measurement principles, signal chains, actuators and the embedded devices that connect them.
+One link is missing. How does a temperature become an electrical signal? How does vibration become a digital recording, rotation a speed measurement, and a digital decision a physical action? **[Chapter 4 — Sensors, Actuators and Embedded Systems](chapter-04-sensors-actuators-and-embedded-systems.html)** covers the interface between physical reality and digital information: measurement principles, signal chains, actuators and the embedded devices that connect them.
 
 ## Frequently Asked Questions
 
