@@ -1153,7 +1153,7 @@ The conveyor showed the mechanism. A stable 60 kW total hid a failing drive; the
 
 When a system receives a temperature, what physical process produced it? When motor current changes, what does that say about mechanical work? When a vibration pattern shifts, which mechanisms could explain it? When it evaluates an operation, how does it know what the machinery can physically do?
 
-Software engineering alone cannot answer these. **Chapter 3 — How Does the Physical World They Interact With Actually Work?** returns to machinery, energy, material movement, motors, gearboxes, bearings, conveyors, pumps, thermal behavior and degradation. The goal is not to turn software engineers into mechanical engineers, but to give them enough physical understanding to build software that reasons meaningfully about the real world.
+Software engineering alone cannot answer these. **[Chapter 3 — How Does the Physical World They Interact With Actually Work?](chapter-03-how-does-the-physical-world-actually-work.html)** returns to machinery, energy, material movement, motors, gearboxes, bearings, conveyors, pumps, thermal behavior and degradation. The goal is not to turn software engineers into mechanical engineers, but to give them enough physical understanding to build software that reasons meaningfully about the real world.
 
 ## Frequently Asked Questions
 
