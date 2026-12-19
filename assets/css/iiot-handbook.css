@@ -203,7 +203,7 @@
 
 .ix-cols { display: grid; grid-template-columns: repeat(var(--ix-cols, 3), minmax(0, 1fr)); gap: 0.9rem; }
 .ix-cols.ix-2 { --ix-cols: 2; }
-@container (max-width: 36rem) { .ix-cols { --ix-cols: 1; } }
+@container (max-width: 36rem) { .ix-cols, .ix-cols.ix-2 { --ix-cols: 1; } }
 .ix-col > .ix-head { text-align: center; }
 .ix-list { display: grid; gap: 0.45rem; margin: 0; padding: 0; }
 .ix-list > li { list-style: none; margin: 0; padding: 0.45rem 0.6rem; border-radius: 0.4rem; background: color-mix(in srgb, var(--ix-c, var(--ix-line)) 14%, var(--ix-paper)); text-align: center; font-size: 0.9rem; color: var(--ix-ink); }
@@ -322,6 +322,22 @@
 .ix-svg .material { fill: #a8865a; }
 [data-theme="nature"] .ix-svg .material { fill: #96764b; }
 
+/* Wide drawings on phones: the script keeps them readable and lets them scroll sideways. */
+.ix-pan { overflow-x: auto; padding-block: 0.25rem; }
+.ix-pan-hint { margin: 0.4rem 0 0; text-align: center; font-size: 0.8rem; color: var(--ix-sub); }
+.ix-pan-hint[hidden] { display: none; }
+@container (max-width: 26rem) {
+  .ix-fig[data-ix] .ix-svg text { font-size: 20px; }
+  .ix-fig[data-ix] .ix-svg :is(.t-s, .t-xs) { font-size: 18px; }
+  .ix-fig[data-ix] .ix-svg.ix-compact :is(.t-s, .t-xs) { font-size: 13px; }
+}
+@container (max-width: 22rem) {
+  .handbook-body .ix-grid.ix-pair { --ix-cols: 2; gap: 0.5rem; }
+  .ix-pair > .ix-readout { padding: 0.6rem 0.65rem; }
+  .ix-pair > .ix-readout > .ix-v { font-size: 1.2rem; }
+  .ix-pair > .ix-readout > .ix-k { letter-spacing: 0.04em; }
+}
+.ix-svg.ix-compact { max-width: 26rem; margin-inline: auto; }
 .ix-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.2rem; margin: 0.75rem 0 0; padding: 0; font-size: 0.85rem; color: var(--ix-sub); }
 .ix-legend > li { list-style: none; margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; }
 .ix-legend > li::before { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--ix-c, var(--ix-line)); }
@@ -472,6 +488,23 @@
 .ix-anim .ix-wave { animation: ix-wave 1.6s linear infinite; }
 .ix-anim .ix-drain { transform-box: fill-box; transform-origin: bottom; animation: ix-drain 7s ease-in infinite alternate; }
 
+/* Chapter 4: an extending cylinder and two memory blocks taking turns */
+@keyframes ix-stroke { 0%, 12% { transform: translateX(0); } 45%, 100% { transform: translateX(60px); } }
+@keyframes ix-after-stroke { 0%, 45% { opacity: 0; } 55%, 100% { opacity: 1; } }
+@keyframes ix-buf-fill { 0% { transform: scaleX(0); } 50% { transform: scaleX(1); } 50.1%, 100% { transform: scaleX(0); } }
+@keyframes ix-buf-drain { 0%, 50% { transform: scaleX(0); } 50.1% { transform: scaleX(1); } 82%, 100% { transform: scaleX(0); } }
+@keyframes ix-buf-filling { 0%, 50% { opacity: 1; } 50.1%, 100% { opacity: 0; } }
+@keyframes ix-buf-working { 0%, 50% { opacity: 0; } 50.1%, 82% { opacity: 1; } 82.1%, 100% { opacity: 0; } }
+.ix-stroke { transform: translateX(60px); }
+.ix-buf-fill, .ix-buf-drain { transform-box: fill-box; transform-origin: left; transform: scaleX(var(--s, 0)); }
+.ix-buf-filling, .ix-buf-working { opacity: var(--o, 0); }
+.ix-anim .ix-stroke { animation: ix-stroke 5s ease-in-out infinite; }
+.ix-anim .ix-after-stroke { animation: ix-after-stroke 5s ease-in-out infinite; }
+.ix-anim .ix-buf-fill { animation: ix-buf-fill 7s linear infinite; }
+.ix-anim .ix-buf-drain { animation: ix-buf-drain 7s linear infinite; }
+.ix-anim .ix-buf-filling { animation: ix-buf-filling 7s linear infinite; }
+.ix-anim .ix-buf-working { animation: ix-buf-working 7s linear infinite; }
+.ix-anim .ix-buf-b > * { animation-delay: -3.5s; }
 /* Sequence diagram: request travels, execution appears, acknowledgement is lost */
 @keyframes ix-seq-req { 0% { stroke-dashoffset: var(--ix-len, 320); } 18%, 100% { stroke-dashoffset: 0; } }
 @keyframes ix-seq-exec { 0%, 20% { opacity: 0; } 28%, 100% { opacity: 1; } }

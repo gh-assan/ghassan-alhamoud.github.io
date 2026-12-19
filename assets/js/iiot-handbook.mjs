@@ -85,6 +85,14 @@ export function loopBudget(supplyV, mA, { receiverOhm, cableOhm, deviceV } = LOO
   return { receiverV: receiverOhm * mA / 1000, required, margin: supplyV - required, ok: supplyV >= required };
 }
 
+// What the loop really delivers when the supply is too low, and what a 1–5 V receiver that clips at 5 V then reports.
+export function loopReading(supplyV, wantedmA, { receiverOhm, cableOhm, deviceV } = LOOP) {
+  const limit = Math.max(0, (supplyV - deviceV) / (receiverOhm + cableOhm) * 1000);
+  const mA = Math.min(wantedmA, limit);
+  const volts = Math.min(receiverOhm * mA / 1000, 5);
+  return { mA, limited: wantedmA > limit, clipped: receiverOhm * mA / 1000 > 5, reading: (volts - 1) / 4 * 100 };
+}
+
 // Frequency that a sampled cosine appears to have.
 export function aliasFrequency(f, fs) {
   return Math.abs(f - fs * Math.round(f / fs));
@@ -124,6 +132,21 @@ export function transport(t, { length = 60, speed = 2, before = 300, after = 200
     inlet: after,
     discharge: front >= length ? after : before,
   };
+}
+
+// Control valve: positions in percent open. A sticking stem waits for a large enough gap, then jumps too far.
+// A loose plug stays where it was while the stem keeps following the command.
+export const VALVE = { band: 12, overshoot: 4 };
+export function valveMove({ stem, plug }, command, fault = 'healthy') {
+  let next = command;
+  if (fault === 'sticking') {
+    const gap = command - stem;
+    next = Math.abs(gap) < VALVE.band ? stem : Math.min(100, Math.max(0, command + Math.sign(gap) * VALVE.overshoot));
+  }
+  return { stem: next, plug: fault === 'loose' ? plug : next };
+}
+export function valveFlow(plug) {
+  return Math.round(100 * (plug / 100) ** 1.6); // illustrative: flow is not proportional to opening
 }
 
 const fmtAge = s => (s < 60 ? `${Math.floor(s)} s` : s < 3600 ? `${Math.floor(s / 60)} min` : `${(s / 3600).toFixed(1)} h`);
@@ -457,27 +480,35 @@ function loop(fig) {
   const q = sel => fig.querySelector(sel);
   const render = () => {
     const t = Number(temp.value);
-    const s = Number(supply.value);
+    const v = Number(supply.value);
     const fault = diag.getAttribute('aria-pressed') === 'true';
-    const mA = fault ? 22 : loopCurrent(t);
-    const b = loopBudget(s, mA);
+    const wanted = fault ? 22 : loopCurrent(t);
+    const b = loopBudget(v, wanted);
+    const got = loopReading(v, wanted);
+    const shown = Math.round(got.reading);
     setOut(temp, `${t} °C`);
-    setOut(supply, `${s.toFixed(1)} V`);
-    q('[data-ix-temp]').textContent = fault ? 'Fault signal' : `${t} °C`;
-    q('[data-ix-ma]').textContent = `${mA.toFixed(1)} mA`;
-    q('[data-ix-rv]').textContent = `${b.receiverV.toFixed(2)} V`;
-    q('[data-ix-margin]').textContent = `${b.margin >= 0 ? '+' : '−'}${Math.abs(b.margin).toFixed(2)} V`;
-    q('[data-ix-margin]').closest('.ix-readout').style.setProperty('--ix-c', b.ok ? 'var(--ix-teal)' : 'var(--ix-red)');
+    setOut(supply, `${v.toFixed(1)} V`);
+    temp.disabled = fault;
+    q('[data-ix-temp]').textContent = fault ? 'Sensor fault' : `${t} °C`;
+    q('[data-ix-ma]').textContent = `${got.mA.toFixed(1)} mA`;
+    q('[data-ix-reads]').textContent = `${shown} °C`;
+    q('[data-ix-margin]').textContent = got.limited ? `${Math.abs(b.margin).toFixed(1)} V short` : `${b.margin.toFixed(1)} V`;
+    const tone = got.limited ? 'var(--ix-red)' : got.clipped ? 'var(--ix-amber)' : 'var(--ix-teal)';
+    ['reads', 'margin'].forEach(k => q(`[data-ix-${k}]`).closest('.ix-readout').style.setProperty('--ix-c', tone));
     q('[data-ix-drop]').style.setProperty('--w', `${(b.required - LOOP.deviceV) / 26 * 100}%`);
-    q('[data-ix-supply]').style.setProperty('--at', `${s / 26 * 100}%`);
-    let text = b.ok
-      ? `<b>Enough voltage.</b> The loop can drive ${mA.toFixed(1)} mA with ${b.margin.toFixed(2)} V to spare.`
-      : `<b>Not enough voltage.</b> At ${mA.toFixed(1)} mA the loop needs ${b.required.toFixed(1)} V but the supply gives ${s.toFixed(1)} V. The current, and so the reading, cannot reach its true value.`;
-    if (b.receiverV > 5) text += ` The receiver sees ${b.receiverV.toFixed(2)} V, above a 0–5 V converter input: it clips before software sees the fault level.`;
-    status.style.setProperty('--ix-c', b.ok && b.receiverV <= 5 ? 'var(--ix-teal)' : b.ok ? 'var(--ix-amber)' : 'var(--ix-red)');
-    status.innerHTML = text;
+    q('[data-ix-supply]').style.setProperty('--at', `${v / 26 * 100}%`);
+    status.style.setProperty('--ix-c', tone);
+    if (fault) {
+      status.innerHTML = got.limited
+        ? `<b>The fault is hidden.</b> The transmitter asks for 22 mA, but this supply can only push ${got.mA.toFixed(1)} mA. The dashboard shows a believable ${shown} °C.`
+        : `<b>The fault is hidden another way.</b> The loop delivers 22 mA, but the receiver input stops at its upper limit. The dashboard shows ${shown} °C instead of a fault.`;
+    } else {
+      status.innerHTML = got.limited
+        ? `<b>The reading is too low.</b> The motor is at ${t} °C, but the supply can only push ${got.mA.toFixed(1)} mA of the ${wanted.toFixed(1)} mA needed. The dashboard stops at ${shown} °C.`
+        : `<b>Enough voltage.</b> The loop delivers the full ${wanted.toFixed(1)} mA, so the dashboard matches the motor.`;
+    }
   };
-  [temp, supply].forEach(s => s.addEventListener('input', render));
+  [temp, supply].forEach(el => el.addEventListener('input', render));
   diag.addEventListener('click', () => { diag.setAttribute('aria-pressed', String(diag.getAttribute('aria-pressed') !== 'true')); render(); });
   render();
   reveal(fig);
@@ -562,16 +593,16 @@ function transportFig(fig) {
   const slider = fig.querySelector('[data-ix-slider]');
   const status = fig.querySelector('[data-ix-status]');
   const q = sel => fig.querySelector(sel);
-  const pxPerM = 520 / 60;
+  const pxPerM = 300 / 60;
   const render = () => {
     const t = Number(slider.value);
     const s = transport(t);
-    const x = 60 + s.front * pxPerM;
+    const x = 20 + s.front * pxPerM;
     setOut(slider, `${t} s`);
     q('[data-ix-new]').setAttribute('width', (s.front * pxPerM).toFixed(1));
     q('[data-ix-old]').setAttribute('x', x.toFixed(1));
-    q('[data-ix-old]').setAttribute('width', (580 - x).toFixed(1));
-    q('[data-ix-front]').setAttribute('d', `M${x.toFixed(1)} 66V136`);
+    q('[data-ix-old]').setAttribute('width', (320 - x).toFixed(1));
+    q('[data-ix-front]').setAttribute('d', `M${x.toFixed(1)} 8V72`);
     q('[data-ix-t]').textContent = `${t} s`;
     q('[data-ix-dis]').textContent = `${s.discharge} t/h`;
     q('[data-ix-tonnes]').textContent = `${s.tonnes.toFixed(2)} t`;
@@ -599,6 +630,7 @@ function stall(fig) {
     q('[data-ix-backlog]').textContent = `${num(s.backlog / 1000, 1)} kB`;
     q('[data-ix-recovery]').textContent = `${num(s.recovery, 1)} s`;
     q('[data-ix-lost]').textContent = `${num(s.lost / 1000, 1)} kB`;
+    q('[data-ix-lost]').closest('.ix-readout').style.setProperty('--ix-c', s.lost ? 'var(--ix-red)' : 'var(--ix-teal)');
     const fill = Math.min(s.backlog / ACQ.queue, 1);
     const gauge = q('[data-ix-gauge]');
     gauge.style.setProperty('--w', `${fill * 100}%`);
@@ -615,9 +647,84 @@ function stall(fig) {
   reveal(fig);
 }
 
-const SETUP = { loadshare, freshness, bottleneck: bottleneckFig, warning, buffer, gearbox, thermal: thermalFig, resonance: resonanceFig, beltload, drivemargin, loop, alias, encoder, transport: transportFig, stall };
+function valve(fig) {
+  const slider = fig.querySelector('[data-ix-slider]');
+  const faults = [...fig.querySelectorAll('[data-ix-fault]')];
+  const status = fig.querySelector('[data-ix-status]');
+  const q = sel => fig.querySelector(sel);
+  let fault = 'healthy';
+  let pos = { stem: Number(slider.value), plug: Number(slider.value) };
+  const render = () => {
+    const cmd = Number(slider.value);
+    pos = valveMove(pos, cmd, fault);
+    const flow = valveFlow(pos.plug);
+    setOut(slider, `${cmd}%`);
+    q('[data-ix-cmd]').textContent = `${cmd}%`;
+    q('[data-ix-stem]').textContent = `${pos.stem}%`;
+    q('[data-ix-flow]').textContent = `${flow}%`;
+    q('[data-ix-stem-g]').setAttribute('transform', `translate(0 ${(-pos.stem * 0.24).toFixed(1)})`);
+    q('[data-ix-plug-g]').setAttribute('transform', `translate(0 ${(-pos.plug * 0.24).toFixed(1)})`);
+    const stream = q('[data-ix-stream]');
+    stream.style.strokeWidth = `${(flow ? 2 + flow * 0.08 : 0).toFixed(1)}px`;
+    stream.style.opacity = flow ? 1 : 0;
+    const stemOff = Math.abs(pos.stem - cmd);
+    const plugOff = Math.abs(pos.plug - pos.stem);
+    q('[data-ix-stem]').closest('.ix-readout').style.setProperty('--ix-c', stemOff ? 'var(--ix-amber)' : 'var(--ix-teal)');
+    q('[data-ix-flow]').closest('.ix-readout').style.setProperty('--ix-c', plugOff ? 'var(--ix-red)' : 'var(--ix-teal)');
+    status.style.setProperty('--ix-c', plugOff ? 'var(--ix-red)' : stemOff ? 'var(--ix-amber)' : 'var(--ix-teal)');
+    if (fault === 'loose') {
+      status.innerHTML = plugOff
+        ? `<b>Position feedback says all is well.</b> The stem followed the command to ${pos.stem}%, but the plug stayed behind at ${pos.plug}%. Only the flow reveals it.`
+        : '<b>The plug has come loose from the stem.</b> Nothing looks wrong yet. Move the command and watch the flow.';
+    } else if (fault === 'sticking') {
+      status.innerHTML = stemOff
+        ? `<b>The stem does not match.</b> It was told ${cmd}% and sits at ${pos.stem}%. Small changes do nothing; a larger one makes it jump too far.`
+        : '<b>The stem now sticks.</b> Move the command in small steps and watch it wait, then jump.';
+    } else {
+      status.innerHTML = `<b>The valve follows the command.</b> Even so, ${cmd}% open gives ${flow}% flow here: position and flow are different quantities.`;
+    }
+  };
+  slider.addEventListener('input', render);
+  faults.forEach(b => b.addEventListener('click', () => {
+    fault = b.dataset.ixFault;
+    faults.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  render();
+  reveal(fig);
+}
+
+// Wide drawings shrink until their labels are unreadable on a phone.
+// Keep them near full size there and let the reader swipe sideways instead.
+function pannable(svg) {
+  const width = svg.viewBox.baseVal.width;
+  if (!width) return;
+  const pan = document.createElement('div');
+  pan.className = 'ix-pan';
+  const hint = document.createElement('p');
+  hint.className = 'ix-pan-hint';
+  hint.textContent = 'Swipe sideways to see the whole drawing';
+  hint.hidden = true;
+  const frame = document.createElement('div'); // one box, so it stays a single grid item
+  frame.style.minWidth = '0';
+  svg.replaceWith(frame);
+  pan.append(svg);
+  frame.append(pan, hint);
+  svg.style.minWidth = `${Math.round(width * 0.8)}px`;
+  const sync = () => {
+    const wide = pan.scrollWidth > pan.clientWidth + 1;
+    hint.hidden = !wide;
+    if (wide) { pan.tabIndex = 0; pan.setAttribute('role', 'group'); pan.setAttribute('aria-label', 'Drawing, scrolls sideways'); }
+    else { pan.removeAttribute('tabindex'); pan.removeAttribute('role'); pan.removeAttribute('aria-label'); }
+  };
+  if ('ResizeObserver' in globalThis) new ResizeObserver(sync).observe(pan);
+  sync();
+}
+
+const SETUP = { loadshare, freshness, bottleneck: bottleneckFig, warning, buffer, gearbox, thermal: thermalFig, resonance: resonanceFig, beltload, drivemargin, loop, alias, encoder, transport: transportFig, stall, valve };
 
 if (typeof document !== 'undefined') {
+  document.querySelectorAll('.ix-fig:not([data-ix]) .ix-svg').forEach(pannable);
   document.querySelectorAll('[data-ix-anim]').forEach(animated);
   document.querySelectorAll('[data-ix]').forEach(fig => SETUP[fig.dataset.ix]?.(fig));
 }

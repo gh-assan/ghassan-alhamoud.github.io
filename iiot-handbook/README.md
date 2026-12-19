@@ -16,7 +16,7 @@ The website editions keep the explanations, worked conveyor case and references,
 Figures are built from the `ix-` component system in `/assets/css/iiot-handbook.css` (HTML/CSS diagrams that reflow on narrow screens, plus inline SVG for charts and illustrations). They use theme tokens only, so they work in both site themes.
 
 - `data-ix-anim` marks an animated figure. `/assets/js/iiot-handbook.mjs` adds a pause button and pauses it while off-screen. Reduced-motion users see a static figure.
-- `data-ix="…"` marks an interactive figure (`loadshare`, `freshness`, `bottleneck`, `warning`, `buffer`, `gearbox`, `thermal`, `resonance`, `beltload`, `drivemargin`, `loop`, `encoder`, `alias`, `stall`, `transport`). A figure can be both animated and interactive, like the gearbox. Every interactive figure renders a meaningful default state without JavaScript; its controls (`.ix-live`) are revealed only when the script runs.
+- `data-ix="…"` marks an interactive figure (`loadshare`, `freshness`, `bottleneck`, `warning`, `buffer`, `gearbox`, `thermal`, `resonance`, `beltload`, `drivemargin`, `loop`, `encoder`, `alias`, `stall`, `transport`, `valve`). A figure can be both animated and interactive, like the gearbox. Every interactive figure renders a meaningful default state without JavaScript; its controls (`.ix-live`) are revealed only when the script runs.
 
 The renderer adds the module script only when a chapter contains one of these hooks.
 

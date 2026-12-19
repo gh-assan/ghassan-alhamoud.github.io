@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MORNING, aliasFrequency, aliasPlot, beltInventory, encoderSpeed, loopBudget, loopCurrent, storageStall, transport, velocityFromAcceleration, bottleneck, bufferOutcome, driveShare, freshnessState, gearTrain, loadShare, mechanicalPower, resonance, responseWindow, thermalResponse } from '../assets/js/iiot-handbook.mjs';
+import { MORNING, aliasFrequency, aliasPlot, beltInventory, encoderSpeed, loopBudget, loopCurrent, loopReading, storageStall, transport, valveFlow, valveMove, velocityFromAcceleration, bottleneck, bufferOutcome, driveShare, freshnessState, gearTrain, loadShare, mechanicalPower, resonance, responseWindow, thermalResponse } from '../assets/js/iiot-handbook.mjs';
 
 const chapters = {
   1: 'chapter-01-from-industrial-automation-to-intelligent-industrial-systems',
@@ -71,7 +71,7 @@ for (const n of [1, 2, 3, 4]) {
 }
 
 test('every interactive figure is wired and works without JavaScript', () => {
-  const hooks = { 1: ['loadshare', 'freshness'], 2: ['warning', 'bottleneck', 'buffer'], 3: ['gearbox', 'thermal', 'resonance', 'beltload', 'drivemargin'], 4: ['loop', 'encoder', 'alias', 'stall', 'transport'] };
+  const hooks = { 1: ['loadshare', 'freshness'], 2: ['warning', 'bottleneck', 'buffer'], 3: ['gearbox', 'thermal', 'resonance', 'beltload', 'drivemargin'], 4: ['loop', 'encoder', 'alias', 'stall', 'transport', 'valve'] };
   for (const [n, keys] of Object.entries(hooks)) {
     const html = page(n);
     for (const key of keys) {
@@ -128,6 +128,18 @@ test('chapter 4: measurement models reproduce the numbers quoted in the text', (
   assert.ok(mid.ok);
   assert.equal(loopBudget(21.6, 20).ok, false, 'the loop fails at full scale on a low supply');
   assert.equal(loopBudget(21.6, 22).receiverV.toFixed(1), '5.5');
+  assert.equal(Math.round(loopReading(21.6, loopCurrent(78)).reading), 78);
+  const short = loopReading(21.6, loopCurrent(100));
+  assert.ok(short.limited && short.mA < 20 && short.reading < 100, 'a weak supply makes a hot motor read low');
+  assert.equal(loopReading(21.6, 22).mA, short.mA, 'a fault signal cannot exceed what the supply can push');
+  assert.equal(loopReading(24, 22).clipped, true);
+  assert.equal(loopReading(24, 22).reading, 100);
+  const half = { stem: 50, plug: 50 };
+  assert.equal(valveFlow(50), 33);
+  assert.deepEqual(valveMove(half, 80), { stem: 80, plug: 80 });
+  assert.deepEqual(valveMove(half, 58, 'sticking'), half, 'small changes do nothing');
+  assert.deepEqual(valveMove(half, 62, 'sticking'), { stem: 66, plug: 66 }, 'a larger change overshoots');
+  assert.deepEqual(valveMove(half, 90, 'loose'), { stem: 90, plug: 50 }, 'the stem moves, the plug does not');
   assert.equal(aliasFrequency(900, 1000), 100);
   assert.equal(aliasFrequency(900, 6400), 900);
   assert.equal(aliasFrequency(5500, 6400), 900);
