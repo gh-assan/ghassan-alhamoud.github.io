@@ -13,7 +13,7 @@ A second temperature probe would check the first. An airflow sensor would test t
 Every measurement travels the same path.
 
 <figure class="ix-fig ix-anim" data-ix-anim>
-<ol class="ix-row ix-seq" style="--ix-dur: 7s">
+<ol class="ix-row ix-snake ix-seq" style="--ix-dur: 7s">
 <li class="ix-node ix-amber"><b>Physical quantity</b><span>Heat, motion, force</span></li>
 <li class="ix-node"><b>Sensor</b><span>Turns it into an electrical effect</span></li>
 <li class="ix-node"><b>Conditioning</b><span>Wiring, amplifying, filtering</span></li>

@@ -159,6 +159,20 @@
   .ix-row > * + *::before { top: -1.4rem; left: 50%; width: 0; height: 1.05rem; translate: -50% 0; border-top: 0; border-left: 2px solid var(--ix-line); }
   .ix-row > * + *::after { top: -0.55rem; left: 50%; translate: -50% 0; border: 0.32rem solid transparent; border-top: 0.42rem solid var(--ix-line); border-bottom: 0; }
 }
+@container (min-width: 36.01rem) {
+  /* Five boxes in one row: tighter, so long words stay inside their box */
+  .ix-row:not(.ix-snake):has(> :nth-child(5)) > * { padding-inline: 0.4rem; }
+  .ix-row:not(.ix-snake):has(> :nth-child(5)) > * > b { font-size: 0.9rem; }
+  /* Six boxes: three to the right, down, then three back to the left */
+  .handbook-body .ix-row.ix-snake { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ix-snake > :nth-child(4) { grid-area: 2 / 3; }
+  .ix-snake > :nth-child(5) { grid-area: 2 / 2; }
+  .ix-snake > :nth-child(6) { grid-area: 2 / 1; }
+  .ix-snake > :nth-child(4)::before { top: -1.45rem; left: 50%; width: 0; height: 1.1rem; translate: -50% 0; border-top: 0; border-left: 2px solid var(--ix-line); }
+  .ix-snake > :nth-child(4)::after { top: -0.6rem; left: 50%; translate: -50% 0; border: 0.32rem solid transparent; border-top: 0.42rem solid var(--ix-line); border-bottom: 0; }
+  .ix-snake > :nth-child(n + 5)::before { left: auto; right: -1.45rem; }
+  .ix-snake > :nth-child(n + 5)::after { left: auto; right: -0.6rem; border: 0.32rem solid transparent; border-right: 0.42rem solid var(--ix-line); border-left: 0; }
+}
 
 /* ----- Grids, columns and nested boundaries ----- */
 .handbook-body .ix-grid {
@@ -447,6 +461,7 @@
 .ix-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; margin: 0.4rem 0; }
 .ix-chips > .ix-chip { min-width: 2.4rem; justify-content: center; font-weight: 700; }
 .ix-cols.ix-pairs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.4rem; row-gap: 0.5rem; }
+@container (max-width: 24rem) { .ix-pairs > .ix-node { padding-inline: 0.35rem; font-size: 0.85rem; hyphens: auto; overflow-wrap: anywhere; } }
 .ix-pairs > :nth-child(odd) { position: relative; }
 .ix-pairs > :nth-child(odd)::after { content: "→"; position: absolute; right: -1.75rem; top: 50%; translate: 0 -50%; color: var(--ix-line); font-weight: 700; }
 
