@@ -427,7 +427,7 @@ function beltload(fig) {
     const heavier = ratio > 1.05;
     status.style.setProperty('--ix-c', heavier ? 'var(--ix-amber)' : 'var(--ix-teal)');
     status.innerHTML = heavier
-      ? `<b>${ratio.toFixed(1)}× the nominal load per metre.</b> The arithmetic is consistent; whether the belt can carry it depends on width, density and allowable loading.`
+      ? `<b>${ratio.toFixed(1)}× the nominal load per meter.</b> The arithmetic is consistent; whether the belt can carry it depends on width, density and allowable loading.`
       : '<b>At or below nominal loading.</b> The arithmetic is consistent; whether the belt can carry this load is a separate question.';
   };
   [speed, feed].forEach(s => s.addEventListener('input', render));
@@ -504,8 +504,8 @@ function loop(fig) {
         : `<b>The fault is hidden another way.</b> The loop delivers 22 mA, but the receiver input stops at its upper limit. The dashboard shows ${shown} °C instead of a fault.`;
     } else {
       status.innerHTML = got.limited
-        ? `<b>The reading is too low.</b> The motor is at ${t} °C, but the supply can only push ${got.mA.toFixed(1)} mA of the ${wanted.toFixed(1)} mA needed. The dashboard stops at ${shown} °C.`
-        : `<b>Enough voltage.</b> The loop delivers the full ${wanted.toFixed(1)} mA, so the dashboard matches the motor.`;
+        ? `<b>The reading is too low.</b> The bearing is at ${t} °C, but the supply can only push ${got.mA.toFixed(1)} mA of the ${wanted.toFixed(1)} mA needed. The dashboard stops at ${shown} °C.`
+        : `<b>Enough voltage.</b> The loop delivers the full ${wanted.toFixed(1)} mA, so the dashboard matches the bearing.`;
     }
   };
   [temp, supply].forEach(el => el.addEventListener('input', render));
@@ -637,7 +637,7 @@ function stall(fig) {
     gauge.style.setProperty('--ix-c', s.lost ? 'var(--ix-red)' : fill > 0.75 ? 'var(--ix-amber)' : 'var(--ix-teal)');
     status.style.setProperty('--ix-c', s.lost ? 'var(--ix-red)' : 'var(--ix-teal)');
     status.innerHTML = s.lost
-      ? `<b>Samples lost.</b> The queue overflows and ${num(s.lost / 1000, 1)} kB of vibration data are gone. The window must be marked incomplete, not analysed.`
+      ? `<b>Samples lost.</b> The queue overflows and ${num(s.lost / 1000, 1)} kB of vibration data are gone. The window must be marked incomplete, not analyzed.`
       : sec === 0
         ? '<b>No stall.</b> Writes keep up with acquisition.'
         : `<b>Nothing lost, yet.</b> The queue holds the backlog and needs ${num(s.recovery, 1)} s to drain. Another stall in that time could still overflow it.`;
@@ -712,7 +712,8 @@ function pannable(svg) {
   frame.append(pan, hint);
   svg.style.minWidth = `${Math.round(width * 0.8)}px`;
   const sync = () => {
-    const wide = pan.scrollWidth > pan.clientWidth + 1;
+    const wide = svg.getBoundingClientRect().width > pan.clientWidth + 1;
+    pan.classList.toggle('ix-wide', wide); // only then clip: labels may sit slightly outside the frame
     hint.hidden = !wide;
     if (wide) { pan.tabIndex = 0; pan.setAttribute('role', 'group'); pan.setAttribute('aria-label', 'Drawing, scrolls sideways'); }
     else { pan.removeAttribute('tabindex'); pan.removeAttribute('role'); pan.removeAttribute('aria-label'); }

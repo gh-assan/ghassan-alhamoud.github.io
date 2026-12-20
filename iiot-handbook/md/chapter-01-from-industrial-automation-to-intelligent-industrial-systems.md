@@ -527,7 +527,7 @@ So applications should keep the provenance of observations, keep conclusions att
 <figure class="ix-fig">
 <svg class="ix-svg ix-narrow" viewBox="0 0 600 330" role="img" aria-labelledby="f117t">
 <title id="f117t">Asset hierarchy: Plant 01 contains Conveyor 01, which contains Drives 01 to 03. Drive 02 contains Motor 02 and Gearbox 02; the motor carries current and temperature sensors and the gearbox a vibration sensor.</title>
-<path d="M300 52v26M300 122v12H95v14M300 134v14M300 134h205v14M300 192v12H195v14M300 204h105v14M195 262v12H95v14M195 274h105v14M405 262v26" class="ln"/>
+<path d="M300 52v26M300 122v12H95v14M300 134v14M300 134h205v14M300 192v12H195v14M300 204h105v14M195 262v12H95v14M195 274h105v14M405 262v12h100v14" class="ln"/>
 <rect x="210" y="8" width="180" height="44" rx="8" class="box"/><text x="300" y="36" text-anchor="middle">Plant 01</text>
 <rect x="210" y="78" width="180" height="44" rx="8" class="box"/><text x="300" y="106" text-anchor="middle">Conveyor 01</text>
 <rect x="10" y="148" width="170" height="44" rx="8" class="box"/><text x="95" y="176" text-anchor="middle">Drive 01</text>
@@ -642,7 +642,7 @@ ISA-95 addresses the integration of enterprise and manufacturing-control systems
 The Reference Architecture Model Industrie 4.0, published by DIN in 2016 as DIN SPEC 91345 [12], describes an asset along three axes at once: its architecture layers, its place in the hierarchy of a plant, and its position in its lifecycle.
 
 <figure class="ix-fig">
-<svg class="ix-svg" viewBox="0 0 640 480" role="img" aria-labelledby="f122t">
+<svg class="ix-svg" viewBox="-20 0 660 480" role="img" aria-labelledby="f122t">
 <title id="f122t">RAMI 4.0 drawn as a cube. The vertical axis has six layers: Asset, Integration, Communication, Information, Functional and Business. The left axis is the life cycle and value stream, from type to instance. The right axis is the hierarchy, from product and field device up to enterprise and connected world.</title>
 <path d="M320 190 110 120 330 45 540 115z" class="box" style="fill: color-mix(in srgb, var(--ix-line) 8%, var(--ix-paper))"/>
 <path d="M320 390 540 315 540 115 320 190z" class="box" style="fill: color-mix(in srgb, var(--ix-line) 12%, var(--ix-paper))"/>

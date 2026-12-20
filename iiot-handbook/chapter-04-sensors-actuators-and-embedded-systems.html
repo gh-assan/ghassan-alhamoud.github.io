@@ -376,24 +376,24 @@
 </figure>
 
 <h3 id="the-420-ma-current-loop">The 4–20 mA current loop</h3>
-<p>Factories often send a measurement as an electrical current. A transmitter near the sensor sets the current between 4 and 20 mA. For our probe, 4 mA means 0 °C and 20 mA means 100 °C. A current is not lost along a long cable the way a voltage can be, and a value near 0 mA means a broken wire rather than a cold motor [6].</p>
-<p>There is one condition. The loop must have <strong>enough supply voltage</strong> to push the current through everything in its path: the transmitter, any safety barrier, the cable and the receiver. The higher the current, the more voltage it needs. So a loop can work fine in the middle of its range and fail near the top—exactly where the motor is hottest.</p>
+<p>Factories often send a measurement as an electrical current. A transmitter near the sensor sets the current between 4 and 20 mA. For our probe, 4 mA means 0 °C and 20 mA means 100 °C. A current is not lost along a long cable the way a voltage can be, and a value near 0 mA means a broken wire rather than a cold bearing [6].</p>
+<p>There is one condition. The loop must have <strong>enough supply voltage</strong> to push the current through everything in its path: the transmitter, any safety barrier, the cable and the receiver. The higher the current, the more voltage it needs. So a loop can work fine in the middle of its range and fail near the top—exactly where the bearing is hottest.</p>
 <figure class="ix-fig" data-ix="loop">
 <p class="ix-title">Current loop explorer · 0–100 °C sent as 4–20 mA</p>
 <div class="ix-grid ix-pair">
-<div class="ix-readout"><span class="ix-k">Motor is at</span><span class="ix-v" data-ix-temp>78 °C</span></div>
+<div class="ix-readout"><span class="ix-k">Bearing is at</span><span class="ix-v" data-ix-temp>78 °C</span></div>
 <div class="ix-readout"><span class="ix-k">Loop current</span><span class="ix-v" data-ix-ma>16.5 mA</span></div>
 <div class="ix-readout" style="--ix-c: var(--ix-teal)"><span class="ix-k">Dashboard shows</span><span class="ix-v" data-ix-reads>78 °C</span></div>
 <div class="ix-readout" style="--ix-c: var(--ix-teal)"><span class="ix-k">Voltage to spare</span><span class="ix-v" data-ix-margin>0.8 V</span></div>
 </div>
 <div class="ix-track"><p>Voltage the loop needs, against the supply (dashed line)</p><div class="ix-lane"><span class="ix-seg" style="--w: 61.54%; --ix-c: var(--ix-violet)">Transmitter and barrier</span><span class="ix-seg" data-ix-drop style="--w: 18.38%; --ix-c: var(--ix-teal)">Wiring</span><span class="ix-mark" data-ix-supply style="--at: 83.08%"></span></div><div class="ix-scale"><span>0 V</span><span>13 V</span><span>26 V</span></div></div>
-<p class="ix-status" data-ix-status style="--ix-c: var(--ix-teal)"><b>Enough voltage.</b> The loop delivers the full 16.5 mA, so the dashboard matches the motor.</p>
+<p class="ix-status" data-ix-status style="--ix-c: var(--ix-teal)"><b>Enough voltage.</b> The loop delivers the full 16.5 mA, so the dashboard matches the bearing.</p>
 <div class="ix-controls ix-live" hidden>
-<label>Motor <input type="range" min="0" max="100" step="1" value="78" data-ix-temp-in aria-label="Motor temperature in degrees Celsius"> <output>78 °C</output></label>
+<label>Bearing <input type="range" min="0" max="100" step="1" value="78" data-ix-temp-in aria-label="Bearing temperature in degrees Celsius"> <output>78 °C</output></label>
 <label>Supply <input type="range" min="20" max="26" step="0.1" value="21.6" data-ix-supply-in aria-label="Loop supply voltage"> <output>21.6 V</output></label>
 <button type="button" class="ix-btn" data-ix-diag aria-pressed="false">Send fault signal · 22 mA</button>
 </div>
-<figcaption><b>Figure 4.8 — A loop that passes at mid-range can fail at the top.</b> Slide the motor to 100 °C on the weak 21.6 V supply: the dashboard stops short. Then send the fault signal and see it disguised as a normal temperature. Simplified model with illustrative values; a real transmitter may drop out instead, and real budgets use the manufacturers' worst-case figures.</figcaption>
+<figcaption><b>Figure 4.8 — A loop that passes at mid-range can fail at the top.</b> Slide the bearing to 100 °C on the weak 21.6 V supply: the dashboard stops short. Then send the fault signal and see it disguised as a normal temperature. Simplified model with illustrative values; a real transmitter may drop out instead, and real budgets use the manufacturers' worst-case figures.</figcaption>
 </figure>
 
 <p>Two lessons follow. The supply must cover every voltage drop around the loop [6], so test near full scale and at its lowest expected supply, not just at room conditions. And check the whole chain together: a transmitter may signal a fault with a current of 21 mA or more [7], and a weak supply or a receiver that stops at 20 mA can turn that fault into a believable temperature.</p>
@@ -532,7 +532,7 @@
 <div class="ix-node ix-plain ix-left"><b>Is the part the right way round?</b><span>Proximity sensors detect presence; a camera can check orientation.</span></div>
 <div class="ix-node ix-plain ix-left"><b>Is the motor current changing?</b><span>Current transformer, Hall sensor or drive value: each sees a different boundary.</span></div>
 <div class="ix-node ix-plain ix-left"><b>Is the oil degrading?</b><span>Particle, water or dielectric sensors each follow a different property.</span></div>
-<div class="ix-node ix-plain ix-left"><b>Is an air leak growing?</b><span>Ultrasonic sensing, checked against neighbouring noise.</span></div>
+<div class="ix-node ix-plain ix-left"><b>Is an air leak growing?</b><span>Ultrasonic sensing, checked against neighboring noise.</span></div>
 </div>
 <figcaption><b>Figure 4.15 — Start from the question, then pick the physics that answers it.</b></figcaption>
 </figure>
@@ -587,7 +587,7 @@
 <figcaption><b>Figure 4.18 — A two-second stall costs four seconds of recovery.</b> Push the stall past about three seconds and samples are lost. Illustrative sizes.</figcaption>
 </figure>
 
-<p>Make the queue visible: how full it is, whether it overflowed, and what the device does when it does. A window with missing samples should be marked incomplete, not analysed as if it were whole.</p>
+<p>Make the queue visible: how full it is, whether it overflowed, and what the device does when it does. A window with missing samples should be marked incomplete, not analyzed as if it were whole.</p>
 <h3 id="watchdogs-and-restarts">Watchdogs and restarts</h3>
 <p>A <strong>watchdog</strong> is a timer that resets the device if the software stops showing signs of progress [21]. Choose the progress that matters. A networking task can stay healthy while acquisition has quietly stopped.</p>
 <p>Restarts need care too. A short power dip can reset the processor while the sensor stays powered, still holding old samples and old settings.</p>
@@ -599,7 +599,7 @@
 <li class="ix-node ix-teal"><b>Start a new session</b><span>New boot identity, fresh sequence numbers</span></li>
 <li class="ix-node ix-violet"><b>Then report</b><span>Only fresh, complete observations</span></li>
 </ol>
-<figcaption><b>Figure 4.19 — A safe restart.</b> Record why the device reset, and test the behaviour with repeated interruptions. Many chips can report the cause of the last reset [22].</figcaption>
+<figcaption><b>Figure 4.19 — A safe restart.</b> Record why the device reset, and test the behavior with repeated interruptions. Many chips can report the cause of the last reset [22].</figcaption>
 </figure>
 
 <h3 id="out-of-the-lab-into-the-plant">Out of the lab, into the plant</h3>
@@ -812,7 +812,7 @@
 <p class="ix-title">Transport explorer · feed cut from 300 to 200 t/h at 0 s</p>
 <div class="ix-scale" style="font-size: .85rem"><span style="color: var(--ix-teal)">New, lighter loading</span><span>Old, heavier loading</span></div>
 <svg class="ix-svg" viewBox="0 0 340 76" role="img" aria-labelledby="f431t">
-<title id="f431t">A 60 metre belt moving left to right. Ten seconds after the feed cut, lighter new loading covers the first 20 metres while the heavier old loading still fills the rest and is still arriving at the discharge.</title>
+<title id="f431t">A 60 meter belt moving left to right. Ten seconds after the feed cut, lighter new loading covers the first 20 meters while the heavier old loading still fills the rest and is still arriving at the discharge.</title>
 <rect data-ix-new x="20" y="41.3" width="100" height="18.7" class="f-teal" style="fill-opacity: .45"/>
 <rect data-ix-old x="120" y="32" width="200" height="28" class="material"/>
 <path d="M20 61H320" stroke="var(--ix-ink)" stroke-width="2.5"/>
