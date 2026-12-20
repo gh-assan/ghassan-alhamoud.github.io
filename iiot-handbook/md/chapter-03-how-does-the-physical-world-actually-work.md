@@ -152,11 +152,11 @@ This explains an important observation. **Constant speed does not imply constant
 
 ### Torque
 
-Most industrial motors produce rotation. **Torque** is the turning effect of a force about an axis, measured in newton-metres (Nm): force multiplied by the lever length at which it acts.
+Most industrial motors produce rotation. **Torque** is the turning effect of a force about an axis, measured in newton-meters (Nm): force multiplied by the lever length at which it acts.
 
 <figure class="ix-fig">
 <svg class="ix-svg ix-narrow" viewBox="0 0 560 230" role="img" aria-labelledby="f37t">
-<title id="f37t">Two wrenches turning the same bolt with the same 100 newton force. The short wrench, 0.2 metres long, produces 20 newton-metres of torque. The long wrench, 0.4 metres long, produces 40 newton-metres.</title>
+<title id="f37t">Two wrenches turning the same bolt with the same 100 newton force. The short wrench, 0.2 meters long, produces 20 newton-meters of torque. The long wrench, 0.4 meters long, produces 40 newton-meters.</title>
 <defs><marker id="f37a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="f-teal"/></marker></defs>
 <circle cx="60" cy="70" r="16" class="metal"/><rect x="60" y="62" width="150" height="16" rx="8" class="metal"/>
 <path d="M205 70V20" class="ln s-teal" stroke-width="3" marker-end="url(#f37a)"/><text x="216" y="34" class="t-s">100 N</text>
@@ -178,7 +178,7 @@ Speed is how fast something moves. Acceleration is how fast its speed changes. *
 
 <figure class="ix-fig">
 <svg class="ix-svg" viewBox="0 0 640 290" role="img" aria-labelledby="f38t">
-<title id="f38t">Belt speed over time for a conveyor. During start-up the speed rises from zero to 2 metres per second over about eight seconds, then stays steady, then falls to zero when stopping. Start-up needs extra effort to accelerate the mass, steady running only overcomes resistance, and stopping must dissipate stored energy.</title>
+<title id="f38t">Belt speed over time for a conveyor. During start-up the speed rises from zero to 2 meters per second over about eight seconds, then stays steady, then falls to zero when stopping. Start-up needs extra effort to accelerate the mass, steady running only overcomes resistance, and stopping must dissipate stored energy.</title>
 <path d="M60 230H620M60 230V30" class="axis"/>
 <g class="grid"><path d="M60 80H620M60 155H620"/></g>
 <g class="t-xs" text-anchor="end"><text x="52" y="234">0</text><text x="52" y="159">1 m/s</text><text x="52" y="84">2 m/s</text></g>
@@ -265,10 +265,10 @@ Chapter 2 showed that industrial complexity is relational. Physically, the relat
 <rect x="540" y="190" width="90" height="36" rx="8" class="box-violet"/><text x="585" y="213" text-anchor="middle" class="t-s">Belt</text>
 <rect x="540" y="44" width="90" height="56" rx="8" class="box"/><text x="585" y="67" text-anchor="middle" class="t-s">Drives 1</text><text x="585" y="87" text-anchor="middle" class="t-s">and 3</text>
 <path d="M328 80V108" class="ln" marker-end="url(#f311a)"/><text x="336" y="98" class="t-xs">cools</text>
-<path d="M376 130H410" class="ln" marker-end="url(#f311a)"/><text x="378" y="122" class="t-xs">drives</text>
+<path d="M376 130H410" class="ln" marker-end="url(#f311a)"/><text x="395" y="104" text-anchor="middle" class="t-xs">drives</text>
 <path d="M462 148V186" class="ln" marker-end="url(#f311a)"/><text x="470" y="172" class="t-xs">drives</text>
-<path d="M510 208H536" class="ln" marker-end="url(#f311a)"/><text x="512" y="200" class="t-xs">moves</text>
-<path d="M585 104V186" class="ln ln-dash s-amber"/><text x="592" y="150" class="t-xs t-amber">share load</text>
+<path d="M510 208H536" class="ln" marker-end="url(#f311a)"/><text x="525" y="182" text-anchor="middle" class="t-xs">moves</text>
+<path d="M585 104V186" class="ln ln-dash s-amber"/><text x="578" y="148" text-anchor="end" class="t-xs t-amber">share load</text>
 </svg>
 <figcaption><b>Figure 3.11 — An asset hierarchy describes containment; a relationship model describes interaction.</b> Both are needed.</figcaption>
 </figure>
@@ -376,7 +376,7 @@ Motors usually spin much faster than the machinery they drive. A conveyor pulley
 Bearings support moving parts and let them move in a controlled way. They carry load and keep unwanted friction low. A rolling-element bearing has an inner ring, an outer ring, rolling elements and a cage, often with seals and lubricant. Plain bearings instead rely on a lubricant film between sliding surfaces.
 
 <figure class="ix-fig ix-anim" data-ix-anim>
-<svg class="ix-svg ix-narrow" viewBox="0 0 560 300" role="img" aria-labelledby="f316t">
+<svg class="ix-svg ix-narrow" viewBox="0 0 600 300" role="img" aria-labelledby="f316t">
 <title id="f316t">A rolling-element bearing. An outer ring surrounds ten balls held by a cage, which roll on an inner ring that turns with the shaft. A small defect on the outer ring's running surface produces an impact each time a ball passes over it.</title>
 <circle cx="200" cy="150" r="122" class="metal"/><circle cx="200" cy="150" r="98" class="f-paper" stroke="var(--ix-line)" stroke-width="1.5"/>
 <rect x="194" y="243" width="12" height="5" rx="2" class="f-red"/>
@@ -427,7 +427,7 @@ The drives must supply enough effort to overcome the conveyor's resistance and d
 
 <figure class="ix-fig ix-anim" data-ix-anim>
 <svg class="ix-svg" viewBox="0 0 640 220" role="img" aria-labelledby="f318t">
-<title id="f318t">Two drive pulleys turning at the same speed. On the left the belt moves with the pulley surface at 2.0 metres per second. On the right the belt slips and moves at only 1.4 metres per second although the pulley turns just as fast.</title>
+<title id="f318t">Two drive pulleys turning at the same speed. On the left the belt moves with the pulley surface at 2.0 meters per second. On the right the belt slips and moves at only 1.4 meters per second although the pulley turns just as fast.</title>
 <text x="150" y="24" text-anchor="middle" class="t-b">Normal traction</text>
 <path d="M290 66H90A34 34 0 0 0 90 134H290" fill="none" stroke="var(--ix-ink)" stroke-width="5" stroke-dasharray="12 10" class="ix-beltmove" style="animation-duration: .33s"/>
 <g class="ix-spin" style="animation-duration: 1.6s"><circle cx="90" cy="100" r="30" class="box-teal"/><path d="M90 74V126M64 100H116" class="ln s-teal" stroke-width="2"/></g>
@@ -639,16 +639,16 @@ The belt is 60 m long and moves at 2 m/s, so material takes about 30 seconds to 
 <div class="ix-grid ix-4">
 <div class="ix-readout"><span class="ix-k">Travel time</span><span class="ix-v" data-ix-travel>30.0 s</span></div>
 <div class="ix-readout"><span class="ix-k">Mass flow</span><span class="ix-v" data-ix-flow>83.3 kg/s</span></div>
-<div class="ix-readout" style="--ix-c: var(--ix-amber)"><span class="ix-k">Load per metre</span><span class="ix-v" data-ix-perm>41.7 kg/m</span></div>
+<div class="ix-readout" style="--ix-c: var(--ix-amber)"><span class="ix-k">Load per meter</span><span class="ix-v" data-ix-perm>41.7 kg/m</span></div>
 <div class="ix-readout" style="--ix-c: var(--ix-amber)"><span class="ix-k">On the belt</span><span class="ix-v" data-ix-tonnes>2.50 t</span></div>
 </div>
-<div class="ix-track"><p>Load per metre of belt</p><div class="ix-gauge" style="height: 1.4rem"><i data-ix-gauge style="--w: 16.7%; --ix-c: var(--ix-amber)"></i></div><div class="ix-scale"><span>0</span><span>125 kg/m</span><span>250 kg/m</span></div></div>
+<div class="ix-track"><p>Load per meter of belt</p><div class="ix-gauge" style="height: 1.4rem"><i data-ix-gauge style="--w: 16.7%; --ix-c: var(--ix-amber)"></i></div><div class="ix-scale"><span>0</span><span>125 kg/m</span><span>250 kg/m</span></div></div>
 <p class="ix-status" data-ix-status style="--ix-c: var(--ix-teal)"><b>Nominal operation.</b> The arithmetic is consistent; whether the belt can carry this load is a separate question.</p>
 <div class="ix-controls ix-live" hidden>
-<label>Belt speed <input type="range" min="0.5" max="3" step="0.1" value="2" data-ix-speed aria-label="Belt speed in metres per second"> <output>2.0 m/s</output></label>
+<label>Belt speed <input type="range" min="0.5" max="3" step="0.1" value="2" data-ix-speed aria-label="Belt speed in meters per second"> <output>2.0 m/s</output></label>
 <label>Feed rate <input type="range" min="100" max="400" step="10" value="300" data-ix-feed aria-label="Feed rate in tonnes per hour"> <output>300 t/h</output></label>
 </div>
-<figcaption><b>Figure 3.26 — Material inventory from steady flow and travel time.</b> Halve the speed while keeping the feed: the load per metre doubles. Belt capacity and allowable loading are not modeled.</figcaption>
+<figcaption><b>Figure 3.26 — Material inventory from steady flow and travel time.</b> Halve the speed while keeping the feed: the load per meter doubles. Belt capacity and allowable loading are not modeled.</figcaption>
 </figure>
 
 Slowing the belt to 1 m/s with the same feed doubles the travel time to 60 s and the material on the belt to 5 tonnes. Does that mean the belt can carry it? No. That depends on belt width, material density, loading geometry and allowable load. **A speed reduction meant to protect one part of the conveyor can create a different physical problem if the feed does not change.** Mathematical consistency is not physical feasibility.
@@ -664,7 +664,7 @@ At 08:00 each drive delivers 20 of its rated 30 kW. At 10:00 the split is 28, 5 
 <figure class="ix-fig" data-ix="drivemargin">
 <p class="ix-title">Drive margin explorer · rated 30 kW per drive</p>
 <div class="ix-bars" style="--ix-cols: 3; padding-left: 4.5rem">
-<span class="ix-limit" style="--at: 75%"><span style="right: auto; left: 0; bottom: auto; top: 0.3rem">Rated<br>30 kW</span></span>
+<span class="ix-limit" style="--at: 75%"><span style="left: 0; translate: none; bottom: auto; top: 0.3rem">Rated<br>30 kW</span></span>
 <div><span class="ix-val" data-ix-val="0">27.5 kW</span><span class="ix-bar" data-ix-bar="0" style="--h: 68.75%; --ix-c: var(--ix-teal)"></span></div>
 <div><span class="ix-val" data-ix-val="1">5 kW</span><span class="ix-bar" data-ix-bar="1" style="--h: 12.5%; --ix-c: var(--ix-amber)"></span></div>
 <div><span class="ix-val" data-ix-val="2">27.5 kW</span><span class="ix-bar" data-ix-bar="2" style="--h: 68.75%; --ix-c: var(--ix-teal)"></span></div>
@@ -1008,7 +1008,7 @@ The conveyor showed what this buys. Three drives share one belt carrying 2.5 ton
 
 We now have three foundations: [what intelligent industrial systems are](chapter-01-from-industrial-automation-to-intelligent-industrial-systems.html), [why organizations need them](chapter-02-why-do-we-need-intelligent-industrial-systems.html), and how the physical world they interact with works.
 
-One link is missing. How does a temperature become an electrical signal? How does vibration become a digital recording, rotation a speed measurement, and a digital decision a physical action? **Chapter 4 — Sensors, Actuators and Embedded Systems** covers the interface between physical reality and digital information: measurement principles, signal chains, actuators and the embedded devices that connect them.
+One link is missing. How does a temperature become an electrical signal? How does vibration become a digital recording, rotation a speed measurement, and a digital decision a physical action? **[Chapter 4 — Sensors, Actuators and Embedded Systems](chapter-04-sensors-actuators-and-embedded-systems.html)** covers the interface between physical reality and digital information: measurement principles, signal chains, actuators and the embedded devices that connect them.
 
 ## Frequently Asked Questions
 
@@ -1029,7 +1029,7 @@ Not necessarily. The rating describes specified conditions. Short-term capabilit
 
 ## Glossary Terms Introduced
 - **Energy conservation**: Energy is never lost, only converted; extra input without extra output means losses grew.
-- **Torque**: The turning effect of a force about an axis, in newton-metres.
+- **Torque**: The turning effect of a force about an axis, in newton-meters.
 - **Inertia**: Resistance to changes in motion.
 - **Slip**: The speed difference between an induction motor's field and its rotor; also, belt movement slower than the pulley surface.
 - **Operating envelope**: The combinations of operating conditions in which equipment may run.
