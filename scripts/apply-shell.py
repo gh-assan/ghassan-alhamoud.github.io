@@ -57,6 +57,7 @@ FOOTER_COLS = """<nav class="footer__nav" aria-label="Footer navigation">
           <span class="footer__nav-heading">Legal</span>
           <a href="/impressum.html" class="footer__nav-link">Impressum</a>
           <a href="/privacy.html" class="footer__nav-link">Privacy</a>
+          <button type="button" class="footer__nav-link" data-consent-settings hidden>Privacy settings</button>
         </div>
       </nav>"""
 

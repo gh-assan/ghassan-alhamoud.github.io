@@ -869,6 +869,35 @@ def check_motion_contract():
            f"checked {pages} scenes; " + "; ".join(problems[:8]))
 
 
+# --------------------------------------------------------------- consent
+def check_consent_banner():
+    """Google Analytics runs only through assets/js/consent.js, after consent, on every page."""
+    problems = []
+    js = read(ROOT / "assets/js/consent.js") if (ROOT / "assets/js/consent.js").exists() else ""
+    if not js:
+        report("consent-banner", False, "assets/js/consent.js missing")
+        return
+    for needle in ("analytics_storage: 'denied'", "current.statistics", "data-consent-settings"):
+        if needle not in js:
+            problems.append(f"consent.js: '{needle}' missing (GA must wait for consent)")
+    for f in sorted(ROOT.rglob("*.html")):
+        rel = f.relative_to(ROOT)
+        if rel.parts[0] in {".git", "node_modules", "scripts", "docs"}:
+            continue
+        text = read(f)
+        if "/assets/js/consent.js" not in text or "/assets/css/consent.css" not in text:
+            problems.append(f"{rel}: consent banner not loaded")
+        if "data-consent-settings" not in text:
+            problems.append(f"{rel}: no 'Privacy settings' button in the footer")
+        if re.search(r"<script[^>]*(googletagmanager|google-analytics)\.com|gtag\(\s*['\"]config", text):
+            problems.append(f"{rel}: Google script loaded outside consent.js")
+    priv = read(ROOT / "privacy.html")
+    if "Google Analytics" not in priv or "site-consent" not in priv:
+        problems.append("privacy.html: Google Analytics or the consent record not described")
+    report("consent-banner", not problems,
+           "; ".join(problems[:8]) + (" ..." if len(problems) > 8 else ""))
+
+
 GATES = [
     check_forbidden_surfaces,
     check_canonical_identity,
@@ -905,6 +934,7 @@ GATES = [
     check_evidence_artifacts,
     check_handbook_decision_path,
     check_motion_contract,
+    check_consent_banner,
 ]
 
 
