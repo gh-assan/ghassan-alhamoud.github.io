@@ -5,12 +5,12 @@
     "subtitle": "Foundations of intelligent industrial systems",
     "code": "IIOT-CH",
     "indexTagline": "Understand intelligent industrial systems",
-    "description": "Industrial automation, connected equipment, the physics of machinery and how it is measured, taught through one worked conveyor case with interactive figures.",
-    "intro": "Follow a three-drive conveyor from local automation to industrial observation, diagnosis and operational value. Learn what intelligent industrial systems are, why organizations need them, how the machinery they observe actually works and how sensors, actuators and embedded devices connect it to software, so that trustworthy data, context and clear responsibilities lead to better decisions about physical equipment.",
+    "description": "Industrial automation, connected equipment, and how machinery works, is measured and is controlled, taught through one conveyor case with interactive figures.",
+    "intro": "Follow a three-drive conveyor from local automation to industrial observation, diagnosis and operational value. Learn what intelligent industrial systems are, why organizations need them, how the machinery they observe actually works, how sensors, actuators and embedded devices connect it to software, and how controllers keep it running in the right order, so that trustworthy data, context and clear responsibilities lead to better decisions about physical equipment.",
     "version": "1.0.0",
     "baseUrl": "https://ghassan-alhamoud.com/iiot-handbook/",
     "educationalLevel": "Beginner",
-    "courseWorkload": "PT2H15M",
+    "courseWorkload": "PT2H45M",
     "author": {
       "name": "Ghassan Alhamoud",
       "url": "https://ghassan-alhamoud.com/"
@@ -101,6 +101,28 @@
         "lastModified": "2026-12-14",
         "outcome": "you can choose a measurement point from the physical question, trace a reading through its signal chain, spot aliasing and timing faults, and verify an action by its physical result.",
         "prerequisiteText": "Chapters 1 to 3 of this handbook. No electronics or embedded programming background required."
+      },
+      {
+        "id": 5,
+        "slug": "industrial-automation-and-control-engineering",
+        "title": "Industrial Automation and Control Engineering",
+        "shortTitle": "Industrial Automation and Control Engineering",
+        "subtitle": "How do machines hold a steady speed, start in the right order, and decide what may happen next?",
+        "description": "Feedback, windup, the PLC scan, ladder logic, drives that share a load, start and stop sequences, and recovery, applied to the conveyor with interactive explorers.",
+        "status": "published",
+        "editorialStatus": "Foundations of Industrial Systems",
+        "difficulty": "beginner",
+        "readingTime": "25–30 min",
+        "file": "chapter-05-industrial-automation-and-control-engineering.md",
+        "ogImage": "/images/og-default.webp",
+        "prerequisites": [
+          "sensors-actuators-and-embedded-systems"
+        ],
+        "relatedPatterns": [],
+        "publishedAt": "2026-12-20",
+        "lastModified": "2026-12-20",
+        "outcome": "you can tell regulation from sequencing, read simple PLC logic, judge what a drive reports, find out why a machine is waiting, and connect an application without disturbing the control system.",
+        "prerequisiteText": "Chapters 1 to 4 of this handbook. No control mathematics or PLC experience required."
       }
     ],
     "requiredSections": [

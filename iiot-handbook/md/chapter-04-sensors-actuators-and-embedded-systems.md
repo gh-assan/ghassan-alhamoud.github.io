@@ -784,7 +784,7 @@ The ideas transfer to any machine. Define the measurand before choosing the sens
 
 ## What Comes Next
 
-We can now measure the conveyor and act on it with care. The next question is how to do that continuously and automatically. If belt speed starts to fall when material arrives, how should a controller respond, using samples that are delayed, drives that can saturate, and a feeder and conveyor that react on different timescales? **Chapter 5 — Industrial Automation and Control Engineering** starts there.
+We can now measure the conveyor and act on it with care. The next question is how to do that continuously and automatically. If belt speed starts to fall when material arrives, how should a controller respond, using samples that are delayed, drives that can saturate, and a feeder and conveyor that react on different timescales? **[Chapter 5 — Industrial Automation and Control Engineering](chapter-05-industrial-automation-and-control-engineering.html)** starts there.
 
 ## Frequently Asked Questions
 

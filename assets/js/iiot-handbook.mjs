@@ -149,6 +149,112 @@ export function valveFlow(plug) {
   return Math.round(100 * (plug / 100) ** 1.6); // illustrative: flow is not proportional to opening
 }
 
+// ----- Chapter 5: control, scanning and sequencing (educational) -----
+
+// Belt speed after a heavy load arrives. First-order belt, fixed measurement delay, limited drives.
+export const REG = { target: 2, load: 0.1, tau: 4, ti: 4, dt: 0.05, span: 60, hitAt: 5, fresh: 0.2, late: 1.5, maxExtra: 0.25 };
+export function regulate(strength, { integral = false, late = false } = {}) {
+  const { target, load, tau, ti, dt, span, hitAt, maxExtra } = REG;
+  const delay = Math.round((late ? REG.late : REG.fresh) / dt);
+  const xs = [0]; // relative speed error
+  let sum = 0;
+  for (let i = 0; i < span / dt; i += 1) {
+    const seen = -(xs[i - delay] ?? 0);
+    const wanted = strength * seen + sum;
+    const effort = Math.min(maxExtra, Math.max(-1, wanted));
+    if (integral && effort === wanted) sum += strength / ti * seen * dt;
+    const pull = i * dt >= hitAt ? load : 0;
+    xs.push(xs[i] + (effort - pull - xs[i]) / tau * dt);
+  }
+  const speed = xs.map(x => target * (1 + x));
+  const tail = speed.slice(-Math.round(15 / dt));
+  const swing = Math.max(...tail) - Math.min(...tail);
+  const end = tail.reduce((a, b) => a + b, 0) / tail.length;
+  const over = Math.max(...speed) - target;
+  const kind = swing > 0.02 ? 'swings' : target - end > 0.005 ? 'offset' : over > 0.01 ? 'overshoots' : 'recovers';
+  return { speed, lowest: Math.min(...speed), end, swing, kind };
+}
+
+// An overload the drives cannot meet. Integral action keeps adding up unless it is held at the limit.
+export const WIND = { target: 2, tau: 4, gain: 2, ti: 4, dt: 0.05, span: 90, hitAt: 5, overload: 0.3, maxEffort: 1.1 };
+export function windup(overloadS, hold) {
+  const { target, tau, gain, ti, dt, span, hitAt, overload, maxEffort } = WIND;
+  let v = 1;
+  let sum = 1;
+  const speed = [target];
+  let back = null;
+  for (let i = 0; i < span / dt; i += 1) {
+    const t = i * dt;
+    const error = 1 - v;
+    const wanted = sum + gain * error;
+    const effort = Math.min(maxEffort, Math.max(0, wanted));
+    if (!hold || effort === wanted) sum += gain / ti * error * dt;
+    v += (effort - (t >= hitAt && t < hitAt + overloadS ? overload : 0) - v) / tau * dt;
+    speed.push(v * target);
+  }
+  const end = Math.round((hitAt + overloadS) / dt);
+  for (let i = speed.length - 1; i >= end; i -= 1) if (Math.abs(speed[i] - target) > 0.02) { back = (i + 1 - end) * dt; break; }
+  return { speed, peak: Math.max(...speed), settle: back ?? 0 };
+}
+
+// A PLC looks at its inputs once per cycle, at 0, T, 2T…
+export function scanCatch(startMs, lengthMs, cycleMs) {
+  const first = Math.ceil(startMs / cycleMs - 1e-9) * cycleMs;
+  return { seen: first < startMs + lengthMs, at: first, certain: lengthMs >= cycleMs };
+}
+
+export function ladderRung(contacts) {
+  const open = contacts.findIndex(c => !c);
+  return { permitted: open === -1, open };
+}
+
+// Three drives on one belt, Drive 2's speed sensor reads high by errorPct. Shares in kW, total 60 kW.
+export const SHARING = { total: 60, rated: 30, driftPerMin: 3, droopPct: 3 };
+export function sharing(method, errorPct, minutes) {
+  const { total, rated, driftPerMin, droopPct } = SHARING;
+  const even = total / 3;
+  const shift = method === 'alone' ? Math.min(rated - even, driftPerMin * errorPct * minutes)
+    : method === 'droop' ? rated * errorPct / droopPct / 3 : 0;
+  return [even + shift, even - 2 * shift, even + shift];
+}
+
+// Ordinary start/stop sequence of the conveyor and its feeder. Not a safety function.
+export const SEQ_START = { state: 'IDLE', loaded: false, fault: false };
+export function sequence(s, event) {
+  const no = why => ({ ...s, ok: false, why });
+  const go = (state, why, extra = {}) => ({ ...s, state, ...extra, ok: true, why });
+  if (event === 'power') return s.state === 'FAULT' ? go('FAULT', 'Power came back, and the fault is still waiting for someone to deal with it.') : go('IDLE', 'Power came back. Nothing moves until someone asks for a new start.');
+  if (event === 'fault') return go('FAULT', 'A drive fault ends the normal sequence. Both run requests are removed.', { fault: true });
+  if (event === 'cleared') {
+    if (s.state !== 'FAULT') return no('There is no fault to clear.');
+    return s.fault ? go('FAULT', 'The fault has gone, but the machine stays in FAULT until someone resets it.', { fault: false }) : no('The fault has already gone. A reset is still needed.');
+  }
+  if (event === 'reset') {
+    if (s.state !== 'FAULT') return no('There is nothing to reset.');
+    return s.fault ? no('Reset refused: the fault is still active.') : go('IDLE', 'Reset accepted. The machine is ready again, and still standing.');
+  }
+  if (event === 'start') return s.state === 'IDLE' ? go('STARTING', 'Start accepted. The belt is asked to run; the feeder waits.') : no(`Start ignored: the machine is in ${s.state}.`);
+  if (event === 'atspeed') return s.state === 'STARTING' ? go('RUNNING', 'Belt speed is confirmed, so the feeder may deliver.', { loaded: true }) : no('This evidence changes nothing in the present state.');
+  if (event === 'stop') {
+    if (s.state === 'RUNNING') return go('CLEARING', 'The feeder stops. The belt keeps running to carry its material away.');
+    return s.state === 'STARTING' ? go('STOPPING', 'The start is abandoned and the belt is asked to stop.') : no(`Stop changes nothing in ${s.state}.`);
+  }
+  if (event === 'empty') return s.state === 'CLEARING' ? go('STOPPING', 'The belt is confirmed empty, so it may stop.', { loaded: false }) : no('This evidence changes nothing in the present state.');
+  if (event === 'still') return s.state === 'STOPPING' ? go('IDLE', 'Standstill is confirmed. The sequence is complete.') : no('This evidence changes nothing in the present state.');
+  return no('Unknown event.');
+}
+export function sequenceOutputs({ state }) {
+  return { belt: ['STARTING', 'RUNNING', 'CLEARING'].includes(state), feeder: state === 'RUNNING' };
+}
+
+// What Drive 2's own interface might report, and where each pattern points.
+export const DIAG = {
+  less: { asked: '17%', given: '17%', limit: 'None', age: '1 s', tone: 'amber', text: '<b>Drive 2 was asked for less.</b> It is doing what it was told. Look at whatever sets its share: the coordination function, its settings, or a recent change.' },
+  limit: { asked: '67%', given: '17%', limit: 'Temperature', age: '1 s', tone: 'red', text: '<b>Drive 2 is holding itself back.</b> It was asked for much more than it gives, and it says why. Find out which temperature caused the limit, and whether cooling is the reason.' },
+  cannot: { asked: '67%', given: '17%', limit: 'None', age: '1 s', tone: 'red', text: '<b>The order and the result disagree, with no reason given.</b> Check which control mode is active, whether another limit applies, and whether the torque estimate can be trusted.' },
+  old: { asked: '67%', given: '67%', limit: 'None', age: '14 min', tone: 'amber', text: '<b>This describes the past.</b> The values look healthy because they stopped updating 14 minutes ago. Restore the connection before drawing any conclusion.' },
+};
+
 const fmtAge = s => (s < 60 ? `${Math.floor(s)} s` : s < 3600 ? `${Math.floor(s / 60)} min` : `${(s / 3600).toFixed(1)} h`);
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reveal = fig => fig.querySelectorAll('.ix-live').forEach(el => { el.hidden = false; });
@@ -694,6 +800,222 @@ function valve(fig) {
   reveal(fig);
 }
 
+// ----- Chapter 5 explorers -----
+
+// Turns a simulated speed trace into chart points. Shared with the static figures in the page.
+export function tracePoints(values, { x0, x1, y0, y1, lo, hi }, every = 10) {
+  return values.filter((_, i) => i % every === 0 || i === values.length - 1).map((v, i, all) => {
+    const y = y1 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * (y1 - y0);
+    return `${(x0 + i / (all.length - 1) * (x1 - x0)).toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+}
+export const REG_VIEW = { x0: 44, x1: 330, y0: 20, y1: 160, lo: 1.7, hi: 2.2 };
+export const WIND_VIEW = { x0: 44, x1: 330, y0: 20, y1: 160, lo: 1.5, hi: 2.3 };
+
+const toggleButton = (b, onChange) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); onChange(); });
+const pressed = b => b.getAttribute('aria-pressed') === 'true';
+
+function regulateFig(fig) {
+  const q = sel => fig.querySelector(sel);
+  const slider = q('[data-ix-slider]');
+  const integral = q('[data-ix-integral]');
+  const late = q('[data-ix-late]');
+  const status = q('[data-ix-status]');
+  const render = () => {
+    const k = Number(slider.value);
+    const r = regulate(k, { integral: pressed(integral), late: pressed(late) });
+    setOut(slider, k === 0 ? 'Off' : String(k));
+    q('[data-ix-line]').setAttribute('points', tracePoints(r.speed, REG_VIEW));
+    q('[data-ix-low]').textContent = `${r.lowest.toFixed(2)} m/s`;
+    q('[data-ix-end]').textContent = r.kind === 'swings' ? 'Never settles' : `${r.end.toFixed(2)} m/s`;
+    const [tone, text] = {
+      offset: ['amber', k === 0
+        ? '<b>Nobody corrects.</b> The load pulls the belt down and it stays down.'
+        : `<b>It settles, but too low.</b> The belt stays at ${r.end.toFixed(2)} m/s. This controller only pushes while there is a difference, so a difference remains.`],
+      recovers: ['teal', '<b>The belt returns to 2.00 m/s.</b> The controller kept adding effort until nothing was left to correct.'],
+      overshoots: ['amber', '<b>It recovers after passing the target.</b> The controller was still correcting a drop that had already ended.'],
+      swings: ['red', '<b>The controller causes the problem.</b> It keeps reacting to old news, so every correction arrives at the wrong moment.'],
+    }[r.kind];
+    status.style.setProperty('--ix-c', `var(--ix-${tone})`);
+    status.innerHTML = text;
+  };
+  slider.addEventListener('input', render);
+  [integral, late].forEach(b => toggleButton(b, render));
+  render();
+  reveal(fig);
+}
+
+function windupFig(fig) {
+  const q = sel => fig.querySelector(sel);
+  const slider = q('[data-ix-slider]');
+  const status = q('[data-ix-status]');
+  const render = () => {
+    const s = Number(slider.value);
+    const free = windup(s, false);
+    const held = windup(s, true);
+    setOut(slider, `${s} s`);
+    q('[data-ix-free]').setAttribute('points', tracePoints(free.speed, WIND_VIEW));
+    q('[data-ix-held]').setAttribute('points', tracePoints(held.speed, WIND_VIEW));
+    const px = t => WIND_VIEW.x0 + t / WIND.span * (WIND_VIEW.x1 - WIND_VIEW.x0);
+    q('[data-ix-zone]').setAttribute('width', (px(WIND.hitAt + s) - px(WIND.hitAt)).toFixed(1));
+    q('[data-ix-peak]').textContent = `${free.peak.toFixed(2)} m/s`;
+    q('[data-ix-wait]').textContent = `${Math.round(free.settle)} s`;
+    q('[data-ix-quick]').textContent = `${Math.round(held.settle)} s`;
+    status.innerHTML = `<b>The overload is over, but the first controller has not noticed.</b> It saved up ${s} seconds of correction and now has to spend it, so the belt runs too fast for a while.`;
+  };
+  slider.addEventListener('input', render);
+  render();
+  reveal(fig);
+}
+
+function scanFig(fig) {
+  const q = sel => fig.querySelector(sel);
+  const start = q('[data-ix-start]');
+  const length = q('[data-ix-length]');
+  const cycles = [...fig.querySelectorAll('[data-ix-cycle]')];
+  const status = q('[data-ix-status]');
+  let cycle = 10;
+  const px = ms => 20 + ms * 5;
+  const render = () => {
+    const s = Number(start.value);
+    const l = Number(length.value);
+    const r = scanCatch(s, l, cycle);
+    setOut(start, `${s} ms`);
+    setOut(length, `${l} ms`);
+    const a = px(s).toFixed(1);
+    const b = px(s + l).toFixed(1);
+    q('[data-ix-pulse]').setAttribute('d', `M20 70H${a}V34H${b}V70H320`);
+    q('[data-ix-reads]').innerHTML = Array.from({ length: Math.floor(60 / cycle) + 1 }, (_, i) => {
+      const t = i * cycle;
+      const hit = t >= s && t < s + l;
+      return `<path d="M${px(t)} 26V96" class="ln ln-dash${hit ? ' s-teal' : ''}"/><circle cx="${px(t)}" cy="${hit ? 34 : 70}" r="5" class="${hit ? 'f-teal' : 'f-line'}"/>`;
+    }).join('');
+    q('[data-ix-size]').textContent = `${l * 2} mm`;
+    q('[data-ix-seen]').textContent = r.seen ? 'Yes' : 'No';
+    q('[data-ix-sure]').textContent = r.certain ? 'Yes' : 'No';
+    q('[data-ix-seen]').closest('.ix-readout').style.setProperty('--ix-c', r.seen ? 'var(--ix-teal)' : 'var(--ix-red)');
+    const tone = !r.seen ? 'red' : r.certain ? 'teal' : 'amber';
+    status.style.setProperty('--ix-c', `var(--ix-${tone})`);
+    status.innerHTML = !r.seen
+      ? '<b>Missed.</b> The signal came and went between two looks. For the program it never happened.'
+      : r.certain
+        ? '<b>Always seen.</b> The signal lasts at least one full cycle, so at least one look falls inside it.'
+        : '<b>Seen, by luck.</b> Move the signal a few milliseconds and it can slip between two looks.';
+  };
+  [start, length].forEach(el => el.addEventListener('input', render));
+  cycles.forEach(b => b.addEventListener('click', () => {
+    cycles.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    cycle = Number(b.dataset.ixCycle);
+    render();
+  }));
+  render();
+  reveal(fig);
+}
+
+function ladderFig(fig) {
+  const q = sel => fig.querySelector(sel);
+  const buttons = [...fig.querySelectorAll('[data-ix-contact]')];
+  const status = q('[data-ix-status]');
+  const reasons = ['Drive not ready', 'Downstream machine not ready', 'Status data too old'];
+  const render = () => {
+    const r = ladderRung(buttons.map(pressed));
+    const reach = r.permitted ? 4 : r.open;
+    fig.querySelectorAll('[data-ix-wire]').forEach((w, i) => w.classList.toggle('s-teal', i <= reach));
+    buttons.forEach((b, i) => q(`[data-ix-c="${i}"]`).setAttribute('class', pressed(b) ? 'box-teal' : 'box-amber'));
+    q('[data-ix-coil]').setAttribute('class', r.permitted ? 'box-teal' : 'box');
+    status.style.setProperty('--ix-c', r.permitted ? 'var(--ix-teal)' : 'var(--ix-amber)');
+    const missing = reasons.filter((_, i) => !pressed(buttons[i]));
+    status.innerHTML = r.permitted
+      ? '<b>Start permitted.</b> Nothing moves yet. The operator still has to ask.'
+      : `<b>Start not permitted.</b> Show the operator the reason: ${missing.join(', ').toLowerCase()}.`;
+  };
+  buttons.forEach(b => toggleButton(b, render));
+  render();
+  reveal(fig);
+}
+
+function sharingFig(fig) {
+  const q = sel => fig.querySelector(sel);
+  const error = q('[data-ix-error]');
+  const minutes = q('[data-ix-minutes]');
+  const methods = [...fig.querySelectorAll('[data-ix-method]')];
+  const status = q('[data-ix-status]');
+  let method = 'alone';
+  const render = () => {
+    const e = Number(error.value);
+    const m = Number(minutes.value);
+    const kw = sharing(method, e, m);
+    setOut(error, `${e.toFixed(1)}%`);
+    setOut(minutes, `${m} min`);
+    kw.forEach((p, i) => {
+      const bar = q(`[data-ix-bar="${i}"]`);
+      bar.style.setProperty('--h', `${p / 40 * 100}%`);
+      if (i !== 1) bar.style.setProperty('--ix-c', p > 27 ? 'var(--ix-amber)' : 'var(--ix-teal)');
+      q(`[data-ix-val="${i}"]`).textContent = `${num(p, p % 1 ? 1 : 0)} kW`;
+    });
+    const uneven = kw[0] - kw[1];
+    const tone = uneven > 10 ? 'amber' : 'teal';
+    status.style.setProperty('--ix-c', `var(--ix-${tone})`);
+    status.innerHTML = uneven < 0.05
+      ? (method === 'follow' ? '<b>Equal work.</b> Drive 2 follows a torque order, so its own speed reading no longer decides its share.' : '<b>Equal work.</b> With no reading error, or no time for it to act, the drives share evenly.')
+      : method === 'alone'
+        ? `<b>Nothing is broken, yet the work has moved.</b> Drive 2 believes the belt is slightly fast, so it keeps easing off. It is down to ${num(kw[1], kw[1] % 1 ? 1 : 0)} kW, and the belt still runs at its normal speed.`
+        : `<b>A small, fixed difference.</b> The gap stays at ${num(uneven, uneven % 1 ? 1 : 0)} kW and does not grow with time.`;
+  };
+  [error, minutes].forEach(el => el.addEventListener('input', render));
+  methods.forEach(b => b.addEventListener('click', () => {
+    method = b.dataset.ixMethod;
+    methods.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  render();
+  reveal(fig);
+}
+
+function sequenceFig(fig) {
+  const q = sel => fig.querySelector(sel);
+  const status = q('[data-ix-status]');
+  let s = { ...SEQ_START, ok: true, why: 'The machine waits. Press “Start” and then try to make the feeder run.' };
+  const render = () => {
+    const out = sequenceOutputs(s);
+    fig.querySelectorAll('[data-ix-state]').forEach(el => {
+      const on = el.dataset.ixState === s.state;
+      el.classList.toggle('ix-on', on);
+      if (on) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current');
+    });
+    const set = (sel, text, tone) => { const el = q(sel); el.textContent = text; el.closest('.ix-readout').style.setProperty('--ix-c', `var(--ix-${tone})`); };
+    set('[data-ix-belt]', out.belt ? 'Run' : 'Off', out.belt ? 'teal' : 'line');
+    set('[data-ix-feeder]', out.feeder ? 'Run' : 'Off', out.feeder ? 'teal' : 'line');
+    set('[data-ix-load]', s.loaded ? 'Loaded' : 'Empty', s.loaded ? 'amber' : 'line');
+    status.style.setProperty('--ix-c', !s.ok ? 'var(--ix-amber)' : s.state === 'FAULT' ? 'var(--ix-red)' : 'var(--ix-teal)');
+    status.innerHTML = `<b>${s.state}.</b> ${s.why}`;
+  };
+  fig.querySelectorAll('[data-ix-event]').forEach(b => b.addEventListener('click', () => { s = sequence(s, b.dataset.ixEvent); render(); }));
+  render();
+  reveal(fig);
+}
+
+function diagnoseFig(fig) {
+  const q = sel => fig.querySelector(sel);
+  const cases = [...fig.querySelectorAll('[data-ix-case]')];
+  const status = q('[data-ix-status]');
+  const show = key => {
+    const d = DIAG[key];
+    cases.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ixCase === key)));
+    ['asked', 'given', 'limit', 'age'].forEach(k => { q(`[data-ix-${k}]`).textContent = d[k]; });
+    const tint = (k, on) => q(`[data-ix-${k}]`).closest('.ix-readout').style.setProperty('--ix-c', on ? `var(--ix-${d.tone})` : 'var(--border)');
+    tint('asked', key === 'less');
+    tint('given', d.asked !== d.given);
+    tint('limit', key === 'limit');
+    tint('age', key === 'old');
+    status.style.setProperty('--ix-c', `var(--ix-${d.tone})`);
+    status.innerHTML = d.text;
+  };
+  cases.forEach(b => b.addEventListener('click', () => show(b.dataset.ixCase)));
+  show('less');
+  reveal(fig);
+}
+
 // Wide drawings shrink until their labels are unreadable on a phone.
 // Keep them near full size there and let the reader swipe sideways instead.
 function pannable(svg) {
@@ -722,7 +1044,7 @@ function pannable(svg) {
   sync();
 }
 
-const SETUP = { loadshare, freshness, bottleneck: bottleneckFig, warning, buffer, gearbox, thermal: thermalFig, resonance: resonanceFig, beltload, drivemargin, loop, alias, encoder, transport: transportFig, stall, valve };
+const SETUP = { loadshare, freshness, bottleneck: bottleneckFig, warning, buffer, gearbox, thermal: thermalFig, resonance: resonanceFig, beltload, drivemargin, loop, alias, encoder, transport: transportFig, stall, valve, regulate: regulateFig, windup: windupFig, scan: scanFig, ladder: ladderFig, sharing: sharingFig, sequence: sequenceFig, diagnose: diagnoseFig };
 
 if (typeof document !== 'undefined') {
   document.querySelectorAll('.ix-fig:not([data-ix]) .ix-svg').forEach(pannable);
