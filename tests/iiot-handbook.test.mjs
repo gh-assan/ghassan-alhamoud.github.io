@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MORNING, aliasFrequency, aliasPlot, beltInventory, encoderSpeed, loopBudget, loopCurrent, loopReading, storageStall, transport, valveFlow, valveMove, velocityFromAcceleration, bottleneck, bufferOutcome, driveShare, freshnessState, gearTrain, loadShare, mechanicalPower, resonance, responseWindow, thermalResponse } from '../assets/js/iiot-handbook.mjs';
+import { DIAG, MORNING, SEQ_START, ladderRung, regulate, scanCatch, sequence, sequenceOutputs, sharing, windup, aliasFrequency, aliasPlot, beltInventory, encoderSpeed, loopBudget, loopCurrent, loopReading, storageStall, transport, valveFlow, valveMove, velocityFromAcceleration, bottleneck, bufferOutcome, driveShare, freshnessState, gearTrain, loadShare, mechanicalPower, resonance, responseWindow, thermalResponse } from '../assets/js/iiot-handbook.mjs';
 
 const chapters = {
   1: 'chapter-01-from-industrial-automation-to-intelligent-industrial-systems',
   2: 'chapter-02-why-do-we-need-intelligent-industrial-systems',
   3: 'chapter-03-how-does-the-physical-world-actually-work',
   4: 'chapter-04-sensors-actuators-and-embedded-systems',
+  5: 'chapter-05-industrial-automation-and-control-engineering',
 };
 const page = n => readFileSync(new URL(`../iiot-handbook/${chapters[n]}.html`, import.meta.url), 'utf8');
 const source = n => readFileSync(new URL(`../iiot-handbook/md/${chapters[n]}.md`, import.meta.url), 'utf8');
@@ -50,7 +51,7 @@ test('buffer cover decides whether a stoppage starves the next stage', () => {
   assert.equal(bufferOutcome(640, 320, 10).lostTonnes, 2560);
 });
 
-for (const n of [1, 2, 3, 4]) {
+for (const n of [1, 2, 3, 4, 5]) {
   test(`chapter ${n}: figures are numbered contiguously, sections match the handbook template`, () => {
     const html = page(n);
     const figures = [...html.matchAll(new RegExp(`<figcaption><b>Figure ${n}\\.(\\d+)\\b`, 'g'))].map(m => Number(m[1]));
@@ -71,7 +72,7 @@ for (const n of [1, 2, 3, 4]) {
 }
 
 test('every interactive figure is wired and works without JavaScript', () => {
-  const hooks = { 1: ['loadshare', 'freshness'], 2: ['warning', 'bottleneck', 'buffer'], 3: ['gearbox', 'thermal', 'resonance', 'beltload', 'drivemargin'], 4: ['loop', 'encoder', 'alias', 'stall', 'transport', 'valve'] };
+  const hooks = { 1: ['loadshare', 'freshness'], 2: ['warning', 'bottleneck', 'buffer'], 3: ['gearbox', 'thermal', 'resonance', 'beltload', 'drivemargin'], 4: ['loop', 'encoder', 'alias', 'stall', 'transport', 'valve'], 5: ['regulate', 'windup', 'scan', 'ladder', 'sharing', 'sequence', 'diagnose'] };
   for (const [n, keys] of Object.entries(hooks)) {
     const html = page(n);
     for (const key of keys) {
@@ -85,6 +86,7 @@ test('every interactive figure is wired and works without JavaScript', () => {
   assert.ok(page(2).includes('data-ix-anim'));
   assert.ok(page(3).includes('data-ix-anim'));
   assert.ok(page(4).includes('data-ix-anim'));
+  assert.ok(page(5).includes('data-ix-anim'));
 });
 
 test('chapter 3: physical models reproduce the numbers quoted in the text', () => {
@@ -164,4 +166,53 @@ test('chapter 4: measurement models reproduce the numbers quoted in the text', (
   assert.equal(transport(30).discharge, 200);
   assert.equal(transport(40).tonnes.toFixed(2), '1.67');
   assert.equal(Math.round(Math.hypot(4.0, 4.61) * 10) / 10, 6.1, 'the two vibration bands add up to the reported overall value');
+});
+
+test('chapter 5: control models behave as the text says', () => {
+  const p = regulate(2);
+  assert.equal(p.kind, 'offset');
+  assert.equal(p.end.toFixed(2), '1.93', 'proportional control settles below the target');
+  assert.equal(regulate(2, { integral: true }).kind, 'recovers');
+  assert.equal(regulate(5, { integral: true }).kind, 'recovers', 'a strong reaction is fine with a fresh measurement');
+  assert.equal(regulate(5, { integral: true, late: true }).kind, 'swings', 'the same setting swings with a late one');
+  assert.equal(regulate(0).end.toFixed(1), '1.8');
+  const free = windup(10, false);
+  const held = windup(10, true);
+  assert.equal(free.peak.toFixed(2), '2.19');
+  assert.equal(Math.round(free.settle), 30);
+  assert.equal(Math.round(held.settle), 4);
+  for (let s = 3; s <= 20; s += 1) assert.ok(windup(s, false).settle < 85 - s, 'the recovery fits inside the chart');
+  assert.deepEqual(scanCatch(3, 5, 10), { seen: false, at: 10, certain: false });
+  assert.equal(scanCatch(6, 5, 10).seen, true);
+  for (let s = 0; s < 20; s += 1) assert.ok(scanCatch(s, 10, 10).seen, 'a pulse of one full cycle is always seen');
+  assert.deepEqual(ladderRung([false, true, true]), { permitted: false, open: 0 });
+  assert.equal(ladderRung([true, true, true]).permitted, true);
+  assert.deepEqual(sharing('alone', 0.5, 5), [27.5, 5, 27.5]);
+  assert.deepEqual(sharing('follow', 0.5, 5), [20, 20, 20]);
+  for (const method of ['alone', 'droop', 'follow']) for (const e of [0, 0.5, 1]) for (const t of [0, 5, 10]) {
+    const kw = sharing(method, e, t);
+    assert.equal(Math.round(kw.reduce((a, b) => a + b, 0)), 60);
+    assert.ok(kw.every(v => v >= 0 && v <= 30), 'no drive exceeds its rating');
+  }
+  assert.equal(Math.round(5 / 30 * 100), 17);
+  assert.equal(Math.round(20 / 30 * 100), 67);
+  assert.equal(DIAG.limit.given, '17%');
+});
+
+test('chapter 5: the sequence waits for evidence and never restarts by itself', () => {
+  const run = (...events) => events.reduce(sequence, SEQ_START);
+  assert.deepEqual(sequenceOutputs(run('start')), { belt: true, feeder: false }, 'the feeder waits for belt speed');
+  assert.deepEqual(sequenceOutputs(run('start', 'atspeed')), { belt: true, feeder: true });
+  assert.deepEqual(sequenceOutputs(run('start', 'atspeed', 'stop')), { belt: true, feeder: false }, 'the belt clears itself');
+  assert.equal(run('start', 'atspeed', 'stop', 'still').state, 'CLEARING', 'standstill is no proof of an empty belt');
+  assert.equal(run('start', 'atspeed', 'stop', 'empty', 'still').state, 'IDLE');
+  const faulted = ['start', 'atspeed', 'fault'];
+  assert.equal(run(...faulted, 'reset').state, 'FAULT', 'an active fault cannot be reset');
+  assert.equal(run(...faulted, 'cleared').state, 'FAULT', 'a vanished fault does not restart anything');
+  assert.equal(run(...faulted, 'cleared', 'start').state, 'FAULT');
+  assert.equal(run(...faulted, 'cleared', 'reset').state, 'IDLE', 'a reset is not a start');
+  assert.equal(run(...faulted, 'power').state, 'FAULT');
+  const back = run('start', 'atspeed', 'power');
+  assert.deepEqual(sequenceOutputs(back), { belt: false, feeder: false }, 'power returning starts nothing');
+  assert.equal(back.loaded, true, 'the material is still on the belt');
 });
