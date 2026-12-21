@@ -1,0 +1,96 @@
+/* Privacy consent banner and settings dialog (assets/js/consent.js).
+   Uses the site's theme tokens from main.css (dark default and "nature"), with fallbacks so it
+   also works on a page without main.css. "Reject optional" and "Accept all" share size, colour
+   and weight: refusing is as easy as agreeing. */
+:root{
+  --sc-paper:var(--bg-secondary,#161616);
+  --sc-card:var(--bg-tertiary,#222);
+  --sc-fg:var(--text-primary,#f0f0f0);
+  --sc-fg2:var(--text-secondary,#a8a8a8);
+  --sc-fg3:var(--text-muted,#8a8a8a);
+  --sc-rule:var(--border,#252525);
+  --sc-accent:var(--accent,#e4006f);
+  --sc-accent-hover:var(--accent-hover,#ff1a82);
+  --sc-on-accent:var(--bg-primary,#0d0d0d);
+  --sc-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --sc-mono:'SF Mono','Fira Code',ui-monospace,Menlo,Consolas,monospace;
+}
+html.sc-locked,html.sc-locked body{overflow:hidden}
+
+.sc-overlay{position:fixed;inset:0;z-index:10000;background:rgba(10,14,10,.45);
+  -webkit-backdrop-filter:blur(6px) saturate(.85);backdrop-filter:blur(6px) saturate(.85);
+  opacity:0;transition:opacity .35s ease}
+.sc-overlay.is-visible{opacity:1}
+
+.sc-banner{position:fixed;z-index:10001;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));
+  width:min(620px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;
+  padding:clamp(22px,3vw,34px);border-radius:16px;background:var(--sc-paper);color:var(--sc-fg);
+  box-shadow:0 0 0 1px var(--sc-rule),0 30px 80px -20px rgba(0,0,0,.45);
+  font-family:var(--sc-sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  opacity:0;transform:translate(-50%,16px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.sc-banner.is-visible{opacity:1;transform:translate(-50%,0)}
+/* blocking: centred over the dimmed page */
+.sc-banner--blocking{top:50%;bottom:auto;transform:translate(-50%,calc(-50% + 16px))}
+.sc-banner--blocking.is-visible{transform:translate(-50%,-50%)}
+.sc-banner:focus{outline:0}
+
+.sc-eyebrow{margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--sc-rule);font-family:var(--sc-mono);
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sc-accent)}
+.sc-title{margin:0 0 10px;font-family:var(--sc-sans);font-weight:700;font-size:clamp(22px,3vw,28px);line-height:1.15;
+  letter-spacing:-.01em;color:var(--sc-fg);text-wrap:balance}
+.sc-text{margin:0 0 22px;color:var(--sc-fg2);text-wrap:pretty}
+.sc-banner a,.sc-dialog a{color:var(--sc-accent);text-underline-offset:3px}
+.sc-banner a:hover,.sc-dialog a:hover{color:var(--sc-accent-hover)}
+
+.sc-actions{display:flex;flex-wrap:wrap;gap:10px}
+.sc-actions .sc-btn:not(.sc-btn--quiet){flex:1 1 160px}
+.sc-actions .sc-btn--quiet{margin-right:auto}
+.sc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
+  border:2px solid var(--sc-accent);border-radius:var(--radius-sm,6px);background:var(--sc-accent);color:var(--sc-on-accent);
+  font-family:var(--sc-sans);font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer;
+  transition:background-color .2s,border-color .2s,color .2s}
+.sc-btn:hover{background:var(--sc-accent-hover);border-color:var(--sc-accent-hover)}
+.sc-btn--quiet{background:transparent;color:var(--sc-fg);border-color:var(--sc-rule)}
+.sc-btn--quiet:hover{background:var(--sc-card);border-color:var(--sc-fg3)}
+.sc-btn:focus-visible,.sc-switch:focus-visible,.sc-close:focus-visible{outline:2px solid var(--sc-accent);outline-offset:3px}
+
+/* settings dialog */
+.sc-dialog{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;
+  border-radius:16px;background:var(--sc-paper);color:var(--sc-fg);overflow:auto;
+  box-shadow:0 0 0 1px var(--sc-rule),0 30px 80px -20px rgba(0,0,0,.5);font-family:var(--sc-sans);font-size:15px;line-height:1.55}
+.sc-dialog::backdrop{background:rgba(10,14,10,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sc-dialog__inner{position:relative;padding:clamp(22px,3vw,34px)}
+.sc-dialog .sc-eyebrow{margin-right:52px}
+.sc-close{position:absolute;top:clamp(14px,2vw,24px);right:clamp(14px,2vw,24px);display:grid;place-items:center;
+  width:40px;height:40px;padding:0;border:0;border-radius:var(--radius-sm,6px);background:var(--sc-card);color:var(--sc-fg);cursor:pointer}
+.sc-close:hover{background:var(--sc-rule)}
+.sc-close svg{width:18px;height:18px}
+.sc-cat{margin-bottom:10px;padding:14px 16px;border-radius:var(--radius-md,10px);background:var(--sc-card)}
+.sc-cat__head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sc-cat__title{font-family:var(--sc-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sc-fg)}
+.sc-cat__always{font-family:var(--sc-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--sc-fg3)}
+.sc-cat p{margin:8px 0 0;font-size:14px;color:var(--sc-fg2)}
+.sc-dialog .sc-actions{margin-top:20px}
+.sc-switch{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:44px;height:24px;margin:0;
+  border-radius:12px;background:var(--sc-fg3);cursor:pointer;transition:background-color .2s}
+.sc-switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.sc-switch:checked{background:var(--sc-accent)}
+.sc-switch:checked::after{transform:translateX(20px)}
+
+/* footer trigger: looks like the footer links around it. :where() keeps this reset at zero
+   specificity, so the link class (.footer__nav-link) still sets size and colour. */
+:where(button[data-consent-settings]){padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+button[data-consent-settings][hidden]{display:none}
+button.footer__nav-link[data-consent-settings]:hover{color:var(--accent,#e4006f)}
+
+@media (max-width:600px){
+  .sc-banner,.sc-banner--blocking{top:auto;bottom:0;width:100%;max-height:88dvh;border-radius:16px 16px 0 0;
+    padding-bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translate(-50%,24px)}
+  .sc-banner.is-visible,.sc-banner--blocking.is-visible{transform:translate(-50%,0)}
+  .sc-actions .sc-btn{flex:1 1 100%}
+  .sc-actions .sc-btn--quiet{order:3;margin-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .sc-overlay,.sc-banner,.sc-btn,.sc-switch,.sc-switch::after{transition:none}
+}

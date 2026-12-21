@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Notice — Ghassan Alhamoud</title>
-  <meta name="description" content="Privacy notice for ghassan-alhamoud.com: what data is processed, on what legal basis, and which third parties are involved." />
+  <meta name="description" content="Privacy notice for ghassan-alhamoud.com: what data is processed, on what legal basis, which third parties are involved, and how Google Analytics is used only with consent." />
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://ghassan-alhamoud.com/privacy.html" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/main.css?v=20260819" />
+  <link rel="stylesheet" href="/assets/css/consent.css" />
+  <script src="/assets/js/consent.js" defer></script>
 </head>
 <body>
   <header class="header" id="header">
@@ -40,7 +42,7 @@
     <section class="section legal">
       <div class="container legal__content">
         <h1 class="section__title">Privacy Notice</h1>
-        <p>Last reviewed: 12 November 2026. This notice describes the actual data flows of this website — no more, no less.</p>
+        <p>Last reviewed: 21 December 2026. This notice describes the actual data flows of this website — no more, no less.</p>
 
         <h2>1. Controller</h2>
         <p>
@@ -61,31 +63,78 @@
           No hosting analytics are evaluated by the operator of this site.
         </p>
 
-        <h2>3. No cookies, no tracking, no analytics</h2>
+        <h2 id="analytics">3. Google Analytics, only with your consent</h2>
         <p>
-          This site sets <strong>no cookies</strong> and uses no analytics, tracking,
-          or advertising. No scheduling or booking services are integrated. The one
-          exception is optional video: the technical page about Tamoz and the Tamoz
-          belt-conveyor page each offer a YouTube video as a click-to-load player. Nothing is requested from YouTube
-          or Google when the page opens. Only if you press the play button does your
-          browser load the video from <code>youtube-nocookie.com</code> (YouTube's
-          privacy-enhanced mode, operated by Google). Google may then set cookies and
-          process your IP address and other connection data. You can avoid this by not
-          pressing play, or by using the plain link to the video on YouTube that sits
-          beside each player, in which case YouTube's own policy applies.
+          With your consent to "Statistics" this site uses <strong>Google Analytics 4</strong>,
+          a web analytics service of Google Ireland Limited, Gordon House, Barrow Street,
+          Dublin 4, Ireland ("Google"). Its script is loaded from Google
+          (<code>googletagmanager.com</code>) only after you agree; before that, nothing is
+          sent to Google. It shows me how the site is used, so I know which articles and
+          handbook chapters are useful: which pages are viewed and for how long, how
+          visitors arrive (for example from a search engine or a link), scrolling and
+          clicks on links, device type, browser, screen size, language and approximate
+          location (country, region, city), derived from your IP address. Google
+          Analytics 4 does not log or store full IP addresses. A pseudonymous ID is
+          stored in cookies so that repeat visits can be recognised.
+        </p>
+        <p>
+          Google signals, ad personalisation and data sharing with other Google products
+          are switched off. Event data is kept for 2 months and user-level data for 14 months,
+          then deleted automatically. Google
+          processes the data as my processor under the Google Ads Data Processing Terms
+          (Art. 28 GDPR). Data may be transferred to Google LLC in the USA. The European
+          Commission has decided that the USA ensures an adequate level of protection for
+          companies certified under the EU–U.S. Data Privacy Framework (Art. 45 GDPR);
+          Google LLC is certified (see
+          <a href="https://www.dataprivacyframework.gov/list" target="_blank" rel="noopener noreferrer">dataprivacyframework.gov</a>).
+        </p>
+        <p>
+          Legal basis: your consent (§ 25 (1) TDDDG, Art. 6 (1) (a) GDPR). Consent is
+          voluntary; using the site does not depend on it. Details:
+          <a href="https://support.google.com/analytics/answer/6004245" target="_blank" rel="noopener noreferrer">Google Analytics and privacy</a>.
+        </p>
+        <p>
+          Apart from this, the site uses no tracking or advertising. No scheduling or
+          booking services are integrated. The one other exception is optional video: the
+          technical page about Tamoz and the Tamoz belt-conveyor page each offer a YouTube
+          video as a click-to-load player. Nothing is requested from YouTube or Google when
+          the page opens. Only if you press the play button does your browser load the
+          video from <code>youtube-nocookie.com</code> (YouTube's privacy-enhanced mode,
+          operated by Google). Google may then set cookies and process your IP address and
+          other connection data. You can avoid this by not pressing play, or by using the
+          plain link to the video on YouTube that sits beside each player, in which case
+          YouTube's own policy applies.
         </p>
 
-        <h2>4. Local storage: theme preference</h2>
+        <h2 id="consent">4. Your consent and privacy settings</h2>
         <p>
-          If you switch the visual theme, your choice is stored in your browser's
-          <strong>localStorage</strong> under the key <code>theme</code>. This value
-          never leaves your device, is not transmitted to any server, and exists only
-          so the site reopens in the theme you selected. You can delete it at any time
-          via your browser settings. This storage is technically necessary for the
-          requested feature (§ 25 Abs. 2 TDDDG).
+          When you first visit, a banner asks whether you allow "Statistics". "Reject
+          optional" is as easy as "Accept all". You can change or withdraw your consent at
+          any time, with effect for the future, under <strong>"Privacy settings"</strong> at
+          the bottom of every page. When you withdraw, the site deletes the Google Analytics
+          cookies on this domain and reloads the page. Withdrawal does not affect processing
+          that took place before it. The site also uses Google Consent Mode: Google is told
+          your choice before anything runs.
         </p>
 
-        <h2>5. Contact by email</h2>
+        <h2>5. Cookies and local storage at a glance</h2>
+        <p>
+          Your browser's <strong>localStorage</strong> holds two entries that never leave
+          your device: <code>site-consent</code> remembers your privacy choice and when you
+          made it (kept 12 months, then you are asked again), and <code>theme</code> remembers
+          the visual theme if you switch it. Both are strictly necessary for the feature you
+          use (§ 25 Abs. 2 TDDDG); for the consent record the processing is based on
+          Art. 6 (1) (c) GDPR in conjunction with Art. 7 (1) GDPR (proof of consent). You
+          can delete them at any time in your browser settings.
+        </p>
+        <p>
+          Only if you allow "Statistics", Google Analytics sets the cookies
+          <code>_ga</code> and <code>_ga_*</code> on this domain to recognise repeat visits
+          and keep session state; they are kept for up to 2 years. Without your consent the
+          site sets no cookies.
+        </p>
+
+        <h2>6. Contact by email</h2>
         <p>
           Email links on this site open your own mail program
           (<code>mailto:galhamoud@gmx.de</code>). If you send an email, the personal
@@ -96,13 +145,13 @@
           it transmits no data back to this site beyond the hosting logs described above.
         </p>
 
-        <h2>6. RSS feed</h2>
+        <h2>7. RSS feed</h2>
         <p>
           The RSS feed at <a href="/rss.xml">/rss.xml</a> is a static file. Fetching it
           is covered by the hosting logs described above; no feed analytics exist.
         </p>
 
-        <h2>7. External links</h2>
+        <h2>8. External links</h2>
         <p>
           This site links to external services — principally GitHub, LinkedIn, and the
           interactive scalability lab at lab.ghassan-alhamoud.com. When you follow such
@@ -112,10 +161,10 @@
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
         </p>
 
-        <h2>8. Your rights</h2>
+        <h2>9. Your rights</h2>
         <p>
           Under the GDPR you have the rights of access, rectification, erasure,
-          restriction of processing, data portability, and objection (Art. 15–21 GDPR),
+          restriction of processing, data portability, and objection (Art. 15–21 GDPR), the right to withdraw consent at any time (Art. 7 (3) GDPR),
           and the right to lodge a complaint with a supervisory authority — in Berlin:
           the Berlin Commissioner for Data Protection and Freedom of Information
           (BlnBDI). To exercise any right, email
@@ -128,7 +177,7 @@
   <footer class="footer">
     <div class="footer__bottom">
       <div class="container">
-        <span class="footer__copy">&copy; 2026 Ghassan Alhamoud — All rights reserved · <a href="/impressum.html" class="footer__nav-link">Impressum</a></span>
+        <span class="footer__copy">&copy; 2026 Ghassan Alhamoud — All rights reserved · <a href="/impressum.html" class="footer__nav-link">Impressum</a> · <button type="button" class="footer__nav-link" data-consent-settings hidden>Privacy settings</button></span>
       </div>
     </div>
   </footer>
