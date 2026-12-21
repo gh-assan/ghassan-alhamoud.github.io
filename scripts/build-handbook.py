@@ -475,6 +475,8 @@ def render_chapter(chapter: dict, all_chapters: list) -> str:
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/main.css" />
   <link rel="stylesheet" href="/assets/css/handbook.css" />{motion_head}
+  <link rel="stylesheet" href="/assets/css/consent.css" />
+  <script src="/assets/js/consent.js" defer></script>
 </head>
 <body>
   <header class="header" id="header">
@@ -576,6 +578,7 @@ def render_chapter(chapter: dict, all_chapters: list) -> str:
           <span class="footer__nav-heading">Legal</span>
           <a href="/impressum.html" class="footer__nav-link">Impressum</a>
           <a href="/privacy.html" class="footer__nav-link">Privacy</a>
+          <button type="button" class="footer__nav-link" data-consent-settings hidden>Privacy settings</button>
         </div>
       </nav>
     </div>
@@ -744,6 +747,8 @@ def render_index(handbook: dict, chapters: list) -> str:
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/main.css" />
   <link rel="stylesheet" href="/assets/css/handbook.css" />
+  <link rel="stylesheet" href="/assets/css/consent.css" />
+  <script src="/assets/js/consent.js" defer></script>
 </head>
 <body>
   <header class="header" id="header">
@@ -835,6 +840,7 @@ def render_index(handbook: dict, chapters: list) -> str:
           <span class="footer__nav-heading">Legal</span>
           <a href="/impressum.html" class="footer__nav-link">Impressum</a>
           <a href="/privacy.html" class="footer__nav-link">Privacy</a>
+          <button type="button" class="footer__nav-link" data-consent-settings hidden>Privacy settings</button>
         </div>
       </nav>
     </div>
